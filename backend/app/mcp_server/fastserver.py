@@ -3,12 +3,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.security import get_current_user, llm_rate_limiter
 from app.database import get_db
+from app.models.user import User
 from app.models.contract import Contract, Playbook
 from app.services.calendar_service import generate_obligations_ics
 from app.services.cross_contract_service import analyze_deal_room_conflicts
@@ -102,7 +104,9 @@ async def list_mcp_tools() -> dict[str, Any]:
 @router.post("")
 @router.post("/")
 async def mcp_jsonrpc_endpoint(
-    req: JSONRPCRequest, db: AsyncSession = Depends(get_db)
+    req: JSONRPCRequest,
+    db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Handle Model Context Protocol JSON-RPC 2.0 requests."""
     params = req.params or {}
@@ -129,7 +133,7 @@ async def mcp_jsonrpc_endpoint(
         tool_name = params.get("name", "")
         args = params.get("arguments") or {}
         try:
-            output = await _dispatch_tool(tool_name, args, db)
+            output = await _dispatch_tool(tool_name, args, db, user)
             return {
                 "jsonrpc": "2.0",
                 "id": req.id,
@@ -140,11 +144,20 @@ async def mcp_jsonrpc_endpoint(
                     "data": output,
                 },
             }
-        except Exception as exc:
+        except HTTPException:
+            raise
+        except ToolError as exc:
             return {
                 "jsonrpc": "2.0",
                 "id": req.id,
                 "error": {"code": -32000, "message": str(exc)},
+            }
+        except Exception:
+            # Do not leak internal exception text to clients.
+            return {
+                "jsonrpc": "2.0",
+                "id": req.id,
+                "error": {"code": -32603, "message": "Internal error while running tool."},
             }
 
     return {
@@ -154,8 +167,22 @@ async def mcp_jsonrpc_endpoint(
     }
 
 
+class ToolError(ValueError):
+    """Expected tool failure whose message is safe to show the caller."""
+
+
+async def _owned_contract(db: AsyncSession, cid: str, user: User) -> Contract:
+    res = await db.execute(
+        select(Contract).where(Contract.id == cid, Contract.owner_id == user.id)
+    )
+    contract = res.scalars().first()
+    if not contract:
+        raise ToolError(f"Contract '{cid}' not found")
+    return contract
+
+
 async def _dispatch_tool(
-    tool_name: str, args: dict[str, Any], db: AsyncSession
+    tool_name: str, args: dict[str, Any], db: AsyncSession, user: User
 ) -> Any:
     if tool_name == "query_legal_precedents":
         return rag_engine.query_knowledge_base(
@@ -164,6 +191,7 @@ async def _dispatch_tool(
         )
 
     if tool_name == "query_contract_rag":
+        await _owned_contract(db, str(args.get("contract_id", "")), user)
         return rag_engine.query_similar(
             contract_id=str(args.get("contract_id", "")),
             query=str(args.get("query", "")),
@@ -172,10 +200,8 @@ async def _dispatch_tool(
 
     if tool_name == "analyze_contract":
         cid = str(args.get("contract_id", ""))
-        res = await db.execute(select(Contract).where(Contract.id == cid))
-        contract = res.scalars().first()
-        if not contract:
-            raise ValueError(f"Contract '{cid}' not found")
+        contract = await _owned_contract(db, cid, user)
+        llm_rate_limiter.check(user.id)
         updated = await run_contract_analysis(db, contract)
         return {
             "contract_id": updated.id,
@@ -186,10 +212,7 @@ async def _dispatch_tool(
 
     if tool_name == "check_playbook_compliance":
         cid = str(args.get("contract_id", ""))
-        res = await db.execute(select(Contract).where(Contract.id == cid))
-        contract = res.scalars().first()
-        if not contract:
-            raise ValueError(f"Contract '{cid}' not found")
+        contract = await _owned_contract(db, cid, user)
         pb_res = await db.execute(
             select(Playbook).where(Playbook.name == contract.playbook_name)
         )
@@ -198,18 +221,17 @@ async def _dispatch_tool(
 
     if tool_name == "detect_deal_room_conflicts":
         cids = list(args.get("contract_ids") or [])
-        res = await db.execute(select(Contract).where(Contract.id.in_(cids)))
+        res = await db.execute(
+            select(Contract).where(Contract.id.in_(cids), Contract.owner_id == user.id)
+        )
         contracts = list(res.scalars().all())
         if len(contracts) < 2:
-            raise ValueError("Provide at least 2 valid contract IDs")
+            raise ToolError("Provide at least 2 valid contract IDs")
         return analyze_deal_room_conflicts(contracts)
 
     if tool_name == "export_obligations_ics":
         cid = str(args.get("contract_id", ""))
-        res = await db.execute(select(Contract).where(Contract.id == cid))
-        contract = res.scalars().first()
-        if not contract:
-            raise ValueError(f"Contract '{cid}' not found")
+        contract = await _owned_contract(db, cid, user)
         return generate_obligations_ics(contract)
 
-    raise ValueError(f"Unknown MCP tool '{tool_name}'")
+    raise ToolError(f"Unknown MCP tool '{tool_name}'")

@@ -18,6 +18,11 @@ from app.main import app
 
 def test_full_e2e_workflow() -> None:
     with TestClient(app) as client:
+        # 0. Open a private guest workspace; every API call below carries its token
+        r_guest = client.post("/api/v1/auth/guest")
+        assert r_guest.status_code == 200
+        client.headers["Authorization"] = f"Bearer {r_guest.json()['access_token']}"
+
         # 1. Health & UI Studio
         r_health = client.get("/health")
         assert r_health.status_code == 200

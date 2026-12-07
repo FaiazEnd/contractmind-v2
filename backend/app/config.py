@@ -7,6 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 BACKEND_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_SECRET_KEY = "contractmind-local-dev-secret-change-in-prod"
 
 
 class Settings(BaseSettings):
@@ -31,9 +32,33 @@ class Settings(BaseSettings):
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "qwen3.5:4b"
 
-    SECRET_KEY: str = "contractmind-local-dev-secret-change-in-prod"
+    SECRET_KEY: str = DEFAULT_SECRET_KEY
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
+
+    # Security
+    ENVIRONMENT: str = "development"  # "production" refuses insecure defaults
+    ADMIN_TOKEN: str = ""  # optional; lets an operator change LLM settings via X-Admin-Token
+    CORS_ORIGINS: str = "*"  # comma-separated list of allowed origins
+    LLM_RATE_LIMIT_PER_MINUTE: int = 20
+    MAX_UPLOAD_MB: int = 10
+
+    @property
+    def IS_PRODUCTION(self) -> bool:
+        return self.VERCEL or self.ENVIRONMENT.lower() == "production"
+
+    @property
+    def CORS_ORIGIN_LIST(self) -> list[str]:
+        return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()] or ["*"]
+
+    def validate_security(self) -> None:
+        """Refuse to start in production with the published default signing secret."""
+        if self.IS_PRODUCTION and (
+            self.SECRET_KEY == DEFAULT_SECRET_KEY or len(self.SECRET_KEY) < 32
+        ):
+            raise RuntimeError(
+                "SECRET_KEY must be set to a random value of at least 32 characters in production."
+            )
 
     @property
     def DATA_DIR(self) -> Path:

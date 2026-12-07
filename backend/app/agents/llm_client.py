@@ -96,7 +96,7 @@ class LLMGateway:
             raise RuntimeError("GEMINI_API_KEY not configured")
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model}:generateContent?key={self.gemini_api_key}"
+            f"{model}:generateContent"
         )
         payload: dict[str, Any] = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -106,7 +106,10 @@ class LLMGateway:
             payload["systemInstruction"] = {"parts": [{"text": system_prompt}]}
 
         async with httpx.AsyncClient(timeout=20.0) as client:
-            resp = await client.post(url, json=payload)
+            # Key goes in a header, not the URL, so it cannot leak into request logs.
+            resp = await client.post(
+                url, json=payload, headers={"x-goog-api-key": self.gemini_api_key}
+            )
             resp.raise_for_status()
             data = resp.json()
 

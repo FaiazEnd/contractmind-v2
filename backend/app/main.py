@@ -4,12 +4,13 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
 
 from app.api.v1 import analysis, auth, contracts, copilot, playbook, stream
 from app.config import settings
+from app.core.security import get_current_user
 from app.database import init_db
 from app.mcp_server.fastserver import router as mcp_router
 from app.services.rag_engine import rag_engine
@@ -17,7 +18,8 @@ from app.services.rag_engine import rag_engine
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
-    """Initialize SQLite schema, default playbooks, and 2,000 SEC EDGAR precedents."""
+    """Check security settings, create the schema and default playbooks, and index the precedent corpus."""
+    settings.validate_security()
     await init_db()
     rag_engine.index_knowledge_base()
     yield
@@ -30,24 +32,27 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Auth uses bearer tokens, not cookies, so credentials are not needed for CORS.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=settings.CORS_ORIGIN_LIST,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Admin-Token"],
 )
 
-# API v1 Routers
-app.include_router(contracts.router, prefix="/api/v1")
-app.include_router(analysis.router, prefix="/api/v1")
-app.include_router(copilot.router, prefix="/api/v1")
-app.include_router(playbook.router, prefix="/api/v1")
-app.include_router(stream.router, prefix="/api/v1")
+# API v1 routers. Every router except auth requires a signed-in (or guest) user;
+# individual routes additionally check that the contract belongs to that user.
+_require_user = [Depends(get_current_user)]
+app.include_router(contracts.router, prefix="/api/v1", dependencies=_require_user)
+app.include_router(analysis.router, prefix="/api/v1", dependencies=_require_user)
+app.include_router(copilot.router, prefix="/api/v1", dependencies=_require_user)
+app.include_router(playbook.router, prefix="/api/v1", dependencies=_require_user)
+app.include_router(stream.router, prefix="/api/v1", dependencies=_require_user)
 app.include_router(auth.router, prefix="/api/v1")
 
-# Model Context Protocol (MCP) Server
-app.include_router(mcp_router)
+# Model Context Protocol (MCP) server: requires a bearer token as well
+app.include_router(mcp_router, dependencies=_require_user)
 
 
 @app.get("/health")

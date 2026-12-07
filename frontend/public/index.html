@@ -596,15 +596,15 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5">
-        <a :href="'/api/v1/analysis/' + activeContract?.id + '/export/docx'" class="px-4 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition flex items-center gap-2 shadow-xs">
+        <a href="#" @click.prevent="downloadExport('docx')" class="px-4 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition flex items-center gap-2 shadow-xs">
           <i class="fa-solid fa-file-word"></i>
           <span>Download Redlined Word (.DOCX)</span>
         </a>
-        <a :href="'/api/v1/analysis/' + activeContract?.id + '/export/clean'" class="px-4 py-2.5 rounded-2xl bg-ink-900 hover:bg-ink-800 text-white text-xs font-bold transition flex items-center gap-2 shadow-xs">
+        <a href="#" @click.prevent="downloadExport('clean')" class="px-4 py-2.5 rounded-2xl bg-ink-900 hover:bg-ink-800 text-white text-xs font-bold transition flex items-center gap-2 shadow-xs">
           <i class="fa-solid fa-file-circle-check"></i>
           <span>Clean Final (.DOCX)</span>
         </a>
-        <a :href="'/api/v1/analysis/' + activeContract?.id + '/export/calendar'" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-sand-100 border border-sand-200 text-ink-900 text-xs font-bold transition flex items-center gap-2">
+        <a href="#" @click.prevent="downloadExport('calendar')" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-sand-100 border border-sand-200 text-ink-900 text-xs font-bold transition flex items-center gap-2">
           <i class="fa-regular fa-calendar-plus text-brand-600"></i>
           <span>Sync Deadlines (.ICS)</span>
         </a>
@@ -849,7 +849,7 @@
     <section x-show="studioTab === 'obligations'" class="space-y-4">
       <div class="flex items-center justify-between bg-white border border-sand-200 rounded-2xl p-4">
         <div class="text-xs font-bold text-ink-900" x-text="(activeContract?.obligations?.length || 0) + ' Operational Commitments Extracted'"></div>
-        <a :href="'/api/v1/analysis/' + activeContract?.id + '/export/calendar'" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition flex items-center gap-2">
+        <a href="#" @click.prevent="downloadExport('calendar')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition flex items-center gap-2">
           <i class="fa-regular fa-calendar-plus"></i>
           <span>Export RFC 5545 (.ICS)</span>
         </a>
@@ -1243,6 +1243,62 @@
 
         _syncingScroll: false,
 
+        // ---- Auth: every visitor gets a private guest workspace token -------------
+        _token: null,
+
+        _readToken() {
+          if (this._token) return this._token;
+          try { this._token = window.localStorage.getItem('cm_token'); } catch (e) {}
+          return this._token;
+        },
+
+        _saveToken(token) {
+          this._token = token;
+          try { window.localStorage.setItem('cm_token', token); } catch (e) {}
+        },
+
+        async ensureToken(forceNew = false) {
+          if (!forceNew && this._readToken()) return this._token;
+          const res = await fetch('/api/v1/auth/guest', { method: 'POST' });
+          if (!res.ok) throw new Error('Could not open a workspace session');
+          const data = await res.json();
+          this._saveToken(data.access_token);
+          return data.access_token;
+        },
+
+        // fetch() wrapper that adds the bearer token and renews an expired guest session once
+        async apiFetch(url, opts = {}, _retried = false) {
+          const token = await this.ensureToken();
+          const headers = Object.assign({}, opts.headers || {}, { Authorization: 'Bearer ' + token });
+          const res = await fetch(url, Object.assign({}, opts, { headers }));
+          if (res.status === 401 && !_retried) {
+            await this.ensureToken(true);
+            return this.apiFetch(url, opts, true);
+          }
+          if (res.status === 429) this.notify('Too many AI requests. Please wait a moment and try again.', 'error');
+          return res;
+        },
+
+        // Exports need the token too, so download through fetch instead of a plain link
+        async downloadExport(kind) {
+          if (!this.activeContract) return;
+          try {
+            const res = await this.apiFetch(`/api/v1/analysis/${this.activeContract.id}/export/${kind}`);
+            if (!res.ok) { this.notify('Export failed', 'error'); return; }
+            const blob = await res.blob();
+            const cd = res.headers.get('Content-Disposition') || '';
+            const m = cd.match(/filename="?([^";]+)"?/);
+            const fallback = { docx: 'redlined.docx', clean: 'clean_final.docx', calendar: 'obligations.ics' }[kind];
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = m ? m[1] : fallback;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          } catch (e) { this.notify('Export failed', 'error'); }
+        },
+
         async init() {
           await Promise.all([
             this.loadPlaybooks(),
@@ -1333,21 +1389,21 @@
 
         async loadPlaybooks() {
           try {
-            const res = await fetch('/api/v1/playbook/');
+            const res = await this.apiFetch('/api/v1/playbook/');
             if (res.ok) this.playbooks = await res.json();
           } catch (e) {}
         },
 
         async loadContracts() {
           try {
-            const res = await fetch('/api/v1/contracts/');
+            const res = await this.apiFetch('/api/v1/contracts/');
             if (res.ok) this.contracts = await res.json();
           } catch (e) {}
         },
 
         async loadLLMConfig() {
           try {
-            const res = await fetch('/api/v1/analysis/llm/config');
+            const res = await this.apiFetch('/api/v1/analysis/llm/config');
             if (res.ok) {
               this.llmStatus = await res.json();
               this.llmForm.provider = this.llmStatus.active_provider;
@@ -1359,7 +1415,7 @@
 
         async saveLLMConfig() {
           try {
-            const res = await fetch('/api/v1/analysis/llm/config', {
+            const res = await this.apiFetch('/api/v1/analysis/llm/config', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(this.llmForm),
@@ -1368,19 +1424,22 @@
               this.llmStatus = await res.json();
               this.settingsOpen = false;
               this.notify('AI Engine updated to ' + this.llmStatus.active_model);
+            } else if (res.status === 403) {
+              this.notify('Only the workspace admin can change AI engine settings.', 'error');
             }
           } catch (e) { this.notify('Failed to update AI settings', 'error'); }
         },
 
         async loadAuditSummary() {
           try {
-            const res = await fetch('/api/v1/analysis/audit/summary');
+            const res = await this.apiFetch('/api/v1/analysis/audit/summary');
             if (res.ok) this.auditSummary = await res.json();
           } catch (e) {}
         },
 
         async resetTelemetry() {
-          await fetch('/api/v1/analysis/audit/reset', { method: 'DELETE' });
+          const res = await this.apiFetch('/api/v1/analysis/audit/reset', { method: 'DELETE' });
+          if (res.status === 403) { this.notify('Only the workspace admin can clear telemetry.', 'error'); return; }
           await this.loadAuditSummary();
           this.notify('Audit telemetry logs cleared');
         },
@@ -1407,7 +1466,7 @@
           this.startProgressAnimation();
           try {
             const url = `/api/v1/contracts/demo/${sampleType}?playbook_name=${encodeURIComponent(this.selectedPlaybook)}`;
-            const res = await fetch(url, { method: 'POST' });
+            const res = await this.apiFetch(url, { method: 'POST' });
             if (!res.ok) throw new Error('Demo failed');
             const detail = await res.json();
             this.activeContract = detail;
@@ -1442,7 +1501,7 @@
             fd.append('file', file);
             fd.append('playbook_name', this.selectedPlaybook);
             fd.append('auto_analyze', 'true');
-            const res = await fetch('/api/v1/contracts/upload', { method: 'POST', body: fd });
+            const res = await this.apiFetch('/api/v1/contracts/upload', { method: 'POST', body: fd });
             if (!res.ok) throw new Error('Upload failed');
             const detail = await res.json();
             this.activeContract = detail;
@@ -1458,7 +1517,7 @@
         },
 
         async openContract(id) {
-          const res = await fetch(`/api/v1/contracts/${id}`);
+          const res = await this.apiFetch(`/api/v1/contracts/${id}`);
           if (res.ok) {
             this.activeContract = await res.json();
             this.studioTab = 'redlines';
@@ -1470,7 +1529,7 @@
         },
 
         async deleteContract(id) {
-          const res = await fetch(`/api/v1/contracts/${id}`, { method: 'DELETE' });
+          const res = await this.apiFetch(`/api/v1/contracts/${id}`, { method: 'DELETE' });
           if (res.ok) {
             if (this.activeContract?.id === id) {
               this.activeContract = null;
@@ -1489,13 +1548,13 @@
 
         async loadPlaybookCompliance() {
           if (!this.activeContract) return;
-          const res = await fetch(`/api/v1/analysis/${this.activeContract.id}/compliance/playbook`);
+          const res = await this.apiFetch(`/api/v1/analysis/${this.activeContract.id}/compliance/playbook`);
           if (res.ok) this.playbookAudit = await res.json();
         },
 
         async decideRedline(redlineId, accepted) {
           if (!this.activeContract) return;
-          const res = await fetch(`/api/v1/analysis/${this.activeContract.id}/redlines/${redlineId}`, {
+          const res = await this.apiFetch(`/api/v1/analysis/${this.activeContract.id}/redlines/${redlineId}`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ accepted }),
@@ -1509,7 +1568,7 @@
 
         async acceptAllPending() {
           if (!this.activeContract) return;
-          const res = await fetch(`/api/v1/analysis/${this.activeContract.id}/redlines/accept-all`, { method: 'POST' });
+          const res = await this.apiFetch(`/api/v1/analysis/${this.activeContract.id}/redlines/accept-all`, { method: 'POST' });
           if (res.ok) {
             const data = await res.json();
             this.activeContract.redlines = data.redlines;
@@ -1526,7 +1585,7 @@
           }
           this.regeneratingId = redlineId;
           try {
-            const res = await fetch(`/api/v1/analysis/${this.activeContract.id}/redlines/${redlineId}/regenerate`, {
+            const res = await this.apiFetch(`/api/v1/analysis/${this.activeContract.id}/redlines/${redlineId}/regenerate`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ custom_prompt: prompt }),
@@ -1548,7 +1607,7 @@
           this.copilotInput = '';
           this.copilotLoading = true;
           try {
-            const res = await fetch(`/api/v1/copilot/${this.activeContract.id}/chat`, {
+            const res = await this.apiFetch(`/api/v1/copilot/${this.activeContract.id}/chat`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ message }),
@@ -1578,7 +1637,7 @@
           if (this.dealRoomSelectedIds.length < 2) return;
           this.dealRoomLoading = true;
           try {
-            const res = await fetch('/api/v1/analysis/deal-room/conflicts', {
+            const res = await this.apiFetch('/api/v1/analysis/deal-room/conflicts', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(this.dealRoomSelectedIds),

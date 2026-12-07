@@ -167,6 +167,25 @@ DEFAULT_PLAYBOOKS = [
 ]
 
 
+# Columns added after the first release. create_all() does not alter existing
+# tables, so add them here when an older database is opened.
+_ADDED_COLUMNS: list[tuple[str, str, str]] = [
+    ("contracts", "owner_id", "VARCHAR(36)"),
+]
+
+
+def _add_missing_columns(sync_conn) -> None:  # type: ignore[no-untyped-def]
+    from sqlalchemy import inspect, text
+
+    inspector = inspect(sync_conn)
+    for table, column, ddl_type in _ADDED_COLUMNS:
+        if table not in inspector.get_table_names():
+            continue
+        existing = {c["name"] for c in inspector.get_columns(table)}
+        if column not in existing:
+            sync_conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {ddl_type}"))
+
+
 async def init_db() -> None:
     """Create database tables and seed default playbooks."""
     from app.models.audit import AuditLog  # noqa: F401
@@ -175,6 +194,7 @@ async def init_db() -> None:
 
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        await conn.run_sync(_add_missing_columns)
 
     async with AsyncSessionLocal() as session:
         existing = await session.execute(select(Playbook))

@@ -8,7 +8,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.llm_client import llm_gateway
 from app.api.deps import get_contract_or_404
+from app.core.security import rate_limit_llm
 from app.database import get_db
+from app.models.user import User
 from app.models.audit import AuditLog
 from app.models.contract import Contract
 from app.schemas.contract_schemas import CopilotChatRequest, CopilotChatResponse
@@ -22,9 +24,10 @@ async def copilot_chat(
     contract_id: str,
     payload: CopilotChatRequest,
     db: AsyncSession = Depends(get_db),
+    user: User = Depends(rate_limit_llm),
 ) -> CopilotChatResponse:
     """Answer legal inquiries grounded in contract RAG chunks, redlines, debate, and SEC EDGAR precedents."""
-    contract = await get_contract_or_404(contract_id, db)
+    contract = await get_contract_or_404(contract_id, db, user)
     question = payload.message.strip()
 
     # Ensure RAG is indexed for this contract

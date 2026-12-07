@@ -11,7 +11,9 @@ from sqlalchemy.orm.attributes import flag_modified
 
 from app.agents.llm_client import llm_gateway
 from app.api.deps import get_contract_or_404
+from app.core.security import get_current_user, rate_limit_llm, require_admin
 from app.database import get_db
+from app.models.user import User
 from app.models.audit import AuditLog
 from app.models.contract import Contract, Playbook
 from app.schemas.contract_schemas import (
@@ -36,13 +38,21 @@ router = APIRouter(prefix="/analysis", tags=["analysis"])
 
 
 @router.get("/audit/summary")
-async def get_audit_summary(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
-    """Return aggregated token, latency, cost telemetry, and recent audit logs."""
-    logs_res = await db.execute(select(AuditLog).order_by(AuditLog.timestamp.desc()))
-    logs = logs_res.scalars().all()
-
-    contracts_res = await db.execute(select(Contract))
+async def get_audit_summary(
+    db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    """Return token, latency and cost telemetry for the caller's contracts."""
+    contracts_res = await db.execute(select(Contract).where(Contract.owner_id == user.id))
     contracts = contracts_res.scalars().all()
+    owned_ids = [c.id for c in contracts]
+
+    logs_res = await db.execute(
+        select(AuditLog)
+        .where(AuditLog.contract_id.in_(owned_ids))
+        .order_by(AuditLog.timestamp.desc())
+    )
+    logs = logs_res.scalars().all()
 
     total_prompt = sum(l.prompt_tokens for l in logs)
     total_completion = sum(l.completion_tokens for l in logs)
@@ -83,7 +93,10 @@ async def get_audit_summary(db: AsyncSession = Depends(get_db)) -> dict[str, Any
 
 
 @router.delete("/audit/reset")
-async def reset_audit_telemetry(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
+async def reset_audit_telemetry(
+    db: AsyncSession = Depends(get_db),
+    _admin: User = Depends(require_admin),
+) -> dict[str, Any]:
     """Purge all audit telemetry records."""
     await db.execute(delete(AuditLog))
     await db.commit()
@@ -91,14 +104,18 @@ async def reset_audit_telemetry(db: AsyncSession = Depends(get_db)) -> dict[str,
 
 
 @router.get("/llm/config")
-async def get_llm_config() -> dict[str, Any]:
+async def get_llm_config(_user: User = Depends(get_current_user)) -> dict[str, Any]:
     """Return active multi-provider LLM status and available models."""
     return llm_gateway.get_status()
 
 
 @router.post("/llm/config")
-async def update_llm_config(payload: LLMConfigRequest) -> dict[str, Any]:
-    """Update active LLM provider, model, or session API credentials."""
+async def update_llm_config(
+    payload: LLMConfigRequest,
+    _admin: User = Depends(require_admin),
+) -> dict[str, Any]:
+    """Update the server's LLM provider, model or credentials. Admin only, because it
+    changes where every user's contract text is sent."""
     return llm_gateway.update_config(
         provider=payload.provider,
         model=payload.model,
@@ -113,6 +130,7 @@ async def update_llm_config(payload: LLMConfigRequest) -> dict[str, Any]:
 async def deal_room_conflicts(
     payload: Union[list[str], dict[str, Any]] = Body(...),
     db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Evaluate 2+ contracts for cross-contract contradictions and precedence traps."""
     if isinstance(payload, list):
@@ -126,7 +144,11 @@ async def deal_room_conflicts(
             detail="Select at least 2 contracts for Deal Room cross-contract analysis.",
         )
 
-    res = await db.execute(select(Contract).where(Contract.id.in_(contract_ids)))
+    res = await db.execute(
+        select(Contract).where(
+            Contract.id.in_(contract_ids), Contract.owner_id == user.id
+        )
+    )
     contracts = res.scalars().all()
     if len(contracts) < 2:
         raise HTTPException(
@@ -146,9 +168,10 @@ async def deal_room_conflicts(
 async def trigger_analysis(
     contract_id: str,
     db: AsyncSession = Depends(get_db),
+    user: User = Depends(rate_limit_llm),
 ) -> dict[str, Any]:
     """Trigger the 4-agent StateGraph orchestrator on an uploaded contract."""
-    contract = await get_contract_or_404(contract_id, db)
+    contract = await get_contract_or_404(contract_id, db, user)
     updated = await run_contract_analysis(db, contract)
     return {
         "contract_id": updated.id,
@@ -166,9 +189,10 @@ async def get_redlines(
     risk_severity: Optional[str] = Query(None),
     decision: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Retrieve contract redlines with optional risk_severity and decision filters."""
-    contract = await get_contract_or_404(contract_id, db)
+    contract = await get_contract_or_404(contract_id, db, user)
     all_redlines: list[dict[str, Any]] = list(contract.redlines or [])
 
     severity_counts = {"ALL": len(all_redlines), "CRITICAL": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0}
@@ -218,9 +242,10 @@ async def update_redline_decision(
     redline_id: str,
     payload: RedlineDecisionRequest,
     db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Accept, reject, or reset a specific clause redline decision."""
-    contract = await get_contract_or_404(contract_id, db)
+    contract = await get_contract_or_404(contract_id, db, user)
     redlines = [dict(rl) for rl in (contract.redlines or [])]
 
     updated_rl = None
@@ -248,9 +273,10 @@ async def update_redline_decision(
 async def accept_all_pending_redlines(
     contract_id: str,
     db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Accept all pending redlines in a single action."""
-    contract = await get_contract_or_404(contract_id, db)
+    contract = await get_contract_or_404(contract_id, db, user)
     redlines = [dict(rl) for rl in (contract.redlines or [])]
     changed = 0
     for rl in redlines:
@@ -270,9 +296,10 @@ async def regenerate_redline(
     redline_id: str,
     payload: RedlineRegenerateRequest,
     db: AsyncSession = Depends(get_db),
+    user: User = Depends(rate_limit_llm),
 ) -> dict[str, Any]:
     """Rewrite a specific redline using lawyer's custom prompt instructions and recompute diff tokens."""
-    contract = await get_contract_or_404(contract_id, db)
+    contract = await get_contract_or_404(contract_id, db, user)
     redlines = [dict(rl) for rl in (contract.redlines or [])]
     transcript = [dict(t) for t in (contract.debate_transcript or [])]
 
@@ -401,9 +428,10 @@ def _synthesize_custom_rewrite(
 async def download_redlined_docx(
     contract_id: str,
     db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> Response:
     """Download .docx with native Word OpenXML Track Changes."""
-    contract = await get_contract_or_404(contract_id, db)
+    contract = await get_contract_or_404(contract_id, db, user)
     content = export_to_docx(contract)
     safe_title = "".join(c if c.isalnum() or c in "-_" else "_" for c in contract.title)[:60]
     return Response(
@@ -419,9 +447,10 @@ async def download_redlined_docx(
 async def download_clean_docx(
     contract_id: str,
     db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> Response:
     """Download clean execution-ready .docx with accepted redlines baked in."""
-    contract = await get_contract_or_404(contract_id, db)
+    contract = await get_contract_or_404(contract_id, db, user)
     content = export_clean_docx(contract)
     safe_title = "".join(c if c.isalnum() or c in "-_" else "_" for c in contract.title)[:60]
     return Response(
@@ -437,9 +466,10 @@ async def download_clean_docx(
 async def download_calendar_ics(
     contract_id: str,
     db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> Response:
     """Download RFC 5545 .ics calendar file containing all contract obligation deadlines."""
-    contract = await get_contract_or_404(contract_id, db)
+    contract = await get_contract_or_404(contract_id, db, user)
     ics_payload = generate_obligations_ics(contract)
     safe_title = "".join(c if c.isalnum() or c in "-_" else "_" for c in contract.title)[:60]
     return Response(
@@ -455,9 +485,10 @@ async def download_calendar_ics(
 async def check_playbook_compliance(
     contract_id: str,
     db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Audit contract text and redlines against its assigned corporate Playbook."""
-    contract = await get_contract_or_404(contract_id, db)
+    contract = await get_contract_or_404(contract_id, db, user)
     pb_res = await db.execute(
         select(Playbook).where(Playbook.name == contract.playbook_name)
     )
