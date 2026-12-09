@@ -12,11 +12,11 @@ Two indexes:
    EDGAR, labelled by the Atticus Project (CUAD v1, CC BY 4.0). Built offline by
    scripts/build_cuad_corpus.py with precomputed embeddings; loaded read-only.
 
-Queries are ranked by BM25 (exact legal terms) and by dense similarity, and the two
-rankings are fused with weighted Reciprocal Rank Fusion. The weights come from a
-CUAD dev split: with the bundled local embedding model, dense ranking helps precedent
-search slightly and does not help in-contract search, so its weight there is 0 until
-a stronger embedding model is measured. See docs/RETRIEVAL_BENCHMARK.md.
+Queries are ranked by BM25 (exact legal terms) and, when its weight is above 0, by
+dense similarity; the rankings are fused with weighted Reciprocal Rank Fusion. With
+the bundled local embedding model, dense ranking did not help on CUAD (dev and test
+splits), so both weights are 0 and ranking is BM25. Embeddings are still stored so a
+stronger model can be measured and enabled by weight. See docs/RETRIEVAL_BENCHMARK.md.
 """
 from __future__ import annotations
 

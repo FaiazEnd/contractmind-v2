@@ -41,13 +41,15 @@ def test_guardrail_rejects_invented_quotes_unknown_sections_and_categories() -> 
         {"category": "Unlimited Audit Rights", "section_number": "3",
          "quote": "Vendor may inspect Customer's servers daily", "explanation": "invented"},
         {"category": "Made Up Category", "section_number": "1", "quote": "Customer shall indemnify and hold harmless"},
-        {"category": "Unlimited Audit Rights", "section_number": "99", "quote": "at any time without notice"},
+        {"category": "Unlimited Audit Rights", "section_number": "99", "quote": "Vendor may audit Customer's books, systems and premises"},
+        {"category": "Uncapped Indemnification", "section_number": "4", "quote": "Customer shall indemnify Vendor for every loss ever"},
         {"category": "Unlimited Audit Rights", "section_number": "3", "quote": "short"},
     ]}
     accepted, rejected = clause_classifier.validate_findings(raw, SECTIONS, TAXONOMY)
-    assert [a["section_number"] for a in accepted] == ["2"]
+    # real quote with a wrong section number is re-anchored to the section that contains it
+    assert [(a["section_number"], a["section_corrected"]) for a in accepted] == [("2", False), ("3", True)]
     reasons = sorted(r["rejected_because"] for r in rejected)
-    assert reasons == ["quote not found in section", "quote too short", "unknown category", "unknown section"]
+    assert reasons == ["quote not found in contract", "quote not found in contract", "quote too short", "unknown category"]
 
 
 def test_parse_json_loose_handles_fences_and_prose() -> None:

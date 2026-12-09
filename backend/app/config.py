@@ -41,10 +41,15 @@ class Settings(BaseSettings):
     VERCEL: bool = os.getenv("VERCEL", "0") == "1"
 
     DEFAULT_LLM_PROVIDER: str = "gemini"  # legacy; roles below decide which models run
-    DEFAULT_LLM_MODEL: str = "gemini-2.5-flash"
+    DEFAULT_LLM_MODEL: str = "gemini-3.5-flash"
     # Ordered "provider:model" candidates per role; the first that answers is used.
-    LLM_REASONING_MODELS: str = "gemini:gemini-2.5-flash,gemini:gemini-2.5-flash-lite"
-    LLM_VERIFIER_MODELS: str = "gemini:gemini-2.5-flash-lite,gemini:gemini-2.5-flash"
+    # Checked against the live Gemini API on 2026-12-09: gemini-2.5-* is no longer
+    # served to new API keys; 3.8-flash was overloaded (50 s+), 3.5-flash ~14 s,
+    # 3.5-flash-lite ~2 s. Reasoning and verifier use different models.
+    LLM_REASONING_MODELS: str = "gemini:gemini-3.5-flash,gemini:gemini-3.8-flash,gemini:gemini-3.1-flash-lite"
+    LLM_VERIFIER_MODELS: str = "gemini:gemini-3.5-flash-lite,gemini:gemini-3.1-flash-lite"
+    # Gemini 3 "thinking" depth: low keeps latency acceptable for interactive use.
+    GEMINI_THINKING_LEVEL: str = "low"
     # Any OpenAI-compatible endpoint (Groq, GitHub Models, OpenRouter, ...), used as
     # provider "compat" in the role lists above.
     OPENAI_COMPAT_NAME: str = ""
@@ -71,7 +76,7 @@ class Settings(BaseSettings):
     # Retrieval weights for fusing BM25 and dense rankings (weighted RRF). Tuned on a
     # CUAD dev split, not the test split; see docs/RETRIEVAL_BENCHMARK.md.
     RAG_DENSE_WEIGHT_CONTRACT: float = 0.0
-    RAG_DENSE_WEIGHT_PRECEDENTS: float = 0.5
+    RAG_DENSE_WEIGHT_PRECEDENTS: float = 0.0
     # Close chunks at embedding topic shifts. Measured: no gain with the local model.
     RAG_EMBEDDING_BOUNDARIES: bool = False
 

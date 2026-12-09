@@ -97,7 +97,7 @@ def main() -> None:
     with open(args.cuad_dir / "category_descriptions.csv", encoding="utf-8-sig") as f:
         for row in csv.reader(f):
             if row and row[0].startswith("Category:"):
-                desc[row[0].split(":", 1)[1].strip()] = row[1].split(":", 1)[1].strip()
+                desc[row[0].split(":", 1)[1].strip().lower()] = row[1].split(":", 1)[1].strip()
 
     if args.split == "dev":
         docs = json.loads((args.cuad_dir / "data" / "train_separate_questions.json").read_text())["data"][:60]
@@ -135,7 +135,7 @@ def main() -> None:
             if not answers:
                 continue
             cat = m.group(1)
-            query = f"{cat}. {desc.get(cat, '')}"
+            query = f"{cat}. {desc.get(cat.lower(), '')}"
             qv = embed_query(query)
             n_queries += 1
 
@@ -177,7 +177,7 @@ def main() -> None:
     for w in (0.0, 0.5, 1.0):
         p5 = []
         for cat in corpus_cats:
-            q = desc.get(cat, cat)  # description only, category name withheld
+            q = desc.get(cat.lower(), cat)  # description only, category name withheld
             lex = [int(i) for i in np.argsort(bm.scores(q))[::-1][:200]]
             ranking = lex
             if w > 0:
@@ -249,9 +249,10 @@ def write_markdown(docs_dir: Path) -> None:
         "",
         "- The original v2.0 retrieval (fixed 600-character windows, raw term-count cosine) is the weakest system.",
         "- Most of the gain comes from BM25 (IDF weighting, stopwords, stemming) and sentence-aware chunks that stay inside one section.",
-        f"- The bundled local embedding model ({EMBEDDING_MODEL}) does not improve in-contract retrieval, so its "
-        "weight there is 0. It gives a small gain on precedent search, where its weight is 0.5. A stronger "
-        "embedding model will be measured with this same script before its weight is raised.",
+        f"- The bundled local embedding model ({EMBEDDING_MODEL}) does not improve in-contract or precedent "
+        "retrieval, so both dense weights are 0 and production ranking is BM25 over sentence-aware chunks. "
+        "Embeddings are still stored (pgvector column on Postgres) so a stronger embedding model can be "
+        "measured with this same script and switched on by weight, without re-architecting.",
         "- Closing chunks at embedding topic shifts made no measurable difference in a separate dev-split check "
         "(Recall@1 changed by less than 0.01), so it is off by default (RAG_EMBEDDING_BOUNDARIES).",
         "",

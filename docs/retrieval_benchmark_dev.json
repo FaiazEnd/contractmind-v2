@@ -9,55 +9,55 @@
       "contract": 0.0,
       "precedents": 0.5
     },
-    "seconds": 12.3
+    "seconds": 15.5
   },
   "contract_retrieval": {
     "v2.0 baseline: fixed 600-char chunks + term-count cosine": {
-      "recall@1": 0.0699,
-      "recall@3": 0.1624,
-      "recall@5": 0.2114,
-      "mrr@5": 0.1202
+      "recall@1": 0.0708,
+      "recall@3": 0.1488,
+      "recall@5": 0.1924,
+      "mrr@5": 0.1145
     },
     "fixed chunks + hybrid (BM25 + dense)": {
-      "recall@1": 0.1933,
-      "recall@3": 0.3621,
-      "recall@5": 0.4628,
-      "mrr@5": 0.2886
+      "recall@1": 0.1951,
+      "recall@3": 0.3548,
+      "recall@5": 0.4564,
+      "mrr@5": 0.2874
     },
     "sentence chunks + BM25 only": {
-      "recall@1": 0.265,
-      "recall@3": 0.4601,
-      "recall@5": 0.5608,
-      "mrr@5": 0.3716
+      "recall@1": 0.2849,
+      "recall@3": 0.4918,
+      "recall@5": 0.5889,
+      "mrr@5": 0.3957
     },
     "sentence chunks + dense only": {
-      "recall@1": 0.1724,
-      "recall@3": 0.3348,
-      "recall@5": 0.4183,
-      "mrr@5": 0.2632
+      "recall@1": 0.1697,
+      "recall@3": 0.3194,
+      "recall@5": 0.3975,
+      "mrr@5": 0.2517
     },
     "sentence chunks + hybrid, dense weight 0.5": {
-      "recall@1": 0.2359,
-      "recall@3": 0.4437,
-      "recall@5": 0.5436,
-      "mrr@5": 0.3485
+      "recall@1": 0.2387,
+      "recall@3": 0.4392,
+      "recall@5": 0.5499,
+      "mrr@5": 0.3504
     },
     "sentence chunks + hybrid, dense weight 1.0": {
-      "recall@1": 0.2214,
-      "recall@3": 0.4238,
-      "recall@5": 0.5191,
-      "mrr@5": 0.3303
+      "recall@1": 0.2223,
+      "recall@3": 0.4192,
+      "recall@5": 0.51,
+      "mrr@5": 0.3274
     },
     "PRODUCTION: sentence chunks + weighted RRF (dense weight 0.0)": {
-      "recall@1": 0.265,
-      "recall@3": 0.4601,
-      "recall@5": 0.5608,
-      "mrr@5": 0.3716
+      "recall@1": 0.2849,
+      "recall@3": 0.4918,
+      "recall@5": 0.5889,
+      "mrr@5": 0.3957
     }
   },
   "precedent_p_at_5": {
-    "dense weight 0.0": 0.75,
-    "dense weight 0.5": 0.7667,
-    "dense weight 1.0": 0.7333
+    "dense weight 0.0": 0.6722,
+    "dense weight 0.5": 0.65,
+    "dense weight 1.0": 0.6111
   }
 }

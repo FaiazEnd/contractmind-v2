@@ -1,0 +1,95 @@
+{
+  "dataset": "CUAD v1 test split (The Atticus Project, CC BY 4.0)",
+  "contracts_evaluated": 2,
+  "contracts_failed": 0,
+  "categories": [
+    "Cap On Liability",
+    "Uncapped Liability",
+    "Termination For Convenience",
+    "Change Of Control",
+    "Non-Compete",
+    "Exclusivity",
+    "Audit Rights",
+    "Liquidated Damages",
+    "Ip Ownership Assignment",
+    "Anti-Assignment",
+    "Most Favored Nation",
+    "Covenant Not To Sue"
+  ],
+  "model": "gemini-3.5-flash",
+  "role": "reasoning",
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 2,
+  "fn": 2,
+  "evidence_overlaps_gold_span": null,
+  "guardrail_rejected": 4,
+  "guardrail_accepted": 2,
+  "per_category": {
+    "Cap On Liability": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1
+    },
+    "Uncapped Liability": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "Termination For Convenience": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    "Change Of Control": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "Non-Compete": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "Exclusivity": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "Audit Rights": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "Liquidated Damages": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0
+    },
+    "Ip Ownership Assignment": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "Anti-Assignment": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "Most Favored Nation": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "Covenant Not To Sue": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "total_tokens": 7903,
+  "seconds": 37.5,
+  "failures": []
+}

@@ -142,6 +142,8 @@ class LLMGateway:
         gen: dict[str, Any] = {"temperature": 0.1 if json_mode else 0.25, "maxOutputTokens": max_tokens}
         if json_mode:
             gen["responseMimeType"] = "application/json"
+        if model.startswith("gemini-3") and settings.GEMINI_THINKING_LEVEL:
+            gen["thinkingConfig"] = {"thinkingLevel": settings.GEMINI_THINKING_LEVEL}
         payload: dict[str, Any] = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": gen,
