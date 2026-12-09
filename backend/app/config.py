@@ -40,8 +40,16 @@ class Settings(BaseSettings):
     APP_VERSION: str = "2.0.0"
     VERCEL: bool = os.getenv("VERCEL", "0") == "1"
 
-    DEFAULT_LLM_PROVIDER: str = "gemini"
+    DEFAULT_LLM_PROVIDER: str = "gemini"  # legacy; roles below decide which models run
     DEFAULT_LLM_MODEL: str = "gemini-2.5-flash"
+    # Ordered "provider:model" candidates per role; the first that answers is used.
+    LLM_REASONING_MODELS: str = "gemini:gemini-2.5-flash,gemini:gemini-2.5-flash-lite"
+    LLM_VERIFIER_MODELS: str = "gemini:gemini-2.5-flash-lite,gemini:gemini-2.5-flash"
+    # Any OpenAI-compatible endpoint (Groq, GitHub Models, OpenRouter, ...), used as
+    # provider "compat" in the role lists above.
+    OPENAI_COMPAT_NAME: str = ""
+    OPENAI_COMPAT_BASE_URL: str = ""
+    OPENAI_COMPAT_API_KEY: str = ""
 
     GEMINI_API_KEY: str = ""
     OPENAI_API_KEY: str = ""

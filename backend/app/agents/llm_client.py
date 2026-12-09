@@ -1,8 +1,26 @@
-"""Multi-provider LLM Gateway with automatic fallback and real telemetry."""
+"""LLM gateway: models assigned to roles, structured JSON output, logged failures.
+
+Each role is an ordered list of "provider:model" candidates taken from settings:
+
+    reasoning  finds risks in contract text, drafts redlines, answers copilot questions
+    verifier   independently checks each AI-only risk finding against its quoted evidence
+
+The first candidate that answers wins; failures are logged and returned on the
+result (`errors`), never silently swallowed. If every candidate fails, the caller's
+deterministic fallback text is used and the result is marked `is_fallback=True`, so
+telemetry and the UI can show that no model ran.
+
+Providers: gemini, openai, anthropic, ollama (local, privacy mode) and "compat", any
+OpenAI-compatible endpoint (Groq, GitHub Models, OpenRouter, ...) configured with
+OPENAI_COMPAT_BASE_URL and OPENAI_COMPAT_API_KEY.
+"""
 from __future__ import annotations
 
+import json
+import logging
+import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import httpx
@@ -10,18 +28,19 @@ import httpx
 from app.config import settings
 from app.models.audit import calculate_cost_usd
 
+logger = logging.getLogger(__name__)
 
-PROVIDER_MODELS: dict[str, list[str]] = {
-    "gemini": [
-        "gemini-2.5-flash",
-        "gemini-2.5-flash-lite",
-        "gemini-2.5-pro",
-        "gemini-3.5-flash-lite",
-    ],
-    "ollama": ["qwen3.5:4b", "llama3.2", "mistral"],
-    "openai": ["gpt-4o", "gpt-4o-mini"],
-    "anthropic": ["claude-3-5-sonnet", "claude-3-5-sonnet-20241022"],
-}
+ROLES = ("reasoning", "verifier")
+
+
+def _parse_candidates(spec: str) -> list[tuple[str, str]]:
+    out = []
+    for item in (spec or "").split(","):
+        item = item.strip()
+        if ":" in item:
+            prov, model = item.split(":", 1)
+            out.append((prov.strip().lower(), model.strip()))
+    return out
 
 
 @dataclass
@@ -35,31 +54,59 @@ class LLMResult:
     latency_ms: float
     estimated_cost_usd: float
     is_fallback: bool = False
+    role: str = "reasoning"
+    errors: list[str] = field(default_factory=list)
 
 
 class LLMGateway:
-    """Async multi-provider LLM client with runtime configuration and deterministic fallback."""
-
     def __init__(self) -> None:
-        self.provider: str = settings.DEFAULT_LLM_PROVIDER.lower()
-        self.model: str = settings.DEFAULT_LLM_MODEL
         self.gemini_api_key: str = settings.GEMINI_API_KEY
         self.openai_api_key: str = settings.OPENAI_API_KEY
         self.anthropic_api_key: str = settings.ANTHROPIC_API_KEY
+        self.compat_api_key: str = settings.OPENAI_COMPAT_API_KEY
+        self.compat_base_url: str = settings.OPENAI_COMPAT_BASE_URL.rstrip("/")
         self.ollama_base_url: str = settings.OLLAMA_BASE_URL
+        self.roles: dict[str, list[tuple[str, str]]] = {
+            "reasoning": _parse_candidates(settings.LLM_REASONING_MODELS),
+            "verifier": _parse_candidates(settings.LLM_VERIFIER_MODELS),
+        }
+        self.last_errors: list[str] = []
+
+    # ---- configuration ------------------------------------------------------------
+    @property
+    def provider(self) -> str:
+        return self.roles["reasoning"][0][0] if self.roles["reasoning"] else "simulation"
+
+    @property
+    def model(self) -> str:
+        return self.roles["reasoning"][0][1] if self.roles["reasoning"] else "contractmind-legal-sim"
+
+    def _has_credentials(self, provider: str) -> bool:
+        return {
+            "gemini": bool(self.gemini_api_key),
+            "openai": bool(self.openai_api_key),
+            "anthropic": bool(self.anthropic_api_key),
+            "compat": bool(self.compat_api_key and self.compat_base_url),
+            "ollama": True,
+        }.get(provider, False)
 
     def get_status(self) -> dict[str, Any]:
         return {
             "active_provider": self.provider,
             "active_model": self.model,
-            "available_providers": PROVIDER_MODELS,
-            "keys_configured": {
-                "gemini": bool(self.gemini_api_key),
-                "openai": bool(self.openai_api_key),
-                "anthropic": bool(self.anthropic_api_key),
-                "ollama": True,
+            "roles": {
+                role: [
+                    {"provider": p, "model": m, "configured": self._has_credentials(p)}
+                    for p, m in cands
+                ]
+                for role, cands in self.roles.items()
             },
+            "keys_configured": {
+                p: self._has_credentials(p) for p in ("gemini", "openai", "anthropic", "compat")
+            },
+            "compat_endpoint": settings.OPENAI_COMPAT_NAME if self.compat_base_url else None,
             "ollama_base_url": self.ollama_base_url,
+            "last_errors": self.last_errors[-5:],
         }
 
     def update_config(
@@ -71,204 +118,208 @@ class LLMGateway:
         anthropic_api_key: str | None = None,
         ollama_base_url: str | None = None,
     ) -> dict[str, Any]:
-        if provider:
-            self.provider = provider.lower().strip()
-        if model:
-            self.model = model.strip()
-        if gemini_api_key is not None and gemini_api_key.strip():
+        """Admin-only (see analysis.py). Puts provider:model first for the reasoning role."""
+        if provider and model:
+            cand = (provider.lower().strip(), model.strip())
+            self.roles["reasoning"] = [cand] + [c for c in self.roles["reasoning"] if c != cand]
+        if gemini_api_key and gemini_api_key.strip():
             self.gemini_api_key = gemini_api_key.strip()
-        if openai_api_key is not None and openai_api_key.strip():
+        if openai_api_key and openai_api_key.strip():
             self.openai_api_key = openai_api_key.strip()
-        if anthropic_api_key is not None and anthropic_api_key.strip():
+        if anthropic_api_key and anthropic_api_key.strip():
             self.anthropic_api_key = anthropic_api_key.strip()
-        if ollama_base_url is not None and ollama_base_url.strip():
+        if ollama_base_url and ollama_base_url.strip():
             self.ollama_base_url = ollama_base_url.strip().rstrip("/")
         return self.get_status()
 
+    # ---- providers ----------------------------------------------------------------
     @staticmethod
     def _estimate_tokens(text: str) -> int:
         return max(1, len((text or "").split()) * 4 // 3)
 
-    async def _call_gemini(
-        self, prompt: str, system_prompt: str, model: str
-    ) -> tuple[str, int, int]:
-        if not self.gemini_api_key:
-            raise RuntimeError("GEMINI_API_KEY not configured")
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model}:generateContent"
-        )
+    async def _call_gemini(self, prompt, system_prompt, model, json_mode, max_tokens, timeout):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        gen: dict[str, Any] = {"temperature": 0.1 if json_mode else 0.25, "maxOutputTokens": max_tokens}
+        if json_mode:
+            gen["responseMimeType"] = "application/json"
         payload: dict[str, Any] = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.25, "maxOutputTokens": 1024},
+            "generationConfig": gen,
         }
         if system_prompt:
             payload["systemInstruction"] = {"parts": [{"text": system_prompt}]}
-
-        async with httpx.AsyncClient(timeout=20.0) as client:
+        async with httpx.AsyncClient(timeout=timeout) as client:
             # Key goes in a header, not the URL, so it cannot leak into request logs.
-            resp = await client.post(
-                url, json=payload, headers={"x-goog-api-key": self.gemini_api_key}
-            )
+            resp = await client.post(url, json=payload, headers={"x-goog-api-key": self.gemini_api_key})
             resp.raise_for_status()
             data = resp.json()
-
         candidates = data.get("candidates") or []
         if not candidates:
-            raise RuntimeError("Gemini returned empty candidates")
+            raise RuntimeError(f"empty candidates ({data.get('promptFeedback', {})})")
         parts = candidates[0].get("content", {}).get("parts", [])
-        text = "".join(p.get("text", "") for p in parts).strip()
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
         usage = data.get("usageMetadata") or {}
-        p_tok = int(usage.get("promptTokenCount") or self._estimate_tokens(prompt))
-        c_tok = int(usage.get("candidatesTokenCount") or self._estimate_tokens(text))
-        return text, p_tok, c_tok
+        return (
+            text,
+            int(usage.get("promptTokenCount") or self._estimate_tokens(prompt)),
+            int(usage.get("candidatesTokenCount") or self._estimate_tokens(text)),
+        )
 
-    async def _call_openai(
-        self, prompt: str, system_prompt: str, model: str
-    ) -> tuple[str, int, int]:
-        if not self.openai_api_key:
-            raise RuntimeError("OPENAI_API_KEY not configured")
-        url = "https://api.openai.com/v1/chat/completions"
+    async def _call_openai_style(self, base_url, api_key, prompt, system_prompt, model, json_mode, max_tokens, timeout):
         messages = []
         if system_prompt:
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": prompt})
-        async with httpx.AsyncClient(timeout=20.0) as client:
-            resp = await client.post(
-                url,
-                headers={"Authorization": f"Bearer {self.openai_api_key}"},
-                json={"model": model, "messages": messages, "temperature": 0.25},
-            )
+        body: dict[str, Any] = {"model": model, "messages": messages, "temperature": 0.1 if json_mode else 0.25,
+                                "max_tokens": max_tokens}
+        if json_mode:
+            body["response_format"] = {"type": "json_object"}
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            resp = await client.post(f"{base_url}/chat/completions",
+                                     headers={"Authorization": f"Bearer {api_key}"}, json=body)
             resp.raise_for_status()
             data = resp.json()
-        text = data["choices"][0]["message"]["content"].strip()
+        text = (data["choices"][0]["message"].get("content") or "").strip()
         usage = data.get("usage") or {}
-        p_tok = int(usage.get("prompt_tokens") or self._estimate_tokens(prompt))
-        c_tok = int(usage.get("completion_tokens") or self._estimate_tokens(text))
-        return text, p_tok, c_tok
+        return (
+            text,
+            int(usage.get("prompt_tokens") or self._estimate_tokens(prompt)),
+            int(usage.get("completion_tokens") or self._estimate_tokens(text)),
+        )
 
-    async def _call_anthropic(
-        self, prompt: str, system_prompt: str, model: str
-    ) -> tuple[str, int, int]:
-        if not self.anthropic_api_key:
-            raise RuntimeError("ANTHROPIC_API_KEY not configured")
-        url = "https://api.anthropic.com/v1/messages"
-        headers = {
-            "x-api-key": self.anthropic_api_key,
-            "anthropic-version": "2023-06-01",
-            "content-type": "application/json",
-        }
-        body: dict[str, Any] = {
-            "model": model,
-            "max_tokens": 1024,
-            "messages": [{"role": "user", "content": prompt}],
-        }
+    async def _call_anthropic(self, prompt, system_prompt, model, json_mode, max_tokens, timeout):
+        body: dict[str, Any] = {"model": model, "max_tokens": max_tokens,
+                                "messages": [{"role": "user", "content": prompt}]}
         if system_prompt:
             body["system"] = system_prompt
-        async with httpx.AsyncClient(timeout=20.0) as client:
-            resp = await client.post(url, headers=headers, json=body)
+        headers = {"x-api-key": self.anthropic_api_key, "anthropic-version": "2023-06-01",
+                   "content-type": "application/json"}
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            resp = await client.post("https://api.anthropic.com/v1/messages", headers=headers, json=body)
             resp.raise_for_status()
             data = resp.json()
-        content = data.get("content") or []
-        text = "".join(c.get("text", "") for c in content).strip()
+        text = "".join(c.get("text", "") for c in data.get("content") or []).strip()
         usage = data.get("usage") or {}
-        p_tok = int(usage.get("input_tokens") or self._estimate_tokens(prompt))
-        c_tok = int(usage.get("output_tokens") or self._estimate_tokens(text))
-        return text, p_tok, c_tok
+        return (
+            text,
+            int(usage.get("input_tokens") or self._estimate_tokens(prompt)),
+            int(usage.get("output_tokens") or self._estimate_tokens(text)),
+        )
 
-    async def _call_ollama(
-        self, prompt: str, system_prompt: str, model: str
-    ) -> tuple[str, int, int]:
-        url = f"{self.ollama_base_url}/api/generate"
-        full_prompt = f"{system_prompt}\n\n{prompt}".strip() if system_prompt else prompt
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.post(
-                url, json={"model": model, "prompt": full_prompt, "stream": False}
-            )
+    async def _call_ollama(self, prompt, system_prompt, model, json_mode, max_tokens, timeout):
+        body: dict[str, Any] = {"model": model, "prompt": prompt, "stream": False,
+                                "options": {"num_predict": max_tokens}}
+        if system_prompt:
+            body["system"] = system_prompt
+        if json_mode:
+            body["format"] = "json"
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            resp = await client.post(f"{self.ollama_base_url}/api/generate", json=body)
             resp.raise_for_status()
             data = resp.json()
         text = (data.get("response") or "").strip()
         if not text:
-            raise RuntimeError("Ollama returned empty response")
-        p_tok = int(data.get("prompt_eval_count") or self._estimate_tokens(full_prompt))
-        c_tok = int(data.get("eval_count") or self._estimate_tokens(text))
-        return text, p_tok, c_tok
+            raise RuntimeError("empty response")
+        return (
+            text,
+            int(data.get("prompt_eval_count") or self._estimate_tokens(prompt)),
+            int(data.get("eval_count") or self._estimate_tokens(text)),
+        )
 
+    async def _call(self, provider, model, prompt, system_prompt, json_mode, max_tokens, timeout):
+        if provider == "gemini":
+            return await self._call_gemini(prompt, system_prompt, model, json_mode, max_tokens, timeout)
+        if provider == "openai":
+            return await self._call_openai_style("https://api.openai.com/v1", self.openai_api_key,
+                                                 prompt, system_prompt, model, json_mode, max_tokens, timeout)
+        if provider == "compat":
+            return await self._call_openai_style(self.compat_base_url, self.compat_api_key,
+                                                 prompt, system_prompt, model, json_mode, max_tokens, timeout)
+        if provider == "anthropic":
+            return await self._call_anthropic(prompt, system_prompt, model, json_mode, max_tokens, timeout)
+        if provider == "ollama":
+            return await self._call_ollama(prompt, system_prompt, model, json_mode, max_tokens, timeout)
+        raise RuntimeError(f"unknown provider '{provider}'")
+
+    # ---- public API ---------------------------------------------------------------
     async def generate(
         self,
         prompt: str,
         system_prompt: str = "",
         fallback_text: str = "",
+        role: str = "reasoning",
+        json_mode: bool = False,
+        max_tokens: int = 1024,
+        timeout: float = 30.0,
     ) -> LLMResult:
-        """Invoke primary configured provider, falling back to secondary providers or simulation."""
-        start_time = time.time()
-
-        attempts: list[tuple[str, str]] = [(self.provider, self.model)]
-        if self.gemini_api_key and self.provider != "gemini":
-            attempts.append(("gemini", "gemini-2.5-flash"))
-        if self.openai_api_key and self.provider != "openai":
-            attempts.append(("openai", "gpt-4o-mini"))
-        if self.anthropic_api_key and self.provider != "anthropic":
-            attempts.append(("anthropic", "claude-3-5-sonnet-20241022"))
-
-        for prov, mod in attempts:
-            try:
-                if prov == "gemini":
-                    text, p_tok, c_tok = await self._call_gemini(
-                        prompt, system_prompt, mod
-                    )
-                elif prov == "openai":
-                    text, p_tok, c_tok = await self._call_openai(
-                        prompt, system_prompt, mod
-                    )
-                elif prov == "anthropic":
-                    text, p_tok, c_tok = await self._call_anthropic(
-                        prompt, system_prompt, mod
-                    )
-                elif prov == "ollama":
-                    text, p_tok, c_tok = await self._call_ollama(
-                        prompt, system_prompt, mod
-                    )
-                else:
-                    continue
-
-                latency_ms = round((time.time() - start_time) * 1000.0, 2)
-                total_tokens = p_tok + c_tok
-                cost = calculate_cost_usd(mod, p_tok, c_tok)
-                return LLMResult(
-                    text=text,
-                    provider=prov,
-                    model=mod,
-                    prompt_tokens=p_tok,
-                    completion_tokens=c_tok,
-                    total_tokens=total_tokens,
-                    latency_ms=latency_ms,
-                    estimated_cost_usd=cost,
-                    is_fallback=False,
-                )
-            except Exception:
+        start = time.time()
+        errors: list[str] = []
+        for provider, model in self.roles.get(role) or self.roles["reasoning"]:
+            if not self._has_credentials(provider):
                 continue
+            try:
+                text, p_tok, c_tok = await self._call(provider, model, prompt, system_prompt,
+                                                      json_mode, max_tokens, timeout)
+                if not text:
+                    raise RuntimeError("empty text")
+                return LLMResult(
+                    text=text, provider=provider, model=model, prompt_tokens=p_tok,
+                    completion_tokens=c_tok, total_tokens=p_tok + c_tok,
+                    latency_ms=round((time.time() - start) * 1000.0, 2),
+                    estimated_cost_usd=calculate_cost_usd(model, p_tok, c_tok),
+                    role=role, errors=errors,
+                )
+            except httpx.HTTPStatusError as exc:
+                msg = f"{provider}:{model} HTTP {exc.response.status_code}"
+            except Exception as exc:  # network errors, timeouts, malformed responses
+                msg = f"{provider}:{model} {type(exc).__name__}: {str(exc)[:120]}"
+            errors.append(msg)
+            logger.warning("LLM call failed (%s role): %s", role, msg)
+        self.last_errors = (self.last_errors + errors)[-20:]
 
-        # Deterministic Legal Simulation Fallback (zero disruption offline mode)
-        latency_ms = round((time.time() - start_time) * 1000.0, 2)
-        sim_text = fallback_text.strip() or (
-            "Enterprise legal review completed via deterministic simulation engine."
-        )
+        sim_text = fallback_text.strip() or "No language model was available; deterministic output used."
         p_tok = self._estimate_tokens(f"{system_prompt} {prompt}")
         c_tok = self._estimate_tokens(sim_text)
-        total_tokens = p_tok + c_tok
-        cost = calculate_cost_usd("contractmind-legal-sim", p_tok, c_tok)
         return LLMResult(
-            text=sim_text,
-            provider="simulation",
-            model="contractmind-legal-sim",
-            prompt_tokens=p_tok,
-            completion_tokens=c_tok,
-            total_tokens=total_tokens,
-            latency_ms=max(1.0, latency_ms),
-            estimated_cost_usd=cost,
-            is_fallback=True,
+            text=sim_text, provider="simulation", model="contractmind-legal-sim",
+            prompt_tokens=p_tok, completion_tokens=c_tok, total_tokens=p_tok + c_tok,
+            latency_ms=max(1.0, round((time.time() - start) * 1000.0, 2)),
+            estimated_cost_usd=0.0, is_fallback=True, role=role,
+            errors=errors or ["no provider with credentials configured for this role"],
         )
+
+    async def generate_json(
+        self, prompt: str, system_prompt: str = "", role: str = "reasoning",
+        max_tokens: int = 4096, timeout: float = 60.0,
+    ) -> tuple[Any | None, LLMResult]:
+        """Ask for JSON and parse it. Returns (None, result) if no model ran or JSON was invalid."""
+        res = await self.generate(prompt, system_prompt, fallback_text="", role=role,
+                                  json_mode=True, max_tokens=max_tokens, timeout=timeout)
+        if res.is_fallback:
+            return None, res
+        parsed = parse_json_loose(res.text)
+        if parsed is None:
+            res.errors.append(f"{res.provider}:{res.model} returned invalid JSON")
+            logger.warning("Invalid JSON from %s:%s", res.provider, res.model)
+        return parsed, res
+
+
+def parse_json_loose(text: str) -> Any | None:
+    """Parse JSON, tolerating code fences or prose around the object."""
+    text = (text or "").strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except Exception:
+        pass
+    for open_c, close_c in (("{", "}"), ("[", "]")):
+        i, j = text.find(open_c), text.rfind(close_c)
+        if i != -1 and j > i:
+            try:
+                return json.loads(text[i : j + 1])
+            except Exception:
+                continue
+    return None
 
 
 llm_gateway = LLMGateway()

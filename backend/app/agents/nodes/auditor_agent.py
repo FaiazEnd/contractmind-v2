@@ -1,4 +1,5 @@
-"""Auditor Agent: Enterprise compliance defender scanning sections against 10 risk categories."""
+"""Auditor Agent: finds contract risks with an LLM, checked by evidence guardrails,
+an independent verifier model and a deterministic regex baseline (10 categories)."""
 from __future__ import annotations
 
 import re
@@ -7,7 +8,8 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from app.agents.llm_client import llm_gateway
+from app.agents.clause_classifier import classify_risks, verify_findings
+from app.agents.llm_client import LLMResult, llm_gateway
 from app.agents.state import ContractAnalysisState
 
 
@@ -200,48 +202,103 @@ async def auditor_node(state: ContractAnalysisState) -> ContractAnalysisState:
     t0 = time.time()
     cb = state.get("progress_callback")
     if cb:
-        await cb({"stage": "auditor", "status": "running", "message": "Auditor Agent scanning clauses for 10 risk categories..."})
+        await cb({"stage": "auditor", "status": "running", "message": "Auditor Agent: AI risk review with evidence checks, plus 10 baseline rules..."})
 
     sections = state.get("sections") or []
-    identified_risks: list[dict[str, Any]] = []
     debate_transcript: list[dict[str, Any]] = list(state.get("debate_transcript") or [])
     risk_summary = {"critical": 0, "high": 0, "medium": 0, "low": 0}
-    seen_pairs: set[tuple[str, str]] = set()
+    rules_by_cat = {r["category"]: r for r in RISK_RULES}
+    taxonomy = [{"category": r["category"], "definition": r["legal_rationale"]} for r in RISK_RULES]
 
+    # 1) Deterministic baseline: regex rules
+    rule_hits: dict[tuple[str, str], dict[str, Any]] = {}
     for sec in sections:
         sec_num = str(sec.get("section_number", "1"))
-        sec_title = str(sec.get("title", "Clause"))
         sec_text = str(sec.get("text", ""))
         if not sec_text.strip():
             continue
-
         for rule in RISK_RULES:
             match = rule["pattern"].search(sec_text)
-            if match:
-                key = (sec_num, rule["category"])
-                if key in seen_pairs:
-                    continue
-                seen_pairs.add(key)
-
-                sev = rule["severity"].upper()
-                sev_key = sev.lower()
-                if sev_key in risk_summary:
-                    risk_summary[sev_key] += 1
-
-                risk_id = f"risk_{uuid.uuid4().hex[:8]}"
-                finding = {
-                    "id": risk_id,
-                    "category": rule["category"],
-                    "severity": sev,
-                    "score": rule["score"],
+            if match and (sec_num, rule["category"]) not in rule_hits:
+                rule_hits[(sec_num, rule["category"])] = {
                     "section_number": sec_num,
-                    "section_title": sec_title,
-                    "matched_excerpt": sec_text,
-                    "legal_rationale": rule["legal_rationale"],
-                    "suggested_mitigation": rule["suggested_mitigation"],
-                    "consensus_replacement": rule["consensus_replacement"],
+                    "section_title": str(sec.get("title", "Clause")),
+                    "quote": " ".join(match.group(0).split()),
+                    "section_text": sec_text,
                 }
-                identified_risks.append(finding)
+
+    # 2) LLM classification with evidence guardrail
+    llm_calls: list[tuple[str, LLMResult]] = []
+    ai = await classify_risks(str(state.get("title", "Contract")), sections, taxonomy)
+    llm_calls.append(("risk_classification", ai["result"]))
+    ai_hits = {(f["section_number"], f["category"]): f for f in ai["accepted"]}
+
+    # 3) Independent verification of AI-only findings
+    ai_only_keys = [k for k in ai_hits if k not in rule_hits]
+    verdicts, ver_res = await verify_findings([ai_hits[k] for k in ai_only_keys], taxonomy)
+    if ver_res is not None:
+        llm_calls.append(("risk_verification", ver_res))
+    verifier_ran = ver_res is not None and not ver_res.is_fallback
+
+    identified_risks: list[dict[str, Any]] = []
+    dropped_by_verifier = 0
+    for key in list(rule_hits) + [k for k in ai_hits if k not in rule_hits]:
+        sec_num, category = key
+        rule = rules_by_cat[category]
+        rh, ah = rule_hits.get(key), ai_hits.get(key)
+        verification = None
+        if rh and ah:
+            detected_by, status = ["rules", "ai"], "confirmed: rule and AI agree"
+        elif rh:
+            detected_by, status = ["rules"], "rule match; AI did not flag" if ai["ran"] else "rule match (AI unavailable)"
+        else:
+            idx = ai_only_keys.index(key)
+            verdict = verdicts.get(idx)
+            if verifier_ran and verdict is not None and not verdict["supported"]:
+                dropped_by_verifier += 1
+                continue
+            detected_by = ["ai"]
+            if verifier_ran and verdict is not None:
+                status = f"AI finding verified by {ver_res.model}"
+                verification = {"model": ver_res.model, "reason": verdict["reason"]}
+            else:
+                status = "AI finding, not independently verified"
+        src = ah or rh
+        sev = rule["severity"].upper()
+        risk_summary[sev.lower()] = risk_summary.get(sev.lower(), 0) + 1
+        section_text = next(
+            (str(x.get("text", "")) for x in sections if str(x.get("section_number")) == sec_num), ""
+        )
+        identified_risks.append(
+            {
+                "id": f"risk_{uuid.uuid4().hex[:8]}",
+                "category": category,
+                "severity": sev,
+                "score": rule["score"],
+                "section_number": sec_num,
+                "section_title": src["section_title"],
+                "matched_excerpt": section_text,
+                "evidence_quote": src["quote"],
+                "ai_explanation": (ah or {}).get("explanation", ""),
+                "detected_by": detected_by,
+                "detection_status": status,
+                "verification": verification,
+                "legal_rationale": rule["legal_rationale"],
+                "suggested_mitigation": rule["suggested_mitigation"],
+                "consensus_replacement": rule["consensus_replacement"],
+            }
+        )
+
+    detection_stats = {
+        "rule_matches": len(rule_hits),
+        "ai_ran": ai["ran"],
+        "ai_model": ai["result"].model,
+        "ai_accepted": len(ai["accepted"]),
+        "ai_rejected_by_guardrail": len(ai["rejected"]),
+        "verifier_model": ver_res.model if verifier_ran else None,
+        "ai_dropped_by_verifier": dropped_by_verifier,
+        "llm_errors": [e for _, r in llm_calls for e in r.errors][:5],
+    }
 
     # Also invoke LLM Gateway once to synthesize an Auditor Executive Risk Opening (with zero-failure fallback)
     risk_list_text = "\n".join(
@@ -296,6 +353,21 @@ async def auditor_node(state: ContractAnalysisState) -> ContractAnalysisState:
 
     elapsed_ms = round((time.time() - t0) * 1000.0, 2)
     audit_logs = list(state.get("audit_logs") or [])
+    for action, r in llm_calls:
+        if r.is_fallback:
+            continue  # no model ran; errors are reported in detection_stats instead
+        audit_logs.append(
+            {
+                "agent_name": "Auditor Agent",
+                "action": action,
+                "model_name": r.model,
+                "prompt_tokens": r.prompt_tokens,
+                "completion_tokens": r.completion_tokens,
+                "total_tokens": r.total_tokens,
+                "latency_ms": r.latency_ms,
+                "estimated_cost_usd": r.estimated_cost_usd,
+            }
+        )
     audit_logs.append(
         {
             "agent_name": "Auditor Agent",
@@ -322,6 +394,7 @@ async def auditor_node(state: ContractAnalysisState) -> ContractAnalysisState:
         **state,
         "identified_risks": identified_risks,
         "risk_summary": risk_summary,
+        "detection_stats": detection_stats,
         "debate_transcript": debate_transcript,
         "audit_logs": audit_logs,
     }

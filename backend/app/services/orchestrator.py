@@ -61,9 +61,11 @@ async def run_contract_analysis(
         contract.debate_transcript = final_state.get("debate_transcript", [])
         contract.redlines = final_state.get("redlines", [])
         contract.obligations = final_state.get("obligations", [])
-        contract.risk_summary = final_state.get(
-            "risk_summary", {"critical": 0, "high": 0, "medium": 0, "low": 0}
-        )
+        contract.risk_summary = {
+            **final_state.get("risk_summary", {"critical": 0, "high": 0, "medium": 0, "low": 0}),
+            # How each risk was found: rules, AI (with guardrail rejections), verifier.
+            "detection": final_state.get("detection_stats", {}),
+        }
         contract.overall_risk_score = float(
             final_state.get("overall_risk_score", 0.0)
         )
