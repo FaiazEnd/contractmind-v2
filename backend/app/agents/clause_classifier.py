@@ -165,14 +165,15 @@ async def classify_risks(
                 prompt_rules,
             )
         raw, res = await llm_gateway.generate_json(prompt, SYSTEM_CLASSIFIER, role="reasoning",
-                                                   max_tokens=4096, timeout=120)
+                                                   max_tokens=8192, timeout=75)
         results.append(res)
         if raw is not None:
             ran = True
             raw_items.extend(raw.get("findings", []) if isinstance(raw, dict) else raw if isinstance(raw, list) else [])
     accepted, rejected = validate_findings({"findings": raw_items}, sections, taxonomy)
     return {"ran": ran, "accepted": accepted, "rejected": rejected,
-            "result": _combine(results), "batches": len(batches)}
+            "result": _combine(results), "batches": len(batches),
+            "models": [r.model for r in results if not r.is_fallback]}
 
 
 def _combine(results: list[LLMResult]) -> LLMResult:

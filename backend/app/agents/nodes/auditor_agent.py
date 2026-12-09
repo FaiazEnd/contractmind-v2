@@ -322,6 +322,7 @@ async def auditor_node(state: ContractAnalysisState) -> ContractAnalysisState:
         ),
         system_prompt="You are a rigorous Enterprise Legal Compliance Auditor.",
         fallback_text=fallback_opening,
+        role="fast",
     )
 
     ts = datetime.now(timezone.utc).isoformat()

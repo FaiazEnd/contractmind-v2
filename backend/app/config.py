@@ -46,8 +46,10 @@ class Settings(BaseSettings):
     # Checked against the live Gemini API on 2026-12-09: gemini-2.5-* is no longer
     # served to new API keys; 3.8-flash was overloaded (50 s+), 3.5-flash ~14 s,
     # 3.5-flash-lite ~2 s. Reasoning and verifier use different models.
-    LLM_REASONING_MODELS: str = "gemini:gemini-3.5-flash,gemini:gemini-3.8-flash,gemini:gemini-3.1-flash-lite"
+    LLM_REASONING_MODELS: str = "gemini:gemini-3.5-flash,gemini:gemini-3.1-flash-lite,gemini:gemini-3.8-flash"
     LLM_VERIFIER_MODELS: str = "gemini:gemini-3.5-flash-lite,gemini:gemini-3.1-flash-lite"
+    # Short narrative text (agent opening statements, summaries): fastest models.
+    LLM_FAST_MODELS: str = "gemini:gemini-3.1-flash-lite,gemini:gemini-3.5-flash-lite"
     # Gemini 3 "thinking" depth: low keeps latency acceptable for interactive use.
     GEMINI_THINKING_LEVEL: str = "low"
     # Any OpenAI-compatible endpoint (Groq, GitHub Models, OpenRouter, ...), used as

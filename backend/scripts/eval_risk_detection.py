@@ -58,7 +58,8 @@ async def main() -> None:
     tp = fp = fn = 0
     per_cat = {c: {"tp": 0, "fp": 0, "fn": 0} for c in CATEGORIES}
     quote_overlap, rejected_total, accepted_total, failures = 0, 0, 0, []
-    model_used, tokens = None, 0
+    models_used: dict[str, int] = {}
+    tokens = 0
     t0 = time.time()
 
     for n, doc in enumerate(docs):
@@ -77,7 +78,9 @@ async def main() -> None:
             print(f"[{n+1}/{len(docs)}] FAILED {res.errors}")
             await asyncio.sleep(args.sleep)
             continue
-        model_used, tokens = res.model, tokens + res.total_tokens
+        tokens += res.total_tokens
+        for m in out["models"]:
+            models_used[m] = models_used.get(m, 0) + 1
         accepted, rejected = out["accepted"], out["rejected"]
         accepted_total += len(accepted)
         rejected_total += len(rejected)
@@ -105,7 +108,8 @@ async def main() -> None:
         "contracts_evaluated": len(docs) - len(failures),
         "contracts_failed": len(failures),
         "categories": CATEGORIES,
-        "model": model_used,
+        "model": " + ".join(f"{m} x{c}" for m, c in sorted(models_used.items(), key=lambda kv: -kv[1])),
+        "models_used": models_used,
         "role": args.role,
         "precision": round(prec, 4), "recall": round(rec, 4), "f1": round(f1, 4),
         "tp": tp, "fp": fp, "fn": fn,
@@ -115,7 +119,7 @@ async def main() -> None:
         "seconds": round(time.time() - t0, 1), "failures": failures[:5],
     }
     docs_dir = BACKEND.parent / "docs"
-    safe = re.sub(r"[^a-zA-Z0-9.-]+", "_", model_used or "none")
+    safe = f"{args.role}_{time.strftime('%Y%m%d_%H%M')}"
     (docs_dir / f"risk_detection_eval_{safe}.json").write_text(json.dumps(out, indent=2))
     write_markdown(docs_dir)
     print(json.dumps({k: v for k, v in out.items() if k != "per_category"}, indent=2))
@@ -131,7 +135,11 @@ def write_markdown(docs_dir: Path) -> None:
         "with 12 CUAD clause categories and CUAD's own category descriptions as definitions. A true positive "
         "means the model found a category that CUAD's annotators labelled in that contract.",
         "",
-        "| Model | Contracts | Precision | Recall | F1 | Evidence overlaps labelled span | Quotes rejected by guardrail |",
+        "Model calls: the reasoning role tries its first model and falls back to the next if Google rate-limits "
+        "or is busy, so a run can mix models. Each row lists the models that actually answered and how many "
+        "model calls each served.",
+        "",
+        "| Model calls | Contracts | Precision | Recall | F1 | Evidence overlaps labelled span | Quotes rejected by guardrail |",
         "|---|---|---|---|---|---|---|",
     ]
     for r in runs:

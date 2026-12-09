@@ -4,6 +4,7 @@ Each role is an ordered list of "provider:model" candidates taken from settings:
 
     reasoning  finds risks in contract text, drafts redlines, answers copilot questions
     verifier   independently checks each AI-only risk finding against its quoted evidence
+    fast       short narrative text (agent statements, summaries)
 
 The first candidate that answers wins; failures are logged and returned on the
 result (`errors`), never silently swallowed. If every candidate fails, the caller's
@@ -16,6 +17,7 @@ OPENAI_COMPAT_BASE_URL and OPENAI_COMPAT_API_KEY.
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import re
@@ -30,7 +32,8 @@ from app.models.audit import calculate_cost_usd
 
 logger = logging.getLogger(__name__)
 
-ROLES = ("reasoning", "verifier")
+ROLES = ("reasoning", "verifier", "fast")
+RETRY_DELAY_SECONDS = 4.0
 
 
 def _parse_candidates(spec: str) -> list[tuple[str, str]]:
@@ -69,6 +72,7 @@ class LLMGateway:
         self.roles: dict[str, list[tuple[str, str]]] = {
             "reasoning": _parse_candidates(settings.LLM_REASONING_MODELS),
             "verifier": _parse_candidates(settings.LLM_VERIFIER_MODELS),
+            "fast": _parse_candidates(settings.LLM_FAST_MODELS),
         }
         self.last_errors: list[str] = []
 
@@ -260,8 +264,17 @@ class LLMGateway:
             if not self._has_credentials(provider):
                 continue
             try:
-                text, p_tok, c_tok = await self._call(provider, model, prompt, system_prompt,
-                                                      json_mode, max_tokens, timeout)
+                try:
+                    text, p_tok, c_tok = await self._call(provider, model, prompt, system_prompt,
+                                                          json_mode, max_tokens, timeout)
+                except httpx.HTTPStatusError as exc:
+                    if exc.response.status_code not in (429, 503):
+                        raise
+                    # Busy or rate-limited: wait briefly and retry this model once.
+                    errors.append(f"{provider}:{model} HTTP {exc.response.status_code} (retried)")
+                    await asyncio.sleep(RETRY_DELAY_SECONDS)
+                    text, p_tok, c_tok = await self._call(provider, model, prompt, system_prompt,
+                                                          json_mode, max_tokens, timeout)
                 if not text:
                     raise RuntimeError("empty text")
                 return LLMResult(
