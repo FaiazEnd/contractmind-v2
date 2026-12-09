@@ -1,8 +1,11 @@
 /** Tailwind build for the studio page (replaces the Play CDN, which is for development only).
  * Build: npx tailwindcss@3 -c frontend/styles/tailwind.config.js -i frontend/styles/input.css -o frontend/public/vendor/app.css --minify
  * then copy app.css to backend/static/vendor/. */
+const path = require('path');
+
 module.exports = {
-  content: ['./backend/static/index.html'],
+  // Path relative to this file, so the build works from any working directory.
+  content: [path.join(__dirname, '..', '..', 'backend', 'static', 'index.html')],
   theme: {
         extend: {
           fontFamily: {
