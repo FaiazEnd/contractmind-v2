@@ -201,6 +201,7 @@ async def init_db() -> None:
     from app.models.audit import AuditLog  # noqa: F401
     from app.models.contract import Contract, Playbook  # noqa: F401
     from app.models.chunk import ContractChunk  # noqa: F401
+    from app.models.deal import DealMap  # noqa: F401
     from app.models.user import User  # noqa: F401
 
     async with engine.begin() as conn:

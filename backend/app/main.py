@@ -8,7 +8,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
 
-from app.api.v1 import analysis, auth, contracts, copilot, playbook, stream
+from app.api.v1 import deals, analysis, auth, contracts, copilot, playbook, stream
 from app.config import settings
 from app.core.security import get_current_user
 from app.database import init_db
@@ -49,6 +49,7 @@ app.include_router(analysis.router, prefix="/api/v1", dependencies=_require_user
 app.include_router(copilot.router, prefix="/api/v1", dependencies=_require_user)
 app.include_router(playbook.router, prefix="/api/v1", dependencies=_require_user)
 app.include_router(stream.router, prefix="/api/v1", dependencies=_require_user)
+app.include_router(deals.router, prefix="/api/v1", dependencies=_require_user)
 app.include_router(auth.router, prefix="/api/v1")
 
 # Model Context Protocol (MCP) server: requires a bearer token as well
