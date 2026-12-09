@@ -13,7 +13,7 @@ from app.services.rag_engine import rag_engine
 
 
 async def redline_node(state: ContractAnalysisState) -> ContractAnalysisState:
-    """Synthesize consensus redlines grounded in SEC EDGAR precedents and compute risk score."""
+    """Synthesize consensus redlines grounded in CUAD precedent clauses and compute risk score."""
     t0 = time.time()
     cb = state.get("progress_callback")
     if cb:
@@ -21,7 +21,7 @@ async def redline_node(state: ContractAnalysisState) -> ContractAnalysisState:
             {
                 "stage": "redline",
                 "status": "running",
-                "message": "Redline Synthesizer querying SEC EDGAR precedents and drafting consensus edits...",
+                "message": "Redline Synthesizer searching CUAD precedent clauses and drafting consensus edits...",
             }
         )
 
@@ -44,12 +44,12 @@ async def redline_node(state: ContractAnalysisState) -> ContractAnalysisState:
         category = str(r.get("category", "Risk"))
         rationale = str(r.get("legal_rationale", ""))
 
-        # Query 2,000 SEC EDGAR / LexGLUE LEDGAR precedents for grounding
+        # Hybrid search over real CUAD precedent clauses for grounding
         precedents = rag_engine.query_knowledge_base(
             f"{category} {rationale}", n_results=2
         )
         precedent_ctx = "\n".join(
-            f"- [{p.get('category', 'LEDGAR')}] {p.get('text', '')[:300]}"
+            f"- [{p.get('category', 'Clause')}] {p.get('text', '')[:300]}"
             for p in precedents
         )
 
@@ -72,7 +72,7 @@ async def redline_node(state: ContractAnalysisState) -> ContractAnalysisState:
                 f"resolving '{category}'.\n\n"
                 f"Original Clause:\n{orig_text[:1200]}\n\n"
                 f"Auditor Critique: {rationale}\n"
-                f"SEC EDGAR Precedents:\n{precedent_ctx}\n\n"
+                f"Precedent clauses from real contracts (CUAD v1):\n{precedent_ctx}\n\n"
                 "Return ONLY the revised clause text (preserve the section heading line if present, no markdown fences)."
             ),
             system_prompt="You are an impartial Senior Commercial Arbiter drafting enforceable redlines.",
@@ -92,7 +92,7 @@ async def redline_node(state: ContractAnalysisState) -> ContractAnalysisState:
         redline_id = f"rl_{uuid.uuid4().hex[:8]}"
 
         precedent_note = (
-            f" Grounded in SEC EDGAR / LEDGAR precedent ({precedents[0]['category']})."
+            f" Grounded in a CUAD precedent clause ({precedents[0]['category']})."
             if precedents
             else ""
         )
@@ -122,7 +122,7 @@ async def redline_node(state: ContractAnalysisState) -> ContractAnalysisState:
             "section_number": "ALL",
             "category": "Consensus Synthesis",
             "argument": (
-                f"Synthesized {len(redlines)} consensus redline(s) grounded in SEC EDGAR / LexGLUE LEDGAR precedents. "
+                f"Synthesized {len(redlines)} consensus redline(s) grounded in CUAD precedent clauses. "
                 f"Composite Contract Risk Score computed at {overall_score}/100. "
                 "All proposed edits preserve commercial viability while eliminating uncapped liabilities and unconsented AI training rights."
             ),

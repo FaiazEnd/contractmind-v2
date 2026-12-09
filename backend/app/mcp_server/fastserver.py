@@ -46,7 +46,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "query_legal_precedents",
-        "description": "Search the 2,000-clause SEC EDGAR / LexGLUE LEDGAR legal knowledge base.",
+        "description": "Hybrid search over 7,393 real precedent clauses from 382 EDGAR-filed contracts (CUAD v1, The Atticus Project, CC BY 4.0).",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -192,7 +192,8 @@ async def _dispatch_tool(
 
     if tool_name == "query_contract_rag":
         await _owned_contract(db, str(args.get("contract_id", "")), user)
-        return rag_engine.query_similar(
+        return await rag_engine.query_similar(
+            db,
             contract_id=str(args.get("contract_id", "")),
             query=str(args.get("query", "")),
             n_results=int(args.get("n_results", 4)),

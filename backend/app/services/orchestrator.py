@@ -25,8 +25,8 @@ async def run_contract_analysis(
     try:
         # Ensure RAG index exists for this contract & knowledge base
         sections = contract.extracted_sections or []
-        if sections:
-            rag_engine.index_contract(contract.id, sections)
+        if sections and not await rag_engine.has_index(db, contract.id):
+            await rag_engine.index_contract(db, contract.id, sections)
         rag_engine.index_knowledge_base()
 
         # Load assigned Playbook rules

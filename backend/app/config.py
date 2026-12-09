@@ -10,6 +10,23 @@ BACKEND_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SECRET_KEY = "contractmind-local-dev-secret-change-in-prod"
 
 
+def normalize_postgres_url(raw: str) -> tuple[str, bool]:
+    """Turn a provider URL (postgres://...?sslmode=require) into an asyncpg URL.
+
+    asyncpg does not accept libpq's sslmode/channel_binding query parameters, so they
+    are removed and SSL is returned as a separate flag.
+    """
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+    parts = urlsplit(raw)
+    query = dict(parse_qsl(parts.query))
+    sslmode = query.pop("sslmode", "")
+    query.pop("channel_binding", None)
+    ssl = sslmode in {"require", "verify-ca", "verify-full"}
+    scheme = "postgresql+asyncpg"
+    return urlunsplit((scheme, parts.netloc, parts.path, urlencode(query), parts.fragment)), ssl
+
+
 class Settings(BaseSettings):
     """Runtime settings loaded from environment variables."""
 
@@ -42,6 +59,13 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "*"  # comma-separated list of allowed origins
     LLM_RATE_LIMIT_PER_MINUTE: int = 20
     MAX_UPLOAD_MB: int = 10
+
+    # Retrieval weights for fusing BM25 and dense rankings (weighted RRF). Tuned on a
+    # CUAD dev split, not the test split; see docs/RETRIEVAL_BENCHMARK.md.
+    RAG_DENSE_WEIGHT_CONTRACT: float = 0.0
+    RAG_DENSE_WEIGHT_PRECEDENTS: float = 0.5
+    # Close chunks at embedding topic shifts. Measured: no gain with the local model.
+    RAG_EMBEDDING_BOUNDARIES: bool = False
 
     @property
     def IS_PRODUCTION(self) -> bool:
@@ -80,10 +104,26 @@ class Settings(BaseSettings):
 
     @property
     def DATABASE_URL(self) -> str:
+        """POSTGRES_URL / DATABASE_URL env (e.g. Neon) wins; otherwise a local SQLite file.
+
+        Without Postgres on Vercel, data lives in /tmp and is lost on cold starts.
+        """
+        raw = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or ""
+        if raw.startswith(("postgres://", "postgresql://", "postgresql+asyncpg://")):
+            return normalize_postgres_url(raw)[0]
         if self.VERCEL:
             return "sqlite+aiosqlite:////tmp/contractmind.db"
         db_path = self.DATA_DIR / "contractmind.db"
         return f"sqlite+aiosqlite:///{db_path.as_posix()}"
+
+    @property
+    def DATABASE_SSL(self) -> bool:
+        raw = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or ""
+        return normalize_postgres_url(raw)[1] if raw.startswith("postgres") else False
+
+    @property
+    def IS_POSTGRES(self) -> bool:
+        return self.DATABASE_URL.startswith("postgresql")
 
     @property
     def STATIC_DIR(self) -> Path:

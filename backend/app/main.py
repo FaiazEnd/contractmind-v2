@@ -57,7 +57,13 @@ app.include_router(mcp_router, dependencies=_require_user)
 
 @app.get("/health")
 async def health_check() -> dict[str, str]:
-    return {"status": "healthy", "version": settings.APP_VERSION}
+    if settings.IS_POSTGRES:
+        storage = "postgresql (persistent)"
+    elif settings.VERCEL:
+        storage = "sqlite in /tmp (temporary: lost on cold start; set DATABASE_URL)"
+    else:
+        storage = "sqlite (local file)"
+    return {"status": "healthy", "version": settings.APP_VERSION, "storage": storage}
 
 
 @app.get("/", response_model=None)

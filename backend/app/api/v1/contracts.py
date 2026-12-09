@@ -150,7 +150,7 @@ async def upload_contract(
     await db.commit()
     await db.refresh(contract)
 
-    rag_engine.index_contract(contract.id, parsed["sections"])
+    await rag_engine.index_contract(db, contract.id, parsed["sections"])
 
     if auto_analyze:
         contract = await run_contract_analysis(db, contract)
@@ -192,7 +192,7 @@ async def load_demo_contract(
     await db.commit()
     await db.refresh(contract)
 
-    rag_engine.index_contract(contract.id, parsed["sections"])
+    await rag_engine.index_contract(db, contract.id, parsed["sections"])
     contract = await run_contract_analysis(db, contract)
     return _to_detail(contract)
 
@@ -237,11 +237,10 @@ async def delete_contract(
         except Exception:
             pass
 
+    rag_purged = await rag_engine.delete_contract_index(db, contract_id)
     await db.execute(delete(AuditLog).where(AuditLog.contract_id == contract_id))
     await db.delete(contract)
     await db.commit()
-
-    rag_purged = rag_engine.delete_contract_index(contract_id)
     return {
         "deleted": True,
         "contract_id": contract_id,

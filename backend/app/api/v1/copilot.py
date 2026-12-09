@@ -26,16 +26,15 @@ async def copilot_chat(
     db: AsyncSession = Depends(get_db),
     user: User = Depends(rate_limit_llm),
 ) -> CopilotChatResponse:
-    """Answer legal inquiries grounded in contract RAG chunks, redlines, debate, and SEC EDGAR precedents."""
+    """Answer legal inquiries grounded in contract RAG chunks, redlines, debate, and CUAD precedent clauses."""
     contract = await get_contract_or_404(contract_id, db, user)
     question = payload.message.strip()
 
     # Ensure RAG is indexed for this contract
-    if contract.extracted_sections:
-        rag_engine.index_contract(contract.id, contract.extracted_sections)
-    rag_engine.index_knowledge_base()
+    if contract.extracted_sections and not await rag_engine.has_index(db, contract.id):
+        await rag_engine.index_contract(db, contract.id, contract.extracted_sections)
 
-    passages = rag_engine.query_similar(contract.id, question, n_results=4)
+    passages = await rag_engine.query_similar(db, contract.id, question, n_results=4)
     precedents = rag_engine.query_knowledge_base(question, n_results=2)
 
     citations = []
@@ -74,7 +73,7 @@ async def copilot_chat(
             f"Question: {question}\n\n"
             f"Relevant Contract Passages:\n{context_block}\n\n"
             f"Synthesized Redlines:\n{redline_summary}\n\n"
-            f"SEC EDGAR / LEDGAR Precedents:\n{precedent_block}\n\n"
+            f"Precedent clauses from real contracts (CUAD v1):\n{precedent_block}\n\n"
             "Provide a clear, executive-ready legal answer citing exact section references like [Section X]."
         ),
         system_prompt="You are ContractMind Legal AI Copilot. Always ground answers in retrieved contract sections and precedents.",
@@ -134,7 +133,7 @@ def _build_grounded_fallback_answer(
             + (", ".join(r["category"] for r in risks[:3]) or "standard commercial terms")
             + f". {len(redlines)} consensus redline(s) have been drafted to cap liability and prevent unbudgeted penalties.\n"
             f"• **Operational Commitments:** {len(obligations)} calendarized obligation(s) extracted (payment, audit, deletion, and notice windows).\n"
-            f"• **SEC EDGAR Benchmark ({prec_cat}):** {prec_excerpt}"
+            f"• **Market precedent, CUAD ({prec_cat}):** {prec_excerpt}"
         )
 
     if "email" in q or "pushback" in q or "opposing" in q:
@@ -148,7 +147,7 @@ def _build_grounded_fallback_answer(
             f"Thank you for sharing the draft {contract.title}. Following our multi-agent compliance review ({cite_str}), "
             "we can proceed to execution once the following critical points are harmonized:\n\n"
             f"{bullet_issues}\n\n"
-            f"Our attached redlines incorporate balanced market language aligned with SEC EDGAR precedent ({prec_cat}). "
+            f"Our attached redlines incorporate balanced market language aligned with real precedent clauses from CUAD ({prec_cat}). "
             "Please let us know if you are available for a brief call to finalize.\n\nBest regards,\nEnterprise Legal Counsel"
         )
 
@@ -167,7 +166,7 @@ def _build_grounded_fallback_answer(
             details = f"• Reviewed {cite_str}: No uncapped indemnity trap matched, though standard cap verification is advised."
         return (
             f"**Trap & Exposure Audit ({cite_str})**\n\n{details}\n\n"
-            f"**Relevant SEC EDGAR Precedent ({prec_cat}):** {prec_excerpt}"
+            f"**Relevant precedent, CUAD ({prec_cat}):** {prec_excerpt}"
         )
 
     top_passage = passages[0]["text"][:320] if passages else (contract.raw_text or "")[:320]
@@ -175,5 +174,5 @@ def _build_grounded_fallback_answer(
         f"**Grounded Analysis ({cite_str})**\n\n"
         f"Based on the contract text (`{top_passage}...`), our review identified **{len(risks)} risk(s)** "
         f"with a composite score of **{contract.overall_risk_score}/100** and **{len(redlines)} consensus redline(s)**.\n\n"
-        f"**SEC EDGAR / LEDGAR Precedent ({prec_cat}):** {prec_excerpt}"
+        f"**Precedent, CUAD ({prec_cat}):** {prec_excerpt}"
     )
