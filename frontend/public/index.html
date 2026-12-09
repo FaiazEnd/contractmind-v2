@@ -10,42 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            sand: {
-              50: '#FAF8F5',
-              100: '#F6F3EE',
-              200: '#EAE4DC',
-              300: '#DDD4C8',
-            },
-            brand: {
-              50: '#F6EFEA',
-              100: '#EBDDD3',
-              200: '#DBC7B8',
-              500: '#A46441',
-              600: '#8E5333',
-              700: '#754227',
-            },
-            ink: {
-              900: '#1D1A18',
-              800: '#2A2522',
-              700: '#3D3733',
-              500: '#78716C',
-              400: '#A8A29E',
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <link rel="stylesheet" href="/vendor/app.css" />
+  <script src="/vendor/cytoscape.min.js" defer></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
 
   <style>
@@ -125,6 +91,14 @@
             <div>
               <div class="font-semibold text-sm text-ink-900">Active Contract Studio</div>
               <div class="text-xs text-ink-500" x-text="activeContract ? activeContract.title : 'Select or analyze a contract first'"></div>
+            </div>
+          </button>
+
+          <button @click="openDealMap(); drawerOpen = false" class="w-full text-left p-3 rounded-2xl transition flex items-start gap-3" :class="view === 'dealmap' ? 'bg-brand-50 border border-brand-200' : 'hover:bg-sand-50'">
+            <div class="w-8 h-8 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-diagram-project text-xs"></i></div>
+            <div>
+              <div class="font-semibold text-sm text-ink-900">Deal Map <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 font-bold">NEW</span></div>
+              <div class="text-xs text-ink-500">Which clause governs, conflicts and what happens next</div>
             </div>
           </button>
 
@@ -327,7 +301,11 @@
               <i class="fa-solid fa-file-arrow-up"></i>
               <span>Upload Your PDF</span>
             </a>
-            <button @click="openDealRoom()" class="px-4 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition flex items-center gap-2">
+            <button @click="openDealMap()" class="px-4 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-diagram-project"></i>
+              <span>Deal Map</span>
+            </button>
+            <button @click="openDealRoom()" class="px-4 py-2.5 rounded-full bg-ink-800 hover:bg-ink-700 border border-ink-700 text-white font-semibold text-sm transition flex items-center gap-2">
               <i class="fa-solid fa-code-compare"></i>
               <span>Deal Room</span>
             </button>
@@ -881,6 +859,210 @@
   <!-- ====================================================================== -->
   <!-- VIEW 3: TELEMETRY & AUDITS                                             -->
   <!-- ====================================================================== -->
+  <!-- ============================ DEAL MAP ============================ -->
+  <main x-show="view === 'dealmap'" x-cloak class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-5">
+    <div class="bg-ink-900 text-white rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-brand-200 font-semibold">
+          <i class="fa-solid fa-diagram-project"></i><span>Deal Map</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-1" x-text="dealMap ? dealMap.title : 'See how a deal\'s documents work together'"></h2>
+        <p class="text-sm text-stone-300 mt-1 max-w-2xl">Which clause actually governs, where documents conflict, and what happens next if something changes. Every line links to the exact contract text.</p>
+        <template x-if="dealMap">
+          <div class="flex flex-wrap gap-2 mt-3">
+            <template x-for="d in dealMap.documents" :key="d.id">
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-ink-800 border border-ink-700" :title="d.title">
+                <b x-text="d.doc_type"></b>
+                <span class="text-stone-400" x-text="' · ' + (d.extraction && d.extraction.method ? d.extraction.method : '')"></span>
+              </span>
+            </template>
+          </div>
+        </template>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button @click="loadDemoDeal('cached')" :disabled="dealLoading" class="px-4 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition disabled:opacity-50 flex items-center gap-2">
+          <i class="fa-solid fa-folder-tree"></i><span>Load sample deal</span>
+        </button>
+        <button @click="loadDemoDeal('ai')" :disabled="dealLoading" class="px-4 py-2.5 rounded-full bg-ink-800 hover:bg-ink-700 border border-ink-700 text-white font-semibold text-sm transition disabled:opacity-50 flex items-center gap-2" title="Re-run the AI extraction now (slower; uses the live model)">
+          <i class="fa-solid fa-wand-magic-sparkles"></i><span>Rebuild live with AI</span>
+        </button>
+        <button @click="dealPickerOpen = !dealPickerOpen" :disabled="dealLoading" class="px-4 py-2.5 rounded-full bg-white text-ink-900 hover:bg-sand-100 font-semibold text-sm transition disabled:opacity-50 flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-brand-600"></i><span>Map my contracts</span>
+        </button>
+      </div>
+    </div>
+
+    <div x-show="dealPickerOpen" x-cloak class="bg-white border border-sand-200 rounded-3xl p-5">
+      <div class="text-sm font-bold text-ink-900">Choose 2 to 8 of your contracts that belong to one deal</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-3 max-h-56 overflow-y-auto">
+        <template x-for="c in contracts" :key="c.id">
+          <label class="p-3 rounded-2xl border cursor-pointer flex items-center gap-3 text-sm" :class="dealPickIds.includes(c.id) ? 'bg-brand-50 border-brand-600' : 'bg-sand-50 border-sand-200'">
+            <input type="checkbox" :value="c.id" x-model="dealPickIds" class="accent-brand-600" />
+            <span class="truncate" x-text="c.title"></span>
+          </label>
+        </template>
+      </div>
+      <div x-show="!contracts.length" class="text-xs text-ink-500 mt-2">Upload or load contracts first.</div>
+      <button @click="mapMyContracts()" :disabled="dealPickIds.length < 2 || dealLoading" class="mt-3 px-4 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold disabled:opacity-40">
+        Build Deal Map from <span x-text="dealPickIds.length"></span> contracts (live AI)
+      </button>
+    </div>
+
+    <div x-show="dealLoading" class="bg-white border border-sand-200 rounded-3xl p-6 flex items-center gap-3 text-sm text-ink-700" role="status" aria-live="polite">
+      <i class="fa-solid fa-circle-notch fa-spin text-brand-600"></i>
+      <span x-text="dealLoadingText"></span>
+    </div>
+
+    <div x-show="!dealMap && !dealLoading" class="bg-white border border-dashed border-sand-300 rounded-3xl p-10 text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center"><i class="fa-solid fa-diagram-project"></i></div>
+      <div class="font-bold text-ink-900 mt-3">No deal mapped yet</div>
+      <div class="text-sm text-ink-500 mt-1">Load the sample deal (MSA, SOW, DPA and an older NDA) or map your own contracts.</div>
+    </div>
+
+    <template x-if="dealMap">
+      <div class="space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Graph -->
+          <div class="lg:col-span-2 bg-white border border-sand-200 rounded-3xl overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-sand-200">
+              <div class="text-sm font-bold text-ink-900">Documents, clauses and how they connect</div>
+              <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-500">
+                <span><i class="fa-solid fa-minus" style="color:#DC2626"></i> conflict</span>
+                <span><i class="fa-solid fa-minus" style="color:#8E5333"></i> prevails</span>
+                <span><i class="fa-solid fa-minus" style="color:#D97706"></i> overrides</span>
+                <span><i class="fa-solid fa-minus" style="color:#2563EB"></i> termination triggers</span>
+                <span><i class="fa-solid fa-minus" style="color:#78716C"></i> supersedes</span>
+                <span><i class="fa-solid fa-minus" style="color:#C9BFB2"></i> refers to</span>
+              </div>
+            </div>
+            <div id="deal-graph" class="w-full" style="height: 540px" aria-label="Deal graph. Use the effective terms table below for a text version."></div>
+            <div class="px-4 py-2 border-t border-sand-200 text-[11px] text-ink-500">Click a line or a clause to see the exact contract text behind it. An edge is drawn only when a quoted clause supports it.</div>
+          </div>
+
+          <!-- Evidence drawer -->
+          <aside class="bg-white border border-sand-200 rounded-3xl p-5 lg:max-h-[600px] overflow-y-auto" aria-live="polite">
+            <template x-if="!dealEvidence">
+              <div class="text-sm text-ink-500">
+                <div class="font-bold text-ink-900 mb-2">Evidence</div>
+                Select a line or clause in the map, or any citation below, to read the clause it comes from.
+                <div class="mt-4 space-y-2">
+                  <template x-for="d in dealMap.documents" :key="d.id">
+                    <div class="text-xs p-3 rounded-2xl bg-sand-50 border border-sand-200">
+                      <b x-text="d.doc_type"></b> · <span x-text="d.title"></span>
+                      <div class="text-ink-500 mt-0.5"><span x-text="d.facts.length"></span> cited facts</div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </template>
+            <template x-if="dealEvidence">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider font-semibold" :style="'color:' + dealEdgeColor(dealEvidence.kind)" x-text="dealEvidence.kindLabel"></div>
+                    <div class="font-bold text-ink-900 text-sm mt-0.5" x-text="dealEvidence.title"></div>
+                  </div>
+                  <button @click="dealEvidence = null" class="w-7 h-7 rounded-full bg-sand-100 hover:bg-sand-200 text-ink-700 shrink-0" aria-label="Close evidence"><i class="fa-solid fa-xmark text-xs"></i></button>
+                </div>
+                <div class="mt-3 space-y-3">
+                  <template x-for="(c, i) in dealEvidence.cites" :key="i">
+                    <figure class="rounded-2xl border border-sand-200 bg-sand-50 p-3">
+                      <figcaption class="text-[11px] font-semibold text-ink-700 flex items-center justify-between gap-2">
+                        <span x-text="c.doc_type + ' §' + c.section + (c.section_title ? ' · ' + c.section_title : '')"></span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold" :class="c.source === 'ai' ? 'bg-brand-100 text-brand-700' : 'bg-sand-200 text-ink-700'" x-text="c.source === 'ai' ? 'AI-extracted' : 'rule-extracted'"></span>
+                      </figcaption>
+                      <blockquote class="text-[13px] text-ink-800 mt-1.5 leading-relaxed border-l-2 border-brand-500 pl-2.5" x-text="'“' + c.quote + '”'"></blockquote>
+                    </figure>
+                  </template>
+                </div>
+              </div>
+            </template>
+          </aside>
+        </div>
+
+        <!-- Effective terms -->
+        <section class="bg-white border border-sand-200 rounded-3xl p-5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-ink-900">Effective terms</div>
+              <div class="text-xs text-ink-500">Which clause actually governs, applying the deal's own precedence, override and supersession clauses.</div>
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <template x-for="t in dealMap.effective_terms" :key="t.topic">
+              <div class="rounded-2xl border p-4" :class="t.status === 'conflict' ? 'border-red-200 bg-red-50/40' : 'border-sand-200 bg-sand-50'">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-semibold text-sm text-ink-900" x-text="t.topic"></div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide"
+                        :class="t.status === 'conflict' ? 'bg-red-100 text-red-700' : (t.status === 'review' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700')"
+                        x-text="t.status === 'conflict' ? 'Conflict: review' : (t.status === 'consistent' ? 'Consistent' : (t.status === 'review' ? 'Review' : 'Resolved'))"></span>
+                </div>
+                <div class="mt-2 space-y-2">
+                  <template x-for="(r, i) in t.rows" :key="i">
+                    <div class="text-xs">
+                      <div class="flex items-baseline justify-between gap-2">
+                        <span class="text-ink-500" x-text="r.scope"></span>
+                        <span class="font-bold text-ink-900 text-right" x-text="r.value"></span>
+                      </div>
+                      <div class="flex flex-wrap gap-1 mt-1">
+                        <template x-for="(c, j) in r.governed_by" :key="'g'+j">
+                          <button @click="showCitation(c, 'Governs: ' + t.topic)" class="px-2 py-0.5 rounded-lg bg-white border border-sand-300 hover:border-brand-500 text-[11px] font-semibold text-ink-800" x-text="c.doc_type + ' §' + c.section"></button>
+                        </template>
+                        <template x-for="(c, j) in (r.because || [])" :key="'b'+j">
+                          <button @click="showCitation(c, 'Why: ' + t.topic)" class="px-2 py-0.5 rounded-lg bg-brand-50 border border-brand-200 hover:border-brand-500 text-[11px] text-brand-700" x-text="'because ' + c.doc_type + ' §' + c.section"></button>
+                        </template>
+                      </div>
+                      <div x-show="r.note" class="text-[11px] text-red-700 mt-1" x-text="r.note"></div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </template>
+          </div>
+        </section>
+
+        <!-- Cascade simulator -->
+        <section class="bg-white border border-sand-200 rounded-3xl p-5">
+          <div class="font-bold text-ink-900">What happens if…</div>
+          <div class="text-xs text-ink-500">Pick an event. Each consequence is computed from the cited clauses and dated.</div>
+          <div class="mt-3 flex flex-wrap items-end gap-2">
+            <label class="text-xs text-ink-700">Event
+              <select x-model="dealSimForm.event" class="mt-1 block rounded-xl border border-sand-300 bg-sand-50 px-3 py-2 text-sm">
+                <template x-for="(label, key) in dealMap.events" :key="key"><option :value="key" x-text="label"></option></template>
+              </select>
+            </label>
+            <label class="text-xs text-ink-700" x-show="dealSimForm.event.startsWith('terminate')">Document
+              <select x-model="dealSimForm.document_type" class="mt-1 block rounded-xl border border-sand-300 bg-sand-50 px-3 py-2 text-sm">
+                <template x-for="d in dealMap.documents" :key="d.id"><option :value="d.doc_type" x-text="d.doc_type"></option></template>
+              </select>
+            </label>
+            <label class="text-xs text-ink-700">Starting
+              <input type="date" x-model="dealSimForm.start_date" class="mt-1 block rounded-xl border border-sand-300 bg-sand-50 px-3 py-2 text-sm" />
+            </label>
+            <button @click="runDealSim()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold"><i class="fa-solid fa-play mr-1"></i>Simulate</button>
+            <button x-show="dealSim && dealSim.steps.length" @click="downloadDealIcs()" class="px-4 py-2.5 rounded-xl bg-white border border-sand-300 hover:bg-sand-100 text-ink-900 text-sm font-semibold"><i class="fa-regular fa-calendar-plus text-brand-600 mr-1"></i>Add to calendar (.ics)</button>
+          </div>
+
+          <template x-if="dealSim">
+            <ol class="mt-5 relative border-l-2 border-sand-200 ml-3 space-y-4">
+              <template x-for="(s, i) in dealSim.steps" :key="i">
+                <li class="ml-5">
+                  <span class="absolute -left-[9px] w-4 h-4 rounded-full border-2 border-white" :style="'background:' + dealStepColor(s.kind)"></span>
+                  <div class="text-[11px] font-mono text-ink-500" x-text="formatDealDate(s.date)"></div>
+                  <div class="text-sm font-bold text-ink-900" x-text="s.title"></div>
+                  <div class="text-xs text-ink-700" x-text="s.detail"></div>
+                  <button x-show="s.citation" @click="showCitation(s.citation, s.title)" class="mt-1 px-2 py-0.5 rounded-lg bg-sand-50 border border-sand-300 hover:border-brand-500 text-[11px] text-ink-800" x-text="s.citation ? ('source: ' + s.citation.doc_type + ' §' + s.citation.section) : ''"></button>
+                </li>
+              </template>
+              <li x-show="!dealSim.steps.length" class="ml-5 text-sm text-ink-500">No clause in this deal is triggered by this event.</li>
+            </ol>
+          </template>
+          <div x-show="dealSim" class="text-[11px] text-ink-500 mt-4" x-text="dealSim ? dealSim.disclaimer : ''"></div>
+        </section>
+      </div>
+    </template>
+  </main>
+
   <main x-show="view === 'audit'" x-cloak class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
@@ -1214,6 +1396,15 @@
         copilotInput: '',
         copilotLoading: false,
 
+        // Deal Map
+        dealMap: null,
+        dealLoading: false,
+        dealLoadingText: '',
+        dealEvidence: null,
+        dealSim: null,
+        dealSimForm: { event: 'terminate_convenience', document_type: 'MSA', start_date: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) },
+        dealPickerOpen: false,
+        dealPickIds: [],
         dealRoomSelectedIds: [],
         dealRoomLoading: false,
         dealRoomResult: null,
@@ -1297,6 +1488,175 @@
             a.remove();
             setTimeout(() => URL.revokeObjectURL(a.href), 1000);
           } catch (e) { this.notify('Export failed', 'error'); }
+        },
+
+        // ---------------- Deal Map ----------------
+        openDealMap() {
+          this.view = 'dealmap';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (this.dealMap) this.$nextTick(() => this.renderDealGraph());
+        },
+
+        async loadDemoDeal(mode) {
+          this.dealLoading = true;
+          this.dealLoadingText = mode === 'ai'
+            ? 'Reading the four documents with the live AI model and checking every quote… this can take a minute.'
+            : 'Loading the sample deal…';
+          this.dealEvidence = null; this.dealSim = null;
+          try {
+            const res = await this.apiFetch('/api/v1/deals/demo?mode=' + mode, { method: 'POST' });
+            if (!res.ok) throw new Error((await res.json()).detail || 'Could not build the deal map');
+            this.dealMap = await res.json();
+            await this.loadContracts();
+            this.notify('Deal Map ready: ' + this.dealMap.graph.edges.length + ' cited connections');
+          } catch (e) { this.notify(e.message || 'Deal Map failed', 'error'); }
+          finally {
+            this.dealLoading = false;
+            this.$nextTick(() => this.renderDealGraph());
+          }
+        },
+
+        async mapMyContracts() {
+          this.dealLoading = true;
+          this.dealLoadingText = 'Reading your contracts with the AI model and checking every quote…';
+          this.dealEvidence = null; this.dealSim = null;
+          try {
+            const res = await this.apiFetch('/api/v1/deals', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ title: 'My Deal Map', contract_ids: this.dealPickIds }),
+            });
+            if (!res.ok) throw new Error((await res.json()).detail || 'Could not build the deal map');
+            this.dealMap = await res.json();
+            this.dealPickerOpen = false;
+          } catch (e) { this.notify(e.message || 'Deal Map failed', 'error'); }
+          finally {
+            this.dealLoading = false;
+            this.$nextTick(() => this.renderDealGraph());
+          }
+        },
+
+        dealEdgeColor(kind) {
+          return { conflict: '#DC2626', precedence: '#8E5333', override: '#D97706', triggers: '#2563EB',
+                   supersedes: '#78716C', references: '#C9BFB2' }[kind] || '#78716C';
+        },
+
+        dealStepColor(kind) {
+          return { notice: '#8E5333', termination: '#1D1A18', cascade: '#2563EB', deadline: '#DC2626',
+                   survival: '#059669', option: '#D97706', exposure: '#DC2626', note: '#78716C' }[kind] || '#78716C';
+        },
+
+        formatDealDate(iso) {
+          try { return new Date(iso + 'T00:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
+          catch (e) { return iso; }
+        },
+
+        renderDealGraph() {
+          const el = document.getElementById('deal-graph');
+          if (!el || !this.dealMap || typeof window.cytoscape !== 'function') return;
+          if (window._dealCy) { window._dealCy.destroy(); window._dealCy = null; }
+          const g = JSON.parse(JSON.stringify(this.dealMap.graph));
+          const docs = g.nodes.filter(n => n.kind === 'document');
+          const order = ['MSA', 'SOW', 'DPA', 'NDA'];
+          docs.sort((a, b) => (order.indexOf(a.label) + 99) % 99 - (order.indexOf(b.label) + 99) % 99);
+          const pos = {};
+          docs.forEach((d, i) => {
+            const clauses = g.nodes.filter(n => n.parent === d.id)
+              .sort((a, b) => parseFloat(a.label.split('§')[1]) - parseFloat(b.label.split('§')[1]));
+            clauses.forEach((c, j) => { pos[c.id] = { x: i * 250, y: j * 64 }; });
+            if (!clauses.length) pos[d.id] = { x: i * 250, y: 0 };
+          });
+          const ids = new Set(g.nodes.map(n => n.id));
+          const elements = [
+            ...g.nodes.map(n => ({ data: { id: n.id, parent: n.parent, label: n.kind === 'document' ? n.label + '  ·  ' + n.title : n.label + '  ' + n.title, kind: n.kind }, position: pos[n.id] })),
+            ...g.edges.filter(e => ids.has(e.source) && ids.has(e.target)).map(e => ({ data: { id: e.id, source: e.source, target: e.target, label: e.label, kind: e.kind } })),
+          ];
+          const cy = window.cytoscape({
+            container: el, elements, layout: { name: 'preset', padding: 30 },
+            wheelSensitivity: 0.2, minZoom: 0.3, maxZoom: 2.5,
+            style: [
+              { selector: 'node[kind = "document"]', style: { 'background-color': '#F6F3EE', 'border-color': '#DDD4C8', 'border-width': 1.5,
+                'label': 'data(label)', 'text-valign': 'top', 'text-halign': 'center', 'font-size': 11, 'font-weight': 700, 'color': '#1D1A18',
+                'text-wrap': 'ellipsis', 'text-max-width': 220, 'padding': 14, 'shape': 'round-rectangle' } },
+              { selector: 'node[kind = "clause"]', style: { 'background-color': '#FFFFFF', 'border-color': '#A46441', 'border-width': 1.5,
+                'shape': 'round-rectangle', 'width': 190, 'height': 40, 'label': 'data(label)', 'font-size': 10, 'color': '#2A2522',
+                'text-valign': 'center', 'text-halign': 'center', 'text-wrap': 'ellipsis', 'text-max-width': 176 } },
+              { selector: 'edge', style: { 'width': 2, 'curve-style': 'unbundled-bezier', 'control-point-distances': [40], 'control-point-weights': [0.5],
+                'target-arrow-shape': 'triangle', 'arrow-scale': 0.9, 'opacity': 0.85, 'line-color': '#78716C', 'target-arrow-color': '#78716C' } },
+              { selector: 'edge[kind = "conflict"]', style: { 'line-color': '#DC2626', 'target-arrow-shape': 'none', 'line-style': 'dashed', 'width': 2.5 } },
+              { selector: 'edge[kind = "precedence"]', style: { 'line-color': '#8E5333', 'target-arrow-color': '#8E5333', 'width': 2.5 } },
+              { selector: 'edge[kind = "override"]', style: { 'line-color': '#D97706', 'target-arrow-color': '#D97706', 'width': 2.5 } },
+              { selector: 'edge[kind = "triggers"]', style: { 'line-color': '#2563EB', 'target-arrow-color': '#2563EB' } },
+              { selector: 'edge[kind = "supersedes"]', style: { 'line-color': '#78716C', 'target-arrow-color': '#78716C', 'line-style': 'dotted' } },
+              { selector: 'edge[kind = "references"]', style: { 'line-color': '#DDD4C8', 'target-arrow-color': '#DDD4C8', 'width': 1.5 } },
+              { selector: 'edge:selected, edge.hl', style: { 'width': 4.5, 'opacity': 1, 'label': 'data(label)', 'font-size': 10,
+                'text-background-color': '#FFFFFF', 'text-background-opacity': 0.95, 'text-background-padding': 3, 'color': '#1D1A18' } },
+              { selector: 'node:selected, node.hl', style: { 'border-width': 3.5, 'border-color': '#8E5333', 'background-color': '#F6EFEA' } },
+              { selector: '.dim', style: { 'opacity': 0.18 } },
+            ],
+          });
+          window._dealCy = cy;
+          cy.fit(undefined, 30);
+          cy.on('tap', 'edge', evt => {
+            const e = this.dealMap.graph.edges.find(x => x.id === evt.target.id());
+            if (!e) return;
+            this.focusDealElements([e.source, e.target], [e.id]);
+            this.dealEvidence = { kind: e.kind, kindLabel: e.kind === 'precedence' ? 'prevails' : e.kind, title: e.label, cites: e.evidence };
+          });
+          cy.on('tap', 'node[kind = "clause"]', evt => {
+            const [docId, sec] = evt.target.id().split('#');
+            const doc = this.dealMap.documents.find(d => d.id === docId);
+            if (!doc) return;
+            const facts = doc.facts.filter(f => f.section === sec);
+            const title = (doc.sections.find(s => s.section_number === sec) || {}).title || '';
+            const seen = new Set();
+            const cites = facts.filter(f => !seen.has(f.quote) && seen.add(f.quote)).map(f => ({ doc_type: doc.doc_type, section: sec, section_title: title, quote: f.quote, source: f.source }));
+            const edgeIds = this.dealMap.graph.edges.filter(e => e.source === evt.target.id() || e.target === evt.target.id()).map(e => e.id);
+            this.focusDealElements([evt.target.id()], edgeIds);
+            this.dealEvidence = { kind: 'clause', kindLabel: facts.map(f => f.type.replaceAll('_', ' ')).join(' · '), title: doc.doc_type + ' §' + sec + ' ' + title, cites };
+          });
+          cy.on('tap', evt => { if (evt.target === cy) { cy.elements().removeClass('dim hl'); } });
+        },
+
+        focusDealElements(nodeIds, edgeIds) {
+          const cy = window._dealCy; if (!cy) return;
+          cy.elements().removeClass('hl').addClass('dim');
+          nodeIds.forEach(id => { const n = cy.getElementById(id); n.removeClass('dim').addClass('hl'); n.ancestors().removeClass('dim'); });
+          edgeIds.forEach(id => { const e = cy.getElementById(id); e.removeClass('dim').addClass('hl'); e.connectedNodes().removeClass('dim'); e.connectedNodes().ancestors().removeClass('dim'); });
+        },
+
+        showCitation(c, title) {
+          if (!c) return;
+          this.dealEvidence = { kind: 'citation', kindLabel: 'source clause', title, cites: [c] };
+          const id = c.document_id + '#' + c.section;
+          this.focusDealElements([id], []);
+          const n = window._dealCy && window._dealCy.getElementById(id);
+          if (n && n.length) window._dealCy.animate({ center: { eles: n }, duration: 250 });
+          const graph = document.getElementById('deal-graph');
+          if (graph) graph.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        },
+
+        async runDealSim() {
+          if (!this.dealMap) return;
+          try {
+            const res = await this.apiFetch('/api/v1/deals/' + this.dealMap.id + '/simulate', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(this.dealSimForm),
+            });
+            if (!res.ok) throw new Error('Simulation failed');
+            this.dealSim = await res.json();
+          } catch (e) { this.notify(e.message, 'error'); }
+        },
+
+        async downloadDealIcs() {
+          const f = this.dealSimForm;
+          const url = '/api/v1/deals/' + this.dealMap.id + '/simulate.ics?event=' + encodeURIComponent(f.event)
+            + '&document_type=' + encodeURIComponent(f.document_type) + '&start_date=' + encodeURIComponent(f.start_date);
+          const res = await this.apiFetch(url);
+          if (!res.ok) { this.notify('Calendar export failed', 'error'); return; }
+          const blob = await res.blob();
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob); a.download = 'deal_cascade_' + f.event + '.ics';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         },
 
         async init() {

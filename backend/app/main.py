@@ -7,6 +7,7 @@ from typing import AsyncGenerator
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.v1 import deals, analysis, auth, contracts, copilot, playbook, stream
 from app.config import settings
@@ -65,6 +66,13 @@ async def health_check() -> dict[str, str]:
     else:
         storage = "sqlite (local file)"
     return {"status": "healthy", "version": settings.APP_VERSION, "storage": storage}
+
+
+# Vendored front-end libraries (e.g. Cytoscape.js, MIT) served locally: no CDN needed
+# during a live demo. On Vercel the same files are served from frontend/public/vendor.
+_vendor_dir = settings.STATIC_DIR / "vendor"
+if _vendor_dir.exists():
+    app.mount("/vendor", StaticFiles(directory=_vendor_dir), name="vendor")
 
 
 @app.get("/", response_model=None)

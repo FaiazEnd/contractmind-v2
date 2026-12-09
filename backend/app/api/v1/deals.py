@@ -26,7 +26,7 @@ from app.services.sample_deal import DEAL_DOCUMENTS, DEAL_TITLE
 
 router = APIRouter(prefix="/deals", tags=["deal-map"])
 
-DEMO_FACTS_PATH = Path(__file__).resolve().parents[2] / "app" / "data" / "demo_deal_facts.json"
+DEMO_FACTS_PATH = Path(__file__).resolve().parents[2] / "data" / "demo_deal_facts.json"
 
 
 class DealCreate(BaseModel):

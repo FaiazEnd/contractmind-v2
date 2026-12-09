@@ -303,6 +303,9 @@ def build_graph(docs: list[dict[str, Any]]) -> dict[str, Any]:
         for i in range(len(vals)):
             for j in range(i + 1, len(vals)):
                 (d1, f1, k1), (d2, f2, k2) = vals[i], vals[j]
+                if ftype == "liability_cap" and str(f1["value"].get("scope", "general")).lower() != \
+                        str(f2["value"].get("scope", "general")).lower():
+                    continue  # caps for different subjects layer; they do not conflict
                 if d1["id"] != d2["id"] and k1 != k2:
                     edge("conflict", f"{d1['id']}#{f1['section']}", f"{d2['id']}#{f2['section']}",
                          f"{TOPIC_OF.get(ftype, ftype)}: {k1} vs {k2}", [_cite(d1, f1), _cite(d2, f2)])
