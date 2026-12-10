@@ -135,16 +135,17 @@ def test_full_e2e_workflow() -> None:
         assert dr["conflict_count"] >= 2
         assert 0.0 <= dr["deal_alignment_score"] <= 100.0
 
-        # 12. MCP JSON-RPC Server
+        # 12. MCP server (official MCP SDK, Streamable HTTP)
+        mcp_headers = {"Accept": "application/json, text/event-stream", "MCP-Protocol-Version": "2025-11-25"}
         r_mcp_list = client.post(
-            "/mcp",
+            "/mcp", headers=mcp_headers,
             json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
         )
         assert r_mcp_list.status_code == 200
-        assert len(r_mcp_list.json()["result"]["tools"]) == 6
+        assert len(r_mcp_list.json()["result"]["tools"]) == 10
 
         r_mcp_call = client.post(
-            "/mcp",
+            "/mcp", headers=mcp_headers,
             json={
                 "jsonrpc": "2.0",
                 "id": 2,
@@ -156,7 +157,9 @@ def test_full_e2e_workflow() -> None:
             },
         )
         assert r_mcp_call.status_code == 200
-        assert len(r_mcp_call.json()["result"]["data"]) == 2
+        call = r_mcp_call.json()["result"]
+        assert not call.get("isError")
+        assert len(call["structuredContent"]["result"]) == 2
 
         # 13. Audit Summary & Cleanup
         r_audit = client.get("/api/v1/analysis/audit/summary")

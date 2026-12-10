@@ -74,6 +74,11 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "*"  # comma-separated list of allowed origins
     LLM_RATE_LIMIT_PER_MINUTE: int = 20
     MAX_UPLOAD_MB: int = 10
+    # Public URL of this deployment (used in MCP protected-resource metadata).
+    PUBLIC_BASE_URL: str = "http://localhost:8000"
+    # Comma-separated Host header values accepted by the MCP endpoint (DNS-rebinding
+    # protection). Empty disables the check; bearer auth still applies.
+    MCP_ALLOWED_HOSTS: str = ""
 
     # Retrieval weights for fusing BM25 and dense rankings (weighted RRF). Tuned on a
     # CUAD dev split, not the test split; see docs/RETRIEVAL_BENCHMARK.md.
