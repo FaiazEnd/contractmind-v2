@@ -1,17 +1,17 @@
 # 🏛️ ContractMind v2.0 — The Ultimate Master Architecture & Reproduction Prompt (A-Z)
 
-> **Document Version:** 2.1.0  
-> **Target Project:** ContractMind v2.0 (Autonomous Multi-Agent Legal Intelligence, Negotiation & Deal Room Suite)  
+> **Document Version:** 2.2.0  
+> **Target Project:** ContractMind v2.0 (Autonomous Multi-Agent Legal Intelligence, Negotiation, Deal Map & Deal Room Suite)  
 > **Track:** JusticeSphere_AI — AI Builders Congress 2026  
-> **Repository:** [https://github.com/Faiazzend/JusticeSphereAI](https://github.com/Faiazzend/JusticeSphereAI)
+> **Repository:** [https://github.com/FaiazEnd/contractmind-v2](https://github.com/FaiazEnd/contractmind-v2)
 
 ---
 
 ```markdown
 You are an elite Principal AI Systems Architect and Legal Tech Engineer.
-Build "ContractMind v2.0" from scratch: an enterprise-grade, autonomous multi-agent legal intelligence platform that ingests commercial contracts, conducts adversarial negotiation debate, synthesizes consensus redlines with authentic Word Track Changes, extracts structured obligation matrices, enables side-by-side synchronized document review, provides an in-studio Legal AI Copilot, performs Deal Room cross-contract contradiction audits, evaluates custom playbook compliance scores, and empowers lawyers to filter redlines, interactively accept/reject clause revisions, and rewrite prompt instructions to regenerate redlines on demand.
+Build "ContractMind v2.0" from scratch: an enterprise-grade, autonomous multi-agent legal intelligence platform that ingests commercial contracts, runs whole-contract AI risk review with verbatim-quote evidence guardrails and independent model verification alongside a deterministic regex baseline, conducts adversarial negotiation debate, synthesizes consensus redlines with authentic Word Track Changes, extracts structured obligation matrices, builds cited multi-document Deal Map knowledge graphs with effective-term resolution and event cascade simulation, enables side-by-side synchronized document review, provides an in-studio Grounded Legal AI Copilot backed by 7,393 real CUAD v1 clauses, evaluates custom playbook compliance scores, enforces JWT authentication with per-user ownership isolation and rate limiting, and empowers lawyers to filter redlines, interactively accept/reject clause revisions, and rewrite prompt instructions to regenerate redlines on demand.
 
-Implement the system strictly following the exact architectural specifications, data models, agent graphs, styling design system, and API protocols below.
+Implement the system strictly following the exact architectural specifications, data models, agent graphs, security controls, styling design system, and API protocols below.
 
 ================================================================================
 TABLE OF CONTENTS
@@ -19,51 +19,55 @@ TABLE OF CONTENTS
 1. High-Level Architecture & Technical Stack
 2. Directory Structure & File Hierarchy
 3. Database Models & Schema Specifications
-4. PDF Ingestion, Table Extraction & PII Redaction
-5. Contextual RAG & Semantic Chunking Engine
-6. Multi-Agent StateGraph Pipeline (Adversarial + Arbiter Personas)
-7. Multi-Provider LLM Gateway & Fallback Simulator
-8. Word (.docx) OpenXML Track Changes & Clean Executable Export Engine
-9. RFC 5545 iCalendar (.ics) Obligation Deadlines Sync Engine
-10. Model Context Protocol (MCP) Server
-11. Token & Cost Telemetry Engine
-12. Interactive Redline Decisions, AI Prompt Rewriting & Risk-Level Filtering
-13. Synchronized Dual-Pane Document Canvas & Side-by-Side Review
-14. Grounded Legal AI Copilot & CFO Briefing Generator
-15. Deal Room Cross-Contract Contradiction & Precedence Analyzer
-16. Playbook Rule Adherence & Policy Deviation Scorer
-17. FastAPI REST API & Streaming Endpoints
-18. Frontend: Alpine.js & Tailwind Neo-Legal Studio v2.0
-19. Deployment & Production Orchestration
-20. Verification Checklist
+4. Security, Authentication, Ownership Isolation & Abuse Controls
+5. PDF Ingestion, Table Extraction & PII Redaction
+6. Retrieval Engine & CUAD v1 Precedent Corpus (Measured Benchmarks)
+7. Multi-Agent StateGraph Pipeline, Evidence Guardrails & Verifier Role
+8. Role-Based Multi-Provider LLM Gateway & Fallback Simulator
+9. Word (.docx) OpenXML Track Changes & Clean Executable Export Engine
+10. RFC 5545 iCalendar (.ics) Obligation & Cascade Deadlines Sync Engine
+11. Model Context Protocol (MCP) Server
+12. Token & Cost Telemetry Engine
+13. Interactive Redline Decisions, AI Prompt Rewriting & Risk-Level Filtering
+14. Synchronized Dual-Pane Document Canvas & Side-by-Side Review
+15. Grounded Legal AI Copilot & CFO Briefing Generator
+16. Deal Map Cited Knowledge Graph, Cascade Simulator & Deal Room Analyzer
+17. Playbook Rule Adherence & Policy Deviation Scorer
+18. FastAPI REST API & Streaming Endpoints
+19. Frontend: Alpine.js, Compiled Tailwind CSS & Cytoscape.js Deal Map Studio
+20. Deployment, Evaluation Scripts & Verification Checklist
 
 ================================================================================
 1. HIGH-LEVEL ARCHITECTURE & TECHNICAL STACK
 ================================================================================
-- Backend Framework: FastAPI (Python 3.10+) with async endpoints and lifespan database initialization.
-- Database: SQLite with async SQLAlchemy 2.0 (aiosqlite). Fallback to /tmp paths if VERCEL=1 is detected.
-- Vector Engine: ChromaDB persistent client with automatic fallback to in-memory term-frequency cosine scorer.
-- Document Processing: PyMuPDF (fitz) for text and tabular layout extraction, python-docx with custom OpenXML manipulation for Track Changes and Clean execution drafts.
-- Calendar Protocol: Native RFC 5545 iCalendar generation for obligation deadlines, audit windows, and contract renewals.
-- Agent Architecture: StateGraph pattern with 4 specialized roles:
-  1. Auditor Agent (Enterprise defender, compliance auditor)
-  2. Opposing Counsel Agent (Counterparty negotiator, aggressive pusher)
-  3. Redline Synthesizer Agent (Consensus arbiter, diff builder, composite scorer)
-  4. Obligation Extractor Agent (Calendar extractor, role matrix, penalty monitor)
-- Deal Room Intelligence: Cross-contract contradiction detector evaluating multiple interrelated agreements (e.g. MSA, SOW, DPA, SLA) for conflicting liability caps, governing law traps, and termination discrepancies.
-- Interactive Workspace:
-  - Synchronized dual-pane side-by-side canvas (Original Ingested Draft vs Redlined Consensus Draft).
-  - Grounded Legal Copilot chat drawer with RAG citations, CFO briefings, and pushback email drafting.
-  - Custom Playbook adherence scorer (0-100%) with rule-level compliance checks.
-  - Risk-level filtering pills (Critical, High, Medium, Low) and decision filters (Accepted, Rejected, Pending).
-- Protocol: Model Context Protocol (MCP) HTTP/JSON-RPC gateway exposing tools.
-- Frontend: Single-Page Application (SPA) built using Alpine.js 3.14, Tailwind CSS, FontAwesome 6, Plus Jakarta Sans, and JetBrains Mono. Zero React build step required for core UI. Includes an interactive 7-step guided rundown tour with high-intensity glowing halo spotlights.
-- Deployment: Fully configured for both local 1-click batch execution and Vercel Multi-Service deployment.
+- Backend Framework: FastAPI (Python 3.10+) with async endpoints and lifespan startup (security validation, schema init, and CUAD precedent indexing).
+- Database:
+  - Production / Cloud: PostgreSQL via async SQLAlchemy 2.0 + `asyncpg` + `pgvector` (`DATABASE_URL` / `POSTGRES_URL`, `NullPool` + `statement_cache_size=0` for Neon/PgBouncer, `pg_advisory_xact_lock` for safe serverless cold-start migrations).
+  - Local Dev / Fallback: SQLite via `aiosqlite` (`backend/data/contractmind.db`, or `/tmp/contractmind.db` if `VERCEL=1` without `DATABASE_URL`).
+- Retrieval & Precedent Engine:
+  - Section- and sentence-aware chunking (up to 900 chars, never splitting mid-sentence or across sections) persisted in `contract_chunks` (`pgvector` `vector(256)` on Postgres, JSON + numpy on SQLite).
+  - BM25 lexical ranking + optional dense embeddings (`wordllama`) fused via weighted Reciprocal Rank Fusion (RRF). Dense weights default to `0.0` based on CUAD v1 dev/test benchmarks (`docs/RETRIEVAL_BENCHMARK.md`).
+  - Precedent corpus: **7,393 real commercial contract clauses** from **CUAD v1** (The Atticus Project, CC BY 4.0) stored in `backend/app/data/cuad_precedents.json` + precomputed `cuad_precedents_emb.npy`.
+- Document Processing: PyMuPDF (`pymupdf>=1.24.10,<2` to stay within Vercel bundle limits) for text and Markdown table extraction, `python-docx` with custom OpenXML manipulation for Track Changes and Clean execution drafts.
+- Security & Multi-Tenancy:
+  - Mandatory Bearer JWT authentication across all `/api/v1/*` (except `/api/v1/auth/*`) and `/mcp*` routes, with automatic private guest workspaces (`POST /api/v1/auth/guest`) for zero-friction studio demos.
+  - Direct `bcrypt` password hashing (72-byte UTF-8 safe, compatible with `bcrypt>=4.0` / `5.x`), per-user `owner_id` ownership checks (returning 404 on foreign IDs), `ADMIN_TOKEN` / `role == "admin"` guards on global config/reset routes, sliding-window LLM rate limiting (`20/min`), upload file-signature + size validation (`MAX_UPLOAD_MB=10`), and production startup refusal if `SECRET_KEY` is default or `< 32` chars.
+- Agent Architecture: Sequential `StateGraph` with 4 specialized nodes:
+  1. Auditor Agent: Whole-contract batched LLM risk classifier (`clause_classifier.py`) with verbatim-quote evidence guardrail + independent `verifier` model + 10-category deterministic regex baseline.
+  2. Opposing Counsel Agent: Counterparty negotiator defending commercial vendor leverage.
+  3. Redline Synthesizer Agent: Consensus arbiter drafting balanced redlines (batched for speed, grounded in CUAD v1 precedents) and computing word-level diffs + composite risk score.
+  4. Obligation Extractor Agent: Calendar matrix, obligor/recipient roles, triggers, and breach penalties.
+- Multi-Document Intelligence:
+  - **Deal Map**: Cited cross-document knowledge graph (MSA, SOW, DPA, Order Form, etc.), effective-term resolution across precedence/amendments, and dated event cascade simulator with `.ics` export.
+  - **Deal Room Contradiction Analyzer**: Fast deterministic cross-contract conflict audit (liability caps, governing law, termination cure windows, order of precedence, AI data training leaks).
+- Protocol: Authenticated Model Context Protocol (MCP) HTTP/JSON-RPC gateway (`/mcp`, `/mcp/tools`).
+- Frontend: Single-Page Application (SPA) built with Alpine.js 3.14, **compiled Tailwind CSS** (`frontend/styles/tailwind.config.js` → `vendor/app.css`, no Play CDN), vendored **Cytoscape.js** (`vendor/cytoscape.min.js`) for Deal Map graphs, FontAwesome 6, Plus Jakarta Sans, and JetBrains Mono.
+- Deployment: Configured for both local 1-click launch (`launch.py` / `run_contractmind.bat`) and Vercel Multi-Service deployment (`vercel.json`).
 
 ================================================================================
 2. DIRECTORY STRUCTURE & FILE HIERARCHY
 ================================================================================
-Create the following directory layout:
+Create and maintain the following directory layout:
 ├── backend/
 │   ├── app/
 │   │   ├── agents/
@@ -72,6 +76,7 @@ Create the following directory layout:
 │   │   │   │   ├── obligation_agent.py
 │   │   │   │   ├── opposing_agent.py
 │   │   │   │   └── redline_agent.py
+│   │   │   ├── clause_classifier.py
 │   │   │   ├── graph.py
 │   │   │   ├── llm_client.py
 │   │   │   └── state.py
@@ -81,15 +86,24 @@ Create the following directory layout:
 │   │   │   │   ├── auth.py
 │   │   │   │   ├── contracts.py
 │   │   │   │   ├── copilot.py
+│   │   │   │   ├── deals.py
 │   │   │   │   ├── playbook.py
 │   │   │   │   └── stream.py
 │   │   │   └── deps.py
 │   │   ├── core/
+│   │   │   └── security.py
+│   │   ├── data/
+│   │   │   ├── ATTRIBUTION.md
+│   │   │   ├── cuad_precedents.json
+│   │   │   ├── cuad_precedents_emb.npy
+│   │   │   └── demo_deal_facts.json
 │   │   ├── mcp_server/
 │   │   │   └── fastserver.py
 │   │   ├── models/
 │   │   │   ├── audit.py
+│   │   │   ├── chunk.py
 │   │   │   ├── contract.py
+│   │   │   ├── deal.py
 │   │   │   └── user.py
 │   │   ├── schemas/
 │   │   │   ├── contract_schemas.py
@@ -99,27 +113,59 @@ Create the following directory layout:
 │   │   ├── services/
 │   │   │   ├── calendar_service.py
 │   │   │   ├── cross_contract_service.py
+│   │   │   ├── deal_graph.py
 │   │   │   ├── diff_engine.py
+│   │   │   ├── embeddings.py
 │   │   │   ├── export_service.py
+│   │   │   ├── lexical.py
+│   │   │   ├── orchestrator.py
 │   │   │   ├── pdf_processor.py
 │   │   │   ├── playbook_engine.py
-│   │   │   └── rag_engine.py
+│   │   │   ├── rag_engine.py
+│   │   │   ├── sample_contracts.py
+│   │   │   └── sample_deal.py
 │   │   ├── config.py
 │   │   ├── database.py
 │   │   └── main.py
+│   ├── scripts/
+│   │   ├── build_cuad_corpus.py
+│   │   ├── build_demo_deal_facts.py
+│   │   ├── eval_retrieval.py
+│   │   └── eval_risk_detection.py
 │   ├── static/
+│   │   ├── vendor/
+│   │   │   ├── app.css
+│   │   │   ├── cytoscape.LICENSE
+│   │   │   └── cytoscape.min.js
 │   │   └── index.html
 │   ├── tests/
 │   │   ├── test_agents.py
+│   │   ├── test_api_e2e.py
+│   │   ├── test_classifier.py
+│   │   ├── test_deal_map.py
 │   │   ├── test_pdf_processing.py
-│   │   └── test_rag.py
+│   │   ├── test_rag.py
+│   │   └── test_security.py
 │   ├── .env.example
 │   └── requirements.txt
+├── docs/
+│   ├── RETRIEVAL_BENCHMARK.md
+│   ├── RISK_DETECTION_EVAL.md
+│   ├── retrieval_benchmark_dev.json
+│   ├── retrieval_benchmark_test.json
+│   └── risk_detection_eval_reasoning_20261210_run1.json
 ├── frontend/
 │   ├── app/
 │   │   └── route.ts
 │   ├── public/
+│   │   ├── vendor/
+│   │   │   ├── app.css
+│   │   │   ├── cytoscape.LICENSE
+│   │   │   └── cytoscape.min.js
 │   │   └── index.html
+│   ├── styles/
+│   │   ├── input.css
+│   │   └── tailwind.config.js
 │   ├── package.json
 │   └── next.config.js
 ├── launch.py
@@ -130,294 +176,268 @@ Create the following directory layout:
 3. DATABASE MODELS & SCHEMA SPECIFICATIONS
 ================================================================================
 Implement in `backend/app/models/`:
-1. `Contract`:
+1. `User` (`user.py`):
    - `id`: String(36), UUID primary key
+   - `email`: String(255), unique
+   - `full_name`: String(255)
+   - `hashed_password`: String(255) (direct `bcrypt`)
+   - `role`: String(50) (`"user"`, `"guest"`, `"admin"`)
+   - `is_active`: Boolean, default True
+2. `Contract` (`contract.py`):
+   - `id`: String(36), UUID primary key
+   - `owner_id`: String(36), indexed, nullable (enforced for per-user isolation)
    - `title`: String(255)
    - `original_filename`: String(255)
    - `file_path`: String(500)
-   - `status`: String(50), default "uploaded"
+   - `status`: String(50), default `"uploaded"`
    - `error_message`: Text, nullable
-   - `raw_text`: Text
-   - `playbook_name`: String(100), default "Standard Corporate Playbook"
-   - `overall_risk_score`: Float, default 0.0 (0-100 scale)
-   - `extracted_sections`: JSON (list of section objects with section_number, title, text, page_number)
-   - `identified_risks`: JSON (list of risks)
-   - `debate_transcript`: JSON (list of debate turns)
-   - `redlines`: JSON (list of clause diff objects containing {id, section_number, original_text, suggested_text, diff_type, risk_severity, legal_rationale, diff_tokens, accepted, custom_prompt})
-   - `obligations`: JSON (list of operational duties with clause_reference, obligation_type, obligor, recipient, description, due_date_or_trigger, recurrence, penalty_for_breach)
-   - `risk_summary`: JSON (counts of critical, high, medium, low risks)
+   - `raw_text`: Text (PII-redacted)
+   - `playbook_name`: String(100), default `"Standard Corporate Playbook"`
+   - `overall_risk_score`: Float, default `0.0` (0–100 scale)
+   - `extracted_sections`, `identified_risks`, `debate_transcript`, `redlines`, `obligations`, `risk_summary`: JSON
    - `created_at`, `updated_at`: DateTime with UTC timezone
-2. `Playbook`:
+3. `ContractChunk` (`chunk.py`):
+   - `id`: Integer, autoincrement primary key
+   - `contract_id`: String(36), ForeignKey(`contracts.id`, `ondelete="CASCADE"`), indexed
+   - `chunk_index`: Integer
+   - `section_number`: String(32)
+   - `title`: String(255)
+   - `text`: Text
+   - `embedding`: `EmbeddingType` (`pgvector` `Vector(256)` on PostgreSQL, JSON list on SQLite)
+4. `DealMap` (`deal.py`):
+   - `id`: String(36), UUID primary key
+   - `owner_id`: String(36), indexed, nullable=False
+   - `title`: String(255)
+   - `contract_ids`: JSON (list of contract IDs)
+   - `documents`: JSON (list of doc payloads with extracted facts & extraction metadata)
+   - `graph`: JSON (nodes and cited edges)
+   - `effective_terms`: JSON (resolved effective terms & conflict flags)
+   - `created_at`: DateTime with UTC timezone
+5. `Playbook` (`contract.py`):
    - `id`: String(36), UUID primary key
    - `name`: String(100), unique
    - `description`: Text
-   - `rules`: JSON (list of rule definitions: category, standard_requirement, unacceptable_terms, preferred_fallback, severity_if_missing)
+   - `rules`: JSON (category, standard_requirement, unacceptable_terms, preferred_fallback, severity_if_missing)
    - `is_default`: Boolean, default False
-3. `AuditLog`:
+6. `AuditLog` (`audit.py`):
    - `id`: String(36), UUID primary key
-   - `contract_id`: String(36)
-   - `agent_name`: String(100)
-   - `action`: String(100)
-   - `model_name`: String(100)
-   - `prompt_tokens`: Integer
-   - `completion_tokens`: Integer
-   - `total_tokens`: Integer
-   - `latency_ms`: Float
-   - `estimated_cost_usd`: Float
+   - `contract_id`: String(36), indexed
+   - `agent_name`, `action`, `model_name`: String(100)
+   - `prompt_tokens`, `completion_tokens`, `total_tokens`: Integer
+   - `latency_ms`, `estimated_cost_usd`: Float
    - `timestamp`: DateTime with UTC timezone
 
 ================================================================================
-4. PDF INGESTION, TABLE EXTRACTION & PII REDACTION
+4. SECURITY, AUTHENTICATION, OWNERSHIP ISOLATION & ABUSE CONTROLS
+================================================================================
+Implement in `backend/app/core/security.py`, `backend/app/api/deps.py`, and `backend/app/api/v1/auth.py`:
+- Password Hashing: Direct `bcrypt` (`bcrypt.hashpw` / `bcrypt.checkpw`) with UTF-8 72-byte slicing (`_bcrypt_secret`) for `bcrypt>=4.0` / `5.x` compatibility without `passlib`.
+- JWT Bearer Auth: `create_access_token` / `decode_access_token` (HS256, `ACCESS_TOKEN_EXPIRE_MINUTES=1440`).
+- Route Protection:
+  - Every `/api/v1/*` router (except `/api/v1/auth/*`) and `/mcp*` requires `Depends(get_current_user)`.
+  - Public routes remain `/health`, `/`, `/studio`, `/vendor/*`, and `/api/v1/auth/{register,token,guest}`.
+  - Seamless Demo UX: Frontend automatically requests a private guest workspace token via `POST /api/v1/auth/guest` and stores it in `localStorage` (`cm_token`).
+- Ownership Isolation: `get_contract_or_404` filters by `(Contract.id == contract_id, Contract.owner_id == user.id)` and returns `404` for foreign IDs to prevent ID enumeration. `DealMap` queries enforce `DealMap.owner_id == user.id`.
+- Admin Protection: `require_admin` allows `user.role == "admin"` or constant-time `hmac.compare_digest` match on `X-Admin-Token` (`ADMIN_TOKEN`) for global LLM config updates and audit log resets.
+- Abuse & Upload Controls:
+  - `RateLimiter` (`rate_limit_llm`, default `LLM_RATE_LIMIT_PER_MINUTE=20`) enforces sliding-window per-user rate limits (429 + `Retry-After`) on LLM-triggering routes.
+  - Upload validation checks extension + magic bytes (`%PDF-`, `PK\x03\x04` for DOCX, valid non-binary UTF-8 for TXT) and `MAX_UPLOAD_MB` (default 10 MB).
+  - Production startup guard (`settings.validate_security()`): Refuses to boot when `VERCEL=1` or `ENVIRONMENT=production` if `SECRET_KEY` is still default or `< 32` characters.
+  - CORS: Configured via `CORS_ORIGINS` (`allow_credentials=False` since auth uses Bearer headers).
+
+================================================================================
+5. PDF INGESTION, TABLE EXTRACTION & PII REDACTION
 ================================================================================
 Implement in `backend/app/services/pdf_processor.py`:
-- Use PyMuPDF (`fitz` / `pymupdf`).
-- Table Extraction:
-  - Call `page.find_tables()`. Extract table headers and row items.
-  - Format extracted tables into standard GitHub Markdown tables.
-- PII Redactor:
-  - Regex patterns for:
-    - US SSN: `\b\d{3}-\d{2}-\d{4}\b` -> `[REDACTED_SSN]`
-    - Credit Card: `\b(?:\d{4}[ -]?){3}\d{4}\b` -> `[REDACTED_CC]`
-    - Bank Account Number: `\b\d{8,17}\b` -> `[REDACTED_BANK_ACCT]`
-    - Tax ID / EIN: `\b\d{2}-\d{7}\b` -> `[REDACTED_EIN]`
-- Section Segmentation:
-  - Identify clauses matching `Section X`, `Article X`, or numeric headers `1.`, `2.1`, `3.1.2`.
-  - Return clean `raw_text` and structured `sections` list.
+- Use PyMuPDF (`fitz` / `pymupdf>=1.24.10,<2`).
+- Table Extraction: Call `page.find_tables()`, format extracted tables into valid GitHub Flavored Markdown tables.
+- PII Redactor (`redact_pii`):
+  - US SSN: `\b\d{3}-\d{2}-\d{4}\b` → `[REDACTED_SSN]`
+  - Tax ID / EIN: `\b\d{2}-\d{7}\b` → `[REDACTED_EIN]`
+  - Credit Card: `\b(?:\d{4}[ -]?){3}\d{4}\b` → `[REDACTED_CC]`
+  - Bank Account Number: `\b\d{8,17}\b` → `[REDACTED_BANK_ACCT]`
+- Section Segmentation: Match `Section X`, `Article X`, or numeric headers (`1.`, `2.1`, `3.1.2`), preserving page offsets and returning redacted `raw_text` and structured `sections`.
 
 ================================================================================
-5. CONTEXTUAL RAG & EXTERNAL SEC EDGAR PRECEDENT ENGINE
+6. RETRIEVAL ENGINE & CUAD v1 PRECEDENT CORPUS (MEASURED BENCHMARKS)
 ================================================================================
-Implement in `backend/app/services/rag_engine.py` and `backend/app/services/legal_knowledge_base.py`:
-- Use persistent `chromadb.PersistentClient(path=settings.CHROMA_PERSIST_DIR)`.
-- Chunking: Slide chunk window of 600 characters with 100 character overlap.
-- Prepend section metadata to chunk text: `[Section {num}: {title}] {text}`.
-- External Precedent Knowledge Base (`legal_precedents_2000.json`):
-  - Indexes **2,000 real commercial contract clauses** from **SEC EDGAR / LexGLUE LEDGAR** (`coastalcph/lex_glue`, `ledgar` split across 99 legal categories) into a shared RAG store on startup (`index_knowledge_base()`).
-  - Method `query_knowledge_base(query, n_results=2)` retrieves relevant SEC EDGAR precedent clauses for both the Redline Synthesizer Agent and Grounded Legal AI Copilot.
-- Fallback in-memory vector store:
-  - If ChromaDB fails to initialize, gracefully fall back to TF-IDF / term-frequency cosine similarity vector store.
-- Method `query_similar(contract_id, query, n_results=4)`: Returns top matching contextual passages from the target contract.
+Implement in `backend/app/services/rag_engine.py`, `lexical.py`, and `embeddings.py`:
+- Sentence-Aware Chunking (`chunk_section_text`):
+  - Splits sections into sentences and packs chunks up to `MAX_CHUNK_CHARS = 900` without cutting mid-sentence or crossing section boundaries, prefixed with `[Section {num}: {title}]`.
+  - Redacts PII before chunking and persists chunks + embeddings in `contract_chunks` (DB-backed so multiple serverless instances share the same index; purged via cascade/delete on contract removal).
+- CUAD v1 Precedent Corpus (`backend/app/data/cuad_precedents.json`, `cuad_precedents_emb.npy`, `ATTRIBUTION.md`):
+  - Built offline via `backend/scripts/build_cuad_corpus.py` from 408 CUAD v1 train-split contracts (The Atticus Project, CC BY 4.0): **7,393 real commercial clauses** (102 test-split contracts held out strictly for evaluation).
+- Hybrid Ranking & Measured Benchmarks (`backend/scripts/eval_retrieval.py`, `docs/RETRIEVAL_BENCHMARK.md`):
+  - Ranks via BM25 (`lexical.py`, stopwords + stemming) fused with optional dense embeddings (`wordllama-l2-supercat-256`) using weighted Reciprocal Rank Fusion (RRF).
+  - Measured on **102 held-out CUAD test contracts (799 queries)**: improved from v2.0 baseline (`Recall@1: 0.145`, `Recall@5: 0.332`, `MRR@5: 0.208`) to **`Recall@1: 0.499`, `Recall@5: 0.773`, `MRR@5: 0.607`** (`RAG_DENSE_WEIGHT_CONTRACT=0.0`, `RAG_DENSE_WEIGHT_PRECEDENTS=0.0`).
 
 ================================================================================
-6. MULTI-AGENT STATEGRAPH PIPELINE
+7. MULTI-AGENT STATEGRAPH PIPELINE, EVIDENCE GUARDRAILS & VERIFIER ROLE
 ================================================================================
 Implement in `backend/app/agents/`:
-Four persona nodes running sequentially through a shared `StateGraph`:
-1. `auditor_node`:
-   - Scans sections against 10 risk categories with regex signatures, severity, base score, legal rationale, and suggested mitigation:
-     - Uncapped Indemnification (CRITICAL, score 90)
-     - Consequential Damages Waiver Missing (HIGH, score 75)
-     - AI Model Training on Proprietary Data (CRITICAL, score 95)
-     - Auto-Renewal Without Notice Trap (MEDIUM, score 55)
-     - Immediate Termination Without Cure Window (HIGH, score 70)
-     - Unlimited Audit Rights (MEDIUM, score 50)
-     - Asymmetric Attorney Fee Shifting (MEDIUM, score 45)
-     - Non-Compete / Exclusivity Overbreadth (HIGH, score 80)
-     - Broad Data Exfiltration / Subprocessor Shield (HIGH, score 75)
-     - Liquidated Damages Penalty Trap (HIGH, score 70)
-   - Appends findings to `identified_risks` and logs Auditor Agent arguments to `debate_transcript`.
-2. `opposing_node`:
-   - Reviews flagged risks from counterparty perspective, defending standard vendor terms, commercial efficiency, and counterparty leverage.
-   - Logs Opposing Counsel arguments to `debate_transcript`.
-3. `redline_node`:
-   - Synthesizes balanced consensus text for each flagged risk.
-   - Computes word-level diff tokens using `diff_engine`.
-   - Computes composite risk score: `overall_score = round(min(100.0, total_score / max(1, num_risks)), 1)`.
-   - Logs Redline Synthesizer statement to `debate_transcript`.
-4. `obligation_node`:
-   - Extracts structured operational commitments: Payment, Security Audit, Data Deletion, Insurance, Service Credits, Notice Requirements.
-   - Outputs structured `obligations` list.
+Four persona nodes running sequentially through `StateGraph` (`graph.py`):
+1. `auditor_node` (`auditor_agent.py` + `clause_classifier.py`):
+   - **Whole-Contract AI Classification**: Splits sections into batches (up to 3 batches × 60k chars, splitting long sections at 12k chars) and runs the `reasoning` model to return structured JSON risk findings with verbatim quotes.
+   - **Evidence Guardrail**: Keeps a finding only if its category is in the taxonomy, its section exists (re-anchoring misattributed quotes if found in another section), and its verbatim quote (≥ 20 normalized chars) actually appears in the contract. Invented quotes are rejected.
+   - **Independent Verifier Role**: A separate `verifier` model checks AI-only findings (not also caught by regex) using only the quote and category definition.
+   - **Deterministic Regex Baseline**: 10 enterprise risk categories (Uncapped Indemnification, Consequential Damages Waiver Missing, AI Model Training on Proprietary Data, Auto-Renewal Without Notice Trap, Immediate Termination Without Cure Window, Unlimited Audit Rights, Asymmetric Attorney Fee Shifting, Non-Compete / Exclusivity Overbreadth, Broad Data Exfiltration / Subprocessor Shield, Liquidated Damages Penalty Trap). Findings caught by both AI and rules are marked confirmed; rule-only findings remain when offline/fallback.
+   - **Measured Accuracy (`backend/scripts/eval_risk_detection.py`, `docs/RISK_DETECTION_EVAL.md`)**: Evaluated on 18 held-out CUAD test contracts (12 categories) → **Precision `0.862`, Recall `0.848`, F1 `0.855`**, `0.94` evidence overlap, 14/83 ungrounded quotes rejected by guardrail.
+2. `opposing_node` (`opposing_agent.py`):
+   - Formulates counterparty commercial rebuttals using the `fast` model role and logs arguments to `debate_transcript`.
+3. `redline_node` (`redline_agent.py`):
+   - Queries CUAD v1 precedents and synthesizes balanced consensus redlines (batched for lower latency), computes word-level diff tokens via `diff_engine`, and computes composite `overall_risk_score`.
+4. `obligation_node` (`obligation_agent.py`):
+   - Extracts structured operational commitments (Payment, Security Audit, Data Deletion, Insurance, Service Credits, Notice Requirements) with timeline hints, obligors, recipients, and breach penalties.
 
 ================================================================================
-7. MULTI-PROVIDER LLM GATEWAY & FALLBACK SIMULATOR
+8. ROLE-BASED MULTI-PROVIDER LLM GATEWAY & FALLBACK SIMULATOR
 ================================================================================
-Implement in `backend/app/agents/llm_client.py`:
-- Default Engine: Google Gemini (`DEFAULT_LLM_PROVIDER=gemini`, `DEFAULT_LLM_MODEL=gemini-2.5-flash`) configured via `GEMINI_API_KEY` environment variable (never hardcoded in tracked files).
+Implement in `backend/app/agents/llm_client.py` and `backend/app/config.py`:
+- Role-Based Candidate Lists (`provider:model` comma-separated):
+  - `reasoning`: Risk classification, redline synthesis, Copilot Q&A (default: `gemini:gemini-3.5-flash,gemini:gemini-3.1-flash-lite,gemini:gemini-3.8-flash`).
+  - `verifier`: Independent check of AI-only findings (default: `gemini:gemini-3.5-flash-lite,gemini:gemini-3.1-flash-lite`).
+  - `fast`: Short narrative statements and summaries (default: `gemini:gemini-3.1-flash-lite,gemini:gemini-3.5-flash-lite`).
+  - `GEMINI_THINKING_LEVEL=low` for interactive latency.
 - Supported Providers:
-  1. Google Gemini: `gemini-2.5-flash`, `gemini-2.5-flash-lite`, `gemini-2.5-pro` via Gemini REST API (`generativelanguage.googleapis.com`).
-  2. Local Ollama: `http://localhost:11434/api/generate` with `qwen3.5:4b`, `llama3.2`, etc.
-  3. OpenAI: `gpt-4o`, `gpt-4o-mini`.
-  4. Anthropic: `claude-3-5-sonnet`.
-- Automatic Fallback: If chosen provider has no key configured, fails, or is offline, automatically falls back to secondary provider or built-in deterministic legal simulation templates with zero disruption.
+  1. Google Gemini (`GEMINI_API_KEY`)
+  2. Local Ollama (`OLLAMA_BASE_URL`, e.g. `qwen3.5:4b`, `llama3.2`, `mistral`)
+  3. OpenAI (`OPENAI_API_KEY`)
+  4. Anthropic (`ANTHROPIC_API_KEY`)
+  5. OpenAI-Compatible (`compat` via `OPENAI_COMPAT_BASE_URL` & `OPENAI_COMPAT_API_KEY` — Groq, GitHub Models, OpenRouter, etc.)
+- Transparent Retries & Deterministic Fallback: Retries transient failures, logs and surfaces provider errors on `LLMResult.errors`, and falls back to caller-supplied deterministic templates (`is_fallback=True`, `model="contractmind-legal-sim"`) so offline/unkeyed environments never break.
 
 ================================================================================
-8. WORD (.DOCX) OPENXML TRACK CHANGES & CLEAN EXECUTABLE EXPORT ENGINE
+9. WORD (.DOCX) OPENXML TRACK CHANGES & CLEAN EXECUTABLE EXPORT ENGINE
 ================================================================================
 Implement in `backend/app/services/export_service.py`:
 1. Track Changes DOCX (`export_to_docx`):
-   - Injects native OpenXML revisions:
-     - Deletions: `<w:del w:id="{id}" w:author="ContractMind Legal AI" w:date="{ts}"><w:r><w:rPr><w:strike/><w:color w:val="DC2626"/></w:rPr><w:delText>{text}</w:delText></w:r></w:del>`
-     - Insertions: `<w:ins w:id="{id}" w:author="ContractMind Legal AI" w:date="{ts}"><w:r><w:rPr><w:u w:val="single"/><w:color w:val="16A34A"/></w:rPr><w:t>{text}</w:t></w:r></w:ins>`
-   - Formats overview table: Section, Severity, Redline Type, Decision Status.
-   - Respects user decisions: If rejected, outputs original text; if accepted/pending, outputs Track Changes markup.
+   - Injects native OpenXML `<w:del>` (crimson `#DC2626` strikethrough) and `<w:ins>` (emerald `#16A34A` underline) revisions authored by `"ContractMind Legal AI"`.
+   - Includes summary overview table (Section, Severity, Redline Type, Decision Status) and respects Accept/Reject decisions.
 2. Clean Executable DOCX (`export_clean_docx`):
-   - Bakes all accepted / recommended redlines directly into the final contract text.
-   - Produces clean, professional formatting ready for electronic signature with zero diff tags or strike-through lines.
+   - Bakes accepted/recommended redlines directly into final execution-ready contract text with zero markup tags.
 
 ================================================================================
-9. RFC 5545 iCALENDAR (.ICS) OBLIGATION DEADLINES SYNC ENGINE
+10. RFC 5545 iCALENDAR (.ICS) OBLIGATION & CASCADE DEADLINES SYNC ENGINE
 ================================================================================
 Implement in `backend/app/services/calendar_service.py`:
-- Generates standard RFC 5545 `.ics` calendar events from extracted obligations.
-- Event attributes:
-  - `SUMMARY`: `[ContractMind] {category} ({obligor}): {trigger}`
-  - `DESCRIPTION`: Contract title, obligor, recipient, due date, recurrence, penalty for breach, and clause citation.
-  - `DTSTART` / `DTEND`: Computed or target deadline.
-  - `STATUS: CONFIRMED`
-- Enables one-click export directly into Google Calendar, Microsoft Outlook, and Apple Calendar.
+- Generates RFC 5545 `.ics` calendar events from extracted contract obligations (`GET /api/v1/analysis/{id}/export/calendar`) and from Deal Map simulated cascade timelines (`GET /api/v1/deals/{deal_id}/simulate.ics`).
+- Standard `SUMMARY`, `DESCRIPTION` (clause citation, obligor, recipient, trigger, breach penalty), `DTSTART`/`DTEND`, and `STATUS: CONFIRMED`.
 
 ================================================================================
-10. TOKEN & COST TELEMETRY ENGINE
+11. MODEL CONTEXT PROTOCOL (MCP) SERVER
+================================================================================
+Implement in `backend/app/mcp_server/fastserver.py`:
+- Authenticated HTTP/JSON-RPC MCP gateway mounted at `/mcp` and `/mcp/tools` (`Depends(get_current_user)`).
+- Exposes ContractMind legal analysis, retrieval, and contract tools scoped to the authenticated user's workspace.
+
+================================================================================
+12. TOKEN & COST TELEMETRY ENGINE
 ================================================================================
 Implement in `backend/app/models/audit.py`:
-- Pricing model:
-  - `gemini-3.5-flash-lite`: Prompt $0.000075, Completion $0.0003
-  - `gpt-4o`: Prompt $0.005, Completion $0.015
-  - `claude-3-5-sonnet`: Prompt $0.003, Completion $0.015
-  - `ollama`: $0.00
-- Records measured `time.time()` latency, token counts, and USD cost per node execution.
+- Tracks measured `time.time()` latency, prompt/completion/total tokens, and estimated USD cost per agent/role invocation in `AuditLog`.
+- Pricing table supports Gemini Flash/Pro, OpenAI GPT-4o/mini, Anthropic Claude, and `$0.00` for local Ollama / simulation fallback.
 
 ================================================================================
-11. INTERACTIVE REDLINE DECISIONS, AI PROMPT REWRITING & RISK-LEVEL FILTERING
+13. INTERACTIVE REDLINE DECISIONS, AI PROMPT REWRITING & RISK-LEVEL FILTERING
 ================================================================================
-1. Risk & Decision Filtering:
-   - Filter pills: `ALL`, `CRITICAL`, `HIGH`, `MEDIUM`, `LOW` with dynamic badge counters.
-   - Decision pills: `ALL`, `PENDING`, `ACCEPTED`, `REJECTED`.
-   - Status summary: `"Showing X of Y redlines • Filtered by [Severity] risk"`.
-   - Empty state card with `"Show All Redlines"` recovery button.
-2. Clause-Level Decisions:
-   - `PATCH /api/v1/analysis/{contract_id}/redlines/{redline_id}` with `{"accepted": true | false | null}`.
-3. On-Demand Prompt Rewriting:
-   - `POST /api/v1/analysis/{contract_id}/redlines/{redline_id}/regenerate` with `{"custom_prompt": "..."}`.
-   - Calls LLM with custom prompt, recomputes word-level diff tokens, resets decision to pending, and logs turn to debate transcript.
+1. Risk & Decision Filtering: Filter pills (`ALL`, `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`) and decision pills (`ALL`, `PENDING`, `ACCEPTED`, `REJECTED`) with live badge counters.
+2. Clause-Level Decisions: `PATCH /api/v1/analysis/{contract_id}/redlines/{redline_id}` (`{"accepted": true | false | null}`) and `POST /api/v1/analysis/{contract_id}/redlines/accept-all`.
+3. On-Demand Prompt Rewriting: `POST /api/v1/analysis/{contract_id}/redlines/{redline_id}/regenerate` with `{"custom_prompt": "..."}` — calls `reasoning` LLM grounded in CUAD precedents, recomputes word-level diff tokens, resets decision to Pending, and logs to `debate_transcript`.
 
 ================================================================================
-12. SYNCHRONIZED DUAL-PANE DOCUMENT CANVAS & SIDE-BY-SIDE REVIEW
+14. SYNCHRONIZED DUAL-PANE DOCUMENT CANVAS & SIDE-BY-SIDE REVIEW
 ================================================================================
-Implement in `backend/static/index.html`:
-- Dual-column synchronized canvas:
-  - Left: Original ingested agreement sections with clear clause headers.
-  - Right: Consensus redline working draft with highlighted diff deletions (`.diff-del`) and insertions (`.diff-ins`).
-- Color legend: Emerald indicators for proposed insertions, rose indicators for proposed deletions.
+Implement in `backend/static/index.html` (synced to `frontend/public/index.html`):
+- Dual-column synchronized canvas: Original ingested sections (left) alongside consensus redline working draft with `.diff-del` (crimson) and `.diff-ins` (emerald) tokens (right).
 
 ================================================================================
-13. GROUNDED LEGAL AI COPILOT & CFO BRIEFING GENERATOR
+15. GROUNDED LEGAL AI COPILOT & CFO BRIEFING GENERATOR
 ================================================================================
 Implement in `backend/app/api/v1/copilot.py`:
-- Endpoint: `POST /api/v1/copilot/{contract_id}/chat`
-- Grounded in RAG section chunks, synthesized redlines, and debate transcript.
-- Returns conversational answer, clause citations (`[Section X]`), and suggested follow-up prompts.
-- In-studio collapsible drawer with quick action chips:
-  - 💼 CFO Risk Summary
-  - ✉️ Pushback Email to Opposing Counsel
-  - ⚠️ Uncapped Indemnity Trap Check
+- Endpoint: `POST /api/v1/copilot/{contract_id}/chat` (authenticated + rate-limited).
+- Grounded in contract retrieval chunks (`rag_engine.query_similar`), synthesized redlines, and CUAD v1 precedents (`rag_engine.query_knowledge_base`).
+- Returns answer, section citations (`[Section X]`), precedent excerpts, model used, and quick action chips (CFO Risk Summary, Pushback Email, Uncapped Indemnity Trap Check).
 
 ================================================================================
-14. DEAL ROOM CROSS-CONTRACT CONTRADICTION & PRECEDENCE ANALYZER
+16. DEAL MAP CITED KNOWLEDGE GRAPH, CASCADE SIMULATOR & DEAL ROOM ANALYZER
 ================================================================================
-Implement in `backend/app/services/cross_contract_service.py`:
-- Endpoint: `POST /api/v1/analysis/deal-room/conflicts` with `["id1", "id2", ...]`
-- Evaluates multiple related agreements (e.g. Master Agreement vs Statement of Work vs DPA).
-- Identifies:
-  - Conflicting Limitation of Liability caps.
-  - Discrepant Governing Law / Jurisdiction clauses.
-  - Asymmetric termination notice or cure windows.
-  - Ambiguous order of precedence traps.
-- Returns deal alignment score (0-100%), conflict severity, precedence risk explanation, and exact harmonization clause language.
+1. **Deal Map (`backend/app/api/v1/deals.py`, `backend/app/services/deal_graph.py`, `sample_deal.py`, `demo_deal_facts.json`)**:
+   - Extracts typed, verbatim-cited facts across 2–8 deal documents (MSA, SOW, DPA, Order Form, etc.) in `"ai"`, `"rules"`, or `"cached"` modes with quote guardrails.
+   - Builds a cited cross-document knowledge graph (nodes + quoted evidence edges) rendered interactively with Cytoscape.js.
+   - Resolves **effective terms** across precedence/amendment hierarchy and flags unresolvable conflicts instead of guessing.
+   - **Cascade Simulator**: Simulates downstream multi-document consequences and dated deadlines for triggering events (e.g. MSA termination, breach, non-renewal) and exports `.ics` timelines.
+2. **Deal Room Contradiction Analyzer (`backend/app/services/cross_contract_service.py`)**:
+   - Endpoint: `POST /api/v1/analysis/deal-room/conflicts` evaluating 2+ user-owned contracts for conflicting liability caps, governing law discrepancies, termination cure asymmetries, missing order-of-precedence clauses, and cross-agreement AI data training leaks.
 
 ================================================================================
-15. PLAYBOOK RULE ADHERENCE & POLICY DEVIATION SCORER
+17. PLAYBOOK RULE ADHERENCE & POLICY DEVIATION SCORER
 ================================================================================
 Implement in `backend/app/services/playbook_engine.py`:
-- Endpoint: `GET /api/v1/analysis/{contract_id}/compliance/playbook`
-- Audits contract text against assigned corporate playbook rules.
-- Flags unacceptable terms and verifies if arbiter redlines have successfully remediated the deviation.
-- Computes overall Playbook Adherence Score (0-100%), status verdicts (`STRONG COMPLIANCE`, `ACCEPTABLE WITH REDLINES`, `HIGH DEVIATION / HIGH RISK`), and clause-by-clause checklist.
+- Endpoint: `GET /api/v1/analysis/{contract_id}/compliance/playbook`.
+- Audits contract text and redline remediation against assigned corporate playbook rules, computing Adherence Score (0–100%), verdict (`STRONG COMPLIANCE`, `ACCEPTABLE WITH REDLINES`, `HIGH DEVIATION / HIGH RISK`), and rule-by-rule checklist.
 
 ================================================================================
-16. FASTAPI REST API & STREAMING ENDPOINTS
+18. FASTAPI REST API & STREAMING ENDPOINTS
 ================================================================================
-Expose the following endpoints in `backend/app/main.py` and `api/v1/`:
-- `POST /api/v1/contracts/upload`: PDF upload, section segmentation, RAG indexing.
-- `POST /api/v1/contracts/demo/{sample_type}`: Instant load & auto-analysis of benchmark contracts (`ma`, `cloud_dpa`, `joint_ip`, `msa`, `saas`, `nda`).
-- `GET /api/v1/contracts/`: List contracts ordered by `created_at DESC`.
-- `GET /api/v1/contracts/{id}`: Detailed view of contract, risks, transcript, redlines, and obligations.
-- `DELETE /api/v1/contracts/{id}`: Deletes contract row, associated audit logs, and deletes ChromaDB collection.
-- `POST /api/v1/analysis/{id}/trigger`: Triggers orchestrator execution.
-- `GET /api/v1/analysis/{id}/redlines`: Retrieves redlines with optional `risk_severity` and `decision` filters.
-- `PATCH /api/v1/analysis/{id}/redlines/{redline_id}`: Accepts or rejects a specific redline.
-- `POST /api/v1/analysis/{id}/redlines/{redline_id}/regenerate`: Rewrites redline from custom prompt.
-- `GET /api/v1/analysis/{id}/export/docx`: Downloads `.docx` with native Word Track Changes.
-- `GET /api/v1/analysis/{id}/export/clean`: Downloads clean executable `.docx` with accepted redlines baked in.
-- `GET /api/v1/analysis/{id}/export/calendar`: Downloads RFC 5545 `.ics` calendar sync file.
-- `GET /api/v1/analysis/{id}/compliance/playbook`: Audits playbook adherence and deviation score.
-- `POST /api/v1/analysis/deal-room/conflicts`: Runs multi-document contradiction audit across selected contracts.
-- `POST /api/v1/copilot/{contract_id}/chat`: In-studio conversational legal assistant.
-- `GET /api/v1/analysis/audit/summary`: Telemetry summary (tokens, cost, latency).
-- `DELETE /api/v1/analysis/audit/reset`: Purges audit telemetry records.
-- `GET /api/v1/analysis/llm/config` & `POST /api/v1/analysis/llm/config`: Multi-provider credentials and status.
-- `GET /health`: Health check JSON (`{"status": "healthy", "version": "2.0.0"}`).
-- `GET /` & `GET /studio`: Serves `backend/static/index.html`.
+Expose in `backend/app/main.py` and `api/v1/`:
+- Auth (public except `/me`):
+  - `POST /api/v1/auth/register`, `POST /api/v1/auth/token`, `POST /api/v1/auth/guest`, `GET /api/v1/auth/me`
+- Contracts (authenticated, owner-scoped):
+  - `POST /api/v1/contracts/upload` (rate-limited, file-signature + size validated)
+  - `POST /api/v1/contracts/demo/{sample_type}` (`ma`, `cloud_dpa`, `joint_ip`, `msa`, `saas`, `nda`)
+  - `GET /api/v1/contracts/`, `GET /api/v1/contracts/{id}`, `DELETE /api/v1/contracts/{id}` (purges file, DB row, audit logs, and `contract_chunks`)
+- Analysis, Redlines, Compliance, Export & Telemetry (authenticated, owner-scoped; admin-only for global config/reset):
+  - `POST /api/v1/analysis/{id}/trigger`, `GET /api/v1/stream/{id}`
+  - `GET /api/v1/analysis/{id}/redlines`, `PATCH /api/v1/analysis/{id}/redlines/{redline_id}`, `POST /api/v1/analysis/{id}/redlines/accept-all`, `POST /api/v1/analysis/{id}/redlines/{redline_id}/regenerate`
+  - `GET /api/v1/analysis/{id}/export/docx`, `GET /api/v1/analysis/{id}/export/clean`, `GET /api/v1/analysis/{id}/export/calendar`
+  - `GET /api/v1/analysis/{id}/compliance/playbook`
+  - `POST /api/v1/analysis/deal-room/conflicts`
+  - `GET /api/v1/analysis/audit/summary`, `DELETE /api/v1/analysis/audit/reset` (admin)
+  - `GET /api/v1/analysis/llm/config`, `POST /api/v1/analysis/llm/config` (admin)
+- Deal Map (authenticated, owner-scoped):
+  - `POST /api/v1/deals/demo`, `POST /api/v1/deals`, `GET /api/v1/deals`, `GET /api/v1/deals/{deal_id}`, `POST /api/v1/deals/{deal_id}/simulate`, `GET /api/v1/deals/{deal_id}/simulate.ics`
+- Copilot & Playbooks (authenticated):
+  - `POST /api/v1/copilot/{contract_id}/chat`, `GET/POST/DELETE /api/v1/playbook/*`
+- MCP & System:
+  - `GET /mcp/tools`, `POST /mcp` (authenticated)
+  - `GET /health` (returns `status`, `version`, and `storage` mode), `GET /`, `GET /studio`, `/vendor/*`
 
 ================================================================================
-17. FRONTEND: ALPINE.JS & TAILWIND WARM EDITORIAL LEGAL STUDIO v2.1
+19. FRONTEND: ALPINE.JS, COMPILED TAILWIND CSS & CYTOSCAPE.JS DEAL MAP STUDIO
 ================================================================================
-Implement in `backend/static/index.html` (and sync to `frontend/public/index.html`):
+Implement in `backend/static/index.html` and sync to `frontend/public/index.html`:
+- **Compiled Tailwind CSS (No Play CDN)**:
+  - Configured in `frontend/styles/tailwind.config.js` (resolving content paths relative to config) and `frontend/styles/input.css`, compiled into `backend/static/vendor/app.css` and `frontend/public/vendor/app.css`.
+  - Vendored `cytoscape.min.js` served from `/vendor/cytoscape.min.js` (zero external CDN dependency for live demos).
 - **Warm Editorial Alabaster, Terracotta & Espresso Design System**:
-  - Background canvas `#F6F3EE` (`sand-100`) with pure white cards (`#FFFFFF`), soft linen inner tiles `#FAF8F5` (`sand-50`), and hairline taupe borders `#EAE4DC` (`sand-200`).
-  - Primary Terracotta / Cognac accent (`brand-600: #8E5333`, hover `brand-700: #754227`, tint `brand-50: #F6EFEA`, border `brand-200: #DBC7B8`).
-  - Deep Espresso Charcoal anchor (`ink-900: #1D1A18`, `ink-800: #2A2522`, muted stone `ink-500: #78716C`) for hero promo card, active segmented tabs, and active floating dock square highlights.
-  - Preserved semantic diff tokens (`diff-ins` emerald `#059669`, `diff-del` crimson `#DC2626`) and provider status dots harmonized on warm linen surfaces.
-- **Home & Guided Onboarding Workspace**:
-  - Top bar with hamburger button opening a **left slide-over navigation drawer** (sliding smoothly from the left on mobile & desktop with clear action descriptions: Upload/Start, Active Contract Studio, Deal Room Compare, Telemetry, AI Engine Settings, and Guided Tour), `ContractMind v2.0` branding, pill view switcher (`Ingestion Studio` | `Telemetry & Audits`), live Gemini engine status pill, and settings avatar ring.
-  - Editorial display headline (`Review & negotiate contracts with multi-agent precision`) paired with reactive search input (`searchQuery` filtering analyzed contracts via `filteredContracts`) and a square Terracotta (`#8E5333`) filter toggle button (`showHomeFilters`).
-  - Dark Espresso Hero Feature Card (`bg-ink-900`, `rounded-[28px]`) with a crisp pure-white pill CTA (`Run 1-Click Sample Audit`), PDF upload jump link, and a crystal-clear **"How It Works in 3 Steps"** workflow strip (1. Add Contract → 2. Review & Decide Redlines → 3. Export & Compare).
-  - Guided Primary Action Flow: **Step 1: Upload Your Contract & Pick Rules** (`#tour-ingestion` dropzone + plain-English Playbook cards), **Step 2: Or Try a 1-Click Sample Deal** (`#tour-benchmarks` 6 Benchmark Deal Templates with horizontal category pill filters `All | M&A & IP | Cloud & SaaS | MSA & NDA`), followed by **Your Reviewed Contracts** (with Deal Room comparison hint) and compact **AI Engine & Portfolio Analytics** (`#tour-models`, `#tour-analytics`).
-  - Live 4-Agent Progress Overlay displayed while contracts are being analyzed so first-time users see real-time step feedback.
-- **Contract Studio View**:
-  - Boutique detail header with circular `<` back button, centered `"Contract Studio"` label, Deal Room shortcut, `Ask AI Copilot` button, warm linen Summary Showcase (`Risk Severity X/100`, accepted count badge), and intuitive export buttons (`Download Redlined Word (.DOCX)`, `Clean Final (.DOCX)`, `Sync Deadlines (.ICS)`).
-  - Espresso Pill Segmented Tabs (`bg-ink-900` active / `bg-sand-100` inactive), each with a 1-line plain-English helper banner explaining what to do:
-    1. Redlines (with Risk & Decision filter toolbar, `Accept All Pending` quick action, Accept/Reject/Reset controls, and AI Prompt Rewriter).
-    2. Side-by-Side (Canvas: Synchronized Dual-Pane Review — Original Draft vs Consensus Redline Draft).
-    3. Playbook Check (Compliance: Adherence Score banner, rule checklist, remediation status).
-    4. AI Debate (Multi-Agent StateGraph log of Auditor, Opposing Counsel, and Arbiter).
-    5. Deadlines & Duties (Obligations: Citation, Obligor, Duty, Trigger, Breach Penalty + `.ICS` export).
-- **Telemetry & Floating Frosted Bottom Dock**:
-  - Telemetry view includes 4 KPI cards paired with a warm linen `Workspace Summary` receipt card (`Analyzed Contracts`, `Total Tokens`, `Active Engine`, `Total Cost`) and full-width Terracotta `Open Cross-Doc Deal Room` button.
-  - Centered floating frosted bottom pill dock (`bg-white/95 backdrop-blur-xl`) highlighting the active route (`home`, `studio`, `audit`) in a Dark Espresso rounded square (`bg-ink-900 text-white`), alongside a Terracotta center upload action button, animated Guided Tour bubble (`?`), and Settings gear trigger.
-- **Grounded Copilot Drawer & Deal Room Modal**:
-  - Dark Espresso Copilot header (`bg-ink-900`), warm alabaster chat transcript (`bg-sand-50`), RAG citation pills, quick prompt chips, and Terracotta message bubbles (`bg-brand-600`).
-  - Deal Room modal with multi-contract selection, conflict cards, precedence traps, and harmonization fixes.
+  - Canvas `#F6F3EE` (`sand-100`), pure white cards `#FFFFFF`, soft linen `#FAF8F5` (`sand-50`), hairline taupe `#EAE4DC` (`sand-200`), Terracotta accent `#8E5333` (`brand-600`), Deep Espresso `#1D1A18` (`ink-900`), semantic diff emerald `#059669` and crimson `#DC2626`.
+- **Automatic Guest Auth & Navigation**:
+  - `ensureToken()` obtains and persists a private guest Bearer token (`POST /api/v1/auth/guest`) so all authenticated API requests work seamlessly out of the box.
+  - Views: **Ingestion Studio**, **Contract Studio** (Redlines, Side-by-Side, Playbook Check, AI Debate, Deadlines & Duties), **Deal Map** (Cytoscape.js cited graph, effective terms, cascade simulator + `.ics` download), and **Telemetry & Audits**, plus grounded Copilot drawer, Deal Room modal, 7-step guided tour, and frosted floating bottom dock.
 
 ================================================================================
-18. DEPLOYMENT & PRODUCTION ORCHESTRATION
+20. DEPLOYMENT, EVALUATION SCRIPTS & VERIFICATION CHECKLIST
 ================================================================================
 1. Local 1-Click Launch:
-   - `run_contractmind.bat`: Checks Python, installs dependencies, executes `python launch.py`.
-   - `launch.py`: Configures directories, runs DB migration, launches Uvicorn on `0.0.0.0:8000`, logs to `backend/backend.log`, opens default browser to `http://localhost:8000`.
+   - `run_contractmind.bat` / `python launch.py`: Initializes DB, starts Uvicorn on `0.0.0.0:8000`, opens `http://localhost:8000`.
 2. Vercel Multi-Service Deployment (`vercel.json`):
-   - Vercel Services configuration (`services` + `rewrites`) routing `/api/*`, `/mcp*`, and `/health` to the `backend` FastAPI service and `/*` to the `frontend` Next.js service with a `BACKEND_URL` service binding.
-
-================================================================================
-19. VERIFICATION CHECKLIST
-================================================================================
-Ensure the completed codebase satisfies all criteria:
-1. [x] Zero hardcoded API keys in tracked files (use .env.example).
-2. [x] PyMuPDF table parser generates valid Markdown tables.
-3. [x] PII redactor removes SSNs, credit cards, bank accounts before embedding.
-4. [x] ChromaDB indices are purged on contract deletion.
-5. [x] Clause-level Accept / Reject decisions persist via PATCH endpoint and update UI state.
-6. [x] Clause-level AI Prompt Rewriting endpoint generates custom redlines with live diff tokens.
-7. [x] DOCX export reflects Accept / Reject decisions in summary table and detailed clause headings.
-8. [x] Clean DOCX export bakes in accepted redlines without markup tags for execution.
-9. [x] RFC 5545 iCalendar (.ics) generation exports obligation milestones directly to Google/Apple Calendar.
-10. [x] In-studio Legal AI Copilot answers contract inquiries with precise clause citations and 2,000 SEC EDGAR / LexGLUE LEDGAR legal precedents.
-11. [x] Deal Room multi-document conflict analyzer detects contradictions across related agreements.
-12. [x] Playbook compliance engine computes quantified adherence score (0-100%) and remediation audit.
-13. [x] Synchronized dual-pane canvas displays original text alongside consensus redlines.
-14. [x] Redline risk-level filtering (Critical, High, Medium, Low) and decision filtering with reactive count badges.
-15. [x] Real measured time.time() latency and token cost logged for all agent nodes.
-16. [x] Frontend features 7-step guided tour with glowing Terracotta halo spotlight and notification bubble.
-17. [x] `npm run build` on frontend completes with zero TypeScript or lint errors.
-18. [x] Warm Editorial Alabaster (`#F6F3EE`), Terracotta (`#8E5333`), & Espresso (`#1D1A18`) UI synced identically between `backend/static/index.html` and `frontend/public/index.html`.
+   - Routes `/api/*`, `/mcp*`, `/health` to `backend` FastAPI service and `/*` to `frontend` Next.js service.
+   - Required production env vars: `SECRET_KEY` (≥ 32 random chars), `DATABASE_URL` (PostgreSQL/Neon with `pgvector`), and at least one LLM key (e.g. `GEMINI_API_KEY`) or Ollama/compat config; optional `ADMIN_TOKEN` and `CORS_ORIGINS`.
+3. Reproducible Benchmarks (`backend/scripts/`):
+   - `eval_retrieval.py` → `docs/RETRIEVAL_BENCHMARK.md`
+   - `eval_risk_detection.py` → `docs/RISK_DETECTION_EVAL.md`
+   - `build_cuad_corpus.py`, `build_demo_deal_facts.py`
+4. Verification Checklist:
+   1. [x] Zero hardcoded API keys in tracked files (`.env.example` documents all vars).
+   2. [x] Production startup refuses default/short `SECRET_KEY`.
+   3. [x] Mandatory JWT auth, private guest workspaces, per-user `owner_id` isolation, admin guards, and LLM rate limiting (`test_security.py`).
+   4. [x] Direct `bcrypt` password hashing compatible with `bcrypt>=4.0` / `5.x`.
+   5. [x] PyMuPDF table extraction to Markdown and PII redaction before DB storage and retrieval (`test_pdf_processing.py`).
+   6. [x] Persistent Postgres + `pgvector` support with local SQLite fallback and cascade chunk purge on contract deletion (`test_rag.py`).
+   7. [x] CUAD v1 corpus (7,393 clauses, CC BY 4.0 attribution) with measured BM25/RRF retrieval benchmark (`Recall@5 = 0.773`).
+   8. [x] Whole-contract AI risk review with verbatim-quote evidence guardrail, independent verifier role, regex baseline, and measured CUAD eval (`F1 = 0.855`, `test_classifier.py`).
+   9. [x] Interactive clause Accept/Reject, Accept-All, custom prompt rewriting, Track Changes `.docx`, Clean `.docx`, and `.ics` calendar exports (`test_api_e2e.py`).
+   10. [x] Deal Map cited knowledge graph, effective-term resolution, cascade simulator + `.ics` export, and Cytoscape.js UI (`test_deal_map.py`).
+   11. [x] Compiled Tailwind CSS (`vendor/app.css`) and synced `backend/static/index.html` ↔ `frontend/public/index.html`.
+   12. [x] Full backend test suite (`pytest -v` in `backend/`) passes all 43 tests.
 ```
