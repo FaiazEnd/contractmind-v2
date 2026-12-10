@@ -432,9 +432,9 @@
               <h3 class="font-bold text-sm text-ink-900" x-text="tpl.title"></h3>
               <p class="text-xs text-ink-500 mt-1" x-text="tpl.desc"></p>
             </div>
-            <button @click="runSample(tpl.type)" class="mt-4 w-full py-2 rounded-xl bg-white hover:bg-brand-600 hover:text-white border border-sand-200 text-ink-900 font-semibold text-xs transition flex items-center justify-center gap-2">
-              <i class="fa-solid fa-play text-[10px]"></i>
-              <span>Load &amp; Auto-Analyze</span>
+            <button @click="runSample(tpl.type)" :disabled="loadingSample !== null" class="mt-4 w-full py-2 rounded-xl bg-white hover:bg-brand-600 hover:text-white border border-sand-200 text-ink-900 font-semibold text-xs transition flex items-center justify-center gap-2 disabled:opacity-50">
+              <i class="fa-solid text-[10px]" :class="loadingSample === tpl.type ? 'fa-spinner animate-spin' : 'fa-play'"></i>
+              <span x-text="loadingSample === tpl.type ? 'Opening sample…' : 'Open sample'"></span>
             </button>
           </div>
         </template>
@@ -570,6 +570,12 @@
           <div class="text-xs text-ink-500 mt-2">
             Playbook: <span class="font-semibold text-ink-800" x-text="activeContract?.playbook_name"></span>
           </div>
+          <template x-if="activeContract?.saved_analysis_at">
+            <p class="text-xs text-ink-500 mt-1">
+              Based on a saved analysis from
+              <time :datetime="activeContract.saved_analysis_at" x-text="new Date(activeContract.saved_analysis_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })"></time>
+            </p>
+          </template>
         </div>
       </div>
 
@@ -1358,6 +1364,7 @@
         searchQuery: '',
         sampleCategory: 'All',
         selectedPlaybook: 'Standard Corporate Playbook',
+        loadingSample: null,
         playbooks: [],
         contracts: [],
         activeContract: null,
@@ -1823,7 +1830,8 @@
         },
 
         async runSample(sampleType) {
-          this.startProgressAnimation();
+          if (this.loadingSample !== null) return;
+          this.loadingSample = sampleType;
           try {
             const url = `/api/v1/contracts/demo/${sampleType}?playbook_name=${encodeURIComponent(this.selectedPlaybook)}`;
             const res = await this.apiFetch(url, { method: 'POST' });
@@ -1835,11 +1843,11 @@
             this.redlineDecisionFilter = 'ALL';
             await Promise.all([this.loadContracts(), this.loadPlaybookCompliance(), this.loadAuditSummary()]);
             this.view = 'studio';
-            this.notify('Completed 4-agent analysis for ' + detail.title);
+            this.notify((detail.saved_analysis_at ? 'Opened saved analysis for ' : 'Completed analysis for ') + detail.title);
           } catch (e) {
             this.notify('Sample analysis failed', 'error');
           } finally {
-            this.stopProgressAnimation();
+            this.loadingSample = null;
           }
         },
 

@@ -13,7 +13,45 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
+from app.api.v1 import contracts
 from app.main import app
+from app.services.sample_contracts import SAMPLE_CONTRACTS
+
+
+def test_saved_demo_analyses_are_used_without_live_calls(monkeypatch: pytest.MonkeyPatch) -> None:
+    async def unexpected_live_analysis(*args, **kwargs):
+        pytest.fail("Opening a saved sample called the live analysis pipeline")
+
+    monkeypatch.setattr(contracts, "run_contract_analysis", unexpected_live_analysis)
+    with TestClient(app) as client:
+        token = client.post("/api/v1/auth/guest").json()["access_token"]
+        client.headers["Authorization"] = f"Bearer {token}"
+
+        samples = {}
+        for key in SAMPLE_CONTRACTS:
+            response = client.post(f"/api/v1/contracts/demo/{key}")
+            assert response.status_code == 201
+            detail = response.json()
+            assert detail["status"] == "completed"
+            assert detail["saved_analysis_at"]
+            assert detail["risk_summary"]["detection"]["ai_ran"] is True
+            assert client.get(f"/api/v1/contracts/{detail['id']}").json() == detail
+            samples[key] = detail
+
+        sample = samples["msa"]
+        redline_id = sample["redlines"][0]["id"]
+        assert client.patch(
+            f"/api/v1/analysis/{sample['id']}/redlines/{redline_id}", json={"accepted": True}
+        ).status_code == 200
+        copy = client.post(
+            "/api/v1/contracts/demo/msa", params={"playbook_name": "Cloud & GDPR Privacy Playbook"}
+        ).json()
+        assert copy["id"] != sample["id"]
+        assert copy["playbook_name"] == "Cloud & GDPR Privacy Playbook"
+        assert copy["saved_analysis_at"] == sample["saved_analysis_at"]
+        assert copy["redlines"][0]["id"] != redline_id
+        assert copy["redlines"][0]["accepted"] is None
+        assert client.get("/api/v1/analysis/audit/summary").json()["total_runs"] == 0
 
 
 def test_full_e2e_workflow() -> None:
@@ -161,10 +199,26 @@ def test_full_e2e_workflow() -> None:
         assert not call.get("isError")
         assert len(call["structuredContent"]["result"]) == 2
 
-        # 13. Audit Summary & Cleanup
+        # 13. Uploaded copies of sample text still run the live pipeline.
+        r_upload = client.post(
+            "/api/v1/contracts/upload",
+            files={"file": ("msa.txt", SAMPLE_CONTRACTS["msa"]["text"], "text/plain")},
+        )
+        assert r_upload.status_code == 201
+        uploaded = r_upload.json()
+        assert uploaded["status"] == "completed"
+        assert uploaded["saved_analysis_at"] is None
+
+        # 14. Audit Summary & Cleanup
         r_audit = client.get("/api/v1/analysis/audit/summary")
         assert r_audit.status_code == 200
-        assert r_audit.json()["total_runs"] >= 8
+        upload_logs = [log for log in r_audit.json()["recent_logs"] if log["contract_id"] == uploaded["id"]]
+        assert len(upload_logs) >= 4
+
+        r_trigger = client.post(f"/api/v1/analysis/{msa_id}/trigger")
+        assert r_trigger.status_code == 200
+        assert client.get(f"/api/v1/contracts/{msa_id}").json()["saved_analysis_at"] is None
 
         assert client.delete(f"/api/v1/contracts/{msa_id}").status_code == 200
         assert client.delete(f"/api/v1/contracts/{dpa_id}").status_code == 200
+        assert client.delete(f"/api/v1/contracts/{uploaded['id']}").status_code == 200

@@ -1,0 +1,433 @@
+{
+  "generated_at": "2026-12-10T21:48:18.968454Z",
+  "source_sha256": "69e79229d4276b3555339b892591e3ab30cf0558987b0f9253c25d0c6913a274",
+  "models": [
+    "qwen2.5-0.5b-instruct",
+    "qwen2.5-1.5b-instruct"
+  ],
+  "identified_risks": [
+    {
+      "id": "risk_80486337",
+      "category": "Consequential Damages Waiver Missing",
+      "severity": "HIGH",
+      "score": 75,
+      "section_number": "2",
+      "section_title": "Limitation of Liability & Consequential Damages",
+      "matched_excerpt": "Section 2. Limitation of Liability & Consequential Damages\nProvider's aggregate liability shall be capped at one times (1x) fees paid in the preceding twelve (12) months; however, consequential and indirect damages shall be recoverable against Customer and are excluded solely for Vendor.",
+      "evidence_quote": "Consequential Damages Provider's aggregate liability shall be capped at one times (1x) fees paid in the preceding twelve (12) months; however, consequential and indirect damages shall be recoverable",
+      "ai_explanation": "",
+      "detected_by": [
+        "rules"
+      ],
+      "detection_status": "rule match; AI did not flag",
+      "verification": null,
+      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty.",
+      "suggested_mitigation": "Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
+      "consensus_replacement": "NEITHER PARTY SHALL BE LIABLE TO THE OTHER FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, OR DATA, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, AND AGGREGATE DIRECT LIABILITY SHALL NOT EXCEED TWELVE (12) MONTHS OF FEES PAID."
+    },
+    {
+      "id": "risk_b716944b",
+      "category": "Uncapped Indemnification",
+      "severity": "CRITICAL",
+      "score": 90,
+      "section_number": "3",
+      "section_title": "Indemnification",
+      "matched_excerpt": "Section 3. Indemnification\nCustomer shall indemnify and hold harmless Provider against all claims whatsoever arising out of Customer's business operations, without limitation or monetary cap.",
+      "evidence_quote": "Indemnification Customer shall indemnify and hold harmless Provider against all claims whatsoever",
+      "ai_explanation": "",
+      "detected_by": [
+        "rules"
+      ],
+      "detection_status": "rule match; AI did not flag",
+      "verification": null,
+      "legal_rationale": "Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss.",
+      "suggested_mitigation": "Cap third-party indemnification obligations at two times (2x) annual contract fees, conditioned upon prompt written notice, reasonable cooperation, and sole defense control.",
+      "consensus_replacement": "Each party shall defend, indemnify, and hold harmless the other party from third-party intellectual property infringement or bodily injury claims directly caused by the indemnifying party's gross negligence or willful misconduct, subject to an aggregate liability super-cap equal to two times (2x) the total fees paid under this Agreement in the preceding twelve (12) months, conditioned on prompt written notice and sole control of defense."
+    },
+    {
+      "id": "risk_1af9ca6d",
+      "category": "Auto-Renewal Without Notice Trap",
+      "severity": "MEDIUM",
+      "score": 55,
+      "section_number": "4",
+      "section_title": "Term, Auto-Renewal, and Termination Cure",
+      "matched_excerpt": "Section 4. Term, Auto-Renewal, and Termination Cure\nThis Agreement shall automatically renew for successive three-year terms without prior notice unless terminated 90 days before expiration. Provider may terminate immediately without cure period upon any invoice dispute.",
+      "evidence_quote": "Auto-Renewal, and Termination Cure This Agreement shall automatically renew for successive three-year",
+      "ai_explanation": "",
+      "detected_by": [
+        "rules"
+      ],
+      "detection_status": "rule match; AI did not flag",
+      "verification": null,
+      "legal_rationale": "Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window.",
+      "suggested_mitigation": "Require 60-day advance written renewal reminder from Vendor and reduce Customer non-renewal notice window to 30 days.",
+      "consensus_replacement": "Following the Initial Term, this Agreement may renew for successive one (1) year periods only if Provider delivers a written renewal reminder at least sixty (60) days prior to expiration and Customer does not provide written notice of non-renewal at least thirty (30) days prior to the renewal date."
+    },
+    {
+      "id": "risk_7e27df85",
+      "category": "Immediate Termination Without Cure Window",
+      "severity": "HIGH",
+      "score": 70,
+      "section_number": "4",
+      "section_title": "Term, Auto-Renewal, and Termination Cure",
+      "matched_excerpt": "Section 4. Term, Auto-Renewal, and Termination Cure\nThis Agreement shall automatically renew for successive three-year terms without prior notice unless terminated 90 days before expiration. Provider may terminate immediately without cure period upon any invoice dispute.",
+      "evidence_quote": "terminated 90 days before expiration. Provider may terminate immediately without cure",
+      "ai_explanation": "",
+      "detected_by": [
+        "rules"
+      ],
+      "detection_status": "rule match; AI did not flag",
+      "verification": null,
+      "legal_rationale": "Grants counterparty unilateral right to terminate mission-critical services immediately without notice or opportunity to remediate alleged breaches.",
+      "suggested_mitigation": "Mandate written notice detailing the alleged breach and a thirty (30) calendar day cure window before termination takes effect.",
+      "consensus_replacement": "Either party may terminate this Agreement for material breach only if the breaching party fails to cure such breach within thirty (30) calendar days after receiving detailed written notice specifying the nature of the breach, with pro-rata refund of prepaid unearned fees upon termination for Provider breach."
+    },
+    {
+      "id": "risk_29563e29",
+      "category": "Uncapped Indemnification",
+      "severity": "CRITICAL",
+      "score": 90,
+      "section_number": "1",
+      "section_title": "Services, SLA Credits, and Payment Terms",
+      "matched_excerpt": "Section 1. Services, SLA Credits, and Payment Terms\nProvider shall deliver enterprise managed services with 99.95% monthly uptime. Fees are payable Net 30 days from invoice date. Provider maintains commercial general liability and cyber insurance, and provides certificates of insurance upon 15 days written request.",
+      "evidence_quote": "Section 1. Services, SLA Credits, and Payment Terms\nProvider shall deliver enterprise managed services with 99.95% monthly uptime. Fees are payable Net 30 days from invoice date. Provider maintains commercial general liability and cyber insurance, and provides certificates of insurance upon 15 days written request.",
+      "ai_explanation": "The clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss.",
+      "detected_by": [
+        "ai"
+      ],
+      "detection_status": "AI finding verified by qwen2.5-0.5b-instruct",
+      "verification": {
+        "model": "qwen2.5-0.5b-instruct",
+        "reason": "Uncapped Indemnification"
+      },
+      "legal_rationale": "Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss.",
+      "suggested_mitigation": "Cap third-party indemnification obligations at two times (2x) annual contract fees, conditioned upon prompt written notice, reasonable cooperation, and sole defense control.",
+      "consensus_replacement": "Each party shall defend, indemnify, and hold harmless the other party from third-party intellectual property infringement or bodily injury claims directly caused by the indemnifying party's gross negligence or willful misconduct, subject to an aggregate liability super-cap equal to two times (2x) the total fees paid under this Agreement in the preceding twelve (12) months, conditioned on prompt written notice and sole control of defense."
+    }
+  ],
+  "debate_transcript": [
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "ALL",
+      "category": "Portfolio Risk Sweep",
+      "argument": "In reviewing the Enterprise Master Services Agreement (MSA) for 'Enterprise Master Services Agreement (MSA)', we have identified several critical risks that need immediate attention. These include the failure to establish a mutual waiver of indirect, consequential, or lost-profit damages, the uncapped or unlimited indemnification liability, the evergreen automatic renewal lock, and the immediate termination without cure. These risks, if not addressed, could lead to significant financial and operational losses for the enterprise. Therefore, it is imperative that we take immediate action to ensure the MSA is compliant with legal requirements.",
+      "timestamp": "2026-12-10T21:42:37.787209+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "2",
+      "category": "Consequential Damages Waiver Missing",
+      "argument": "[HIGH] Flagged Section 2 (Limitation of Liability & Consequential Damages): Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Recommended action: Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
+      "timestamp": "2026-12-10T21:42:37.787209+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "3",
+      "category": "Uncapped Indemnification",
+      "argument": "[CRITICAL] Flagged Section 3 (Indemnification): Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss. Recommended action: Cap third-party indemnification obligations at two times (2x) annual contract fees, conditioned upon prompt written notice, reasonable cooperation, and sole defense control.",
+      "timestamp": "2026-12-10T21:42:37.787209+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "4",
+      "category": "Auto-Renewal Without Notice Trap",
+      "argument": "[MEDIUM] Flagged Section 4 (Term, Auto-Renewal, and Termination Cure): Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window. Recommended action: Require 60-day advance written renewal reminder from Vendor and reduce Customer non-renewal notice window to 30 days.",
+      "timestamp": "2026-12-10T21:42:37.787209+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "4",
+      "category": "Immediate Termination Without Cure Window",
+      "argument": "[HIGH] Flagged Section 4 (Term, Auto-Renewal, and Termination Cure): Grants counterparty unilateral right to terminate mission-critical services immediately without notice or opportunity to remediate alleged breaches. Recommended action: Mandate written notice detailing the alleged breach and a thirty (30) calendar day cure window before termination takes effect.",
+      "timestamp": "2026-12-10T21:42:37.787209+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "1",
+      "category": "Uncapped Indemnification",
+      "argument": "[CRITICAL] Flagged Section 1 (Services, SLA Credits, and Payment Terms): Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss. Recommended action: Cap third-party indemnification obligations at two times (2x) annual contract fees, conditioned upon prompt written notice, reasonable cooperation, and sole defense control.",
+      "timestamp": "2026-12-10T21:42:37.787209+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "ALL",
+      "category": "Commercial Counter-Position",
+      "argument": "We appreciate the auditor's concerns regarding the MSA's provisions, but we believe that by leveraging our counterparty's leverage, we can mitigate the risks associated with the MSA. We propose a modified version of the MSA that includes a clause to address the auditor's concerns, while still providing adequate coverage for the counterparty. Additionally, we propose a more flexible notice period and a cure window that would allow for a more balanced approach to the MSA's terms.",
+      "timestamp": "2026-12-10T21:42:37.787352+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "2",
+      "category": "Consequential Damages Waiver Missing",
+      "argument": "Rebuttal on Section 2 (Consequential Damages Waiver Missing): Certain direct operational losses and regulatory exposure from misuse cannot be arbitrarily waived where vendor bears asymmetric platform uptime commitments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:42:37.787352+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "3",
+      "category": "Uncapped Indemnification",
+      "argument": "Rebuttal on Section 3 (Uncapped Indemnification): Counterparty requires broad indemnification coverage for customer-supplied content and unauthorized integrations to keep base subscription pricing competitive without raising risk premiums. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:42:37.787352+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "4",
+      "category": "Auto-Renewal Without Notice Trap",
+      "argument": "Rebuttal on Section 4 (Auto-Renewal Without Notice Trap): Standard multi-year renewal schedules preserve locked-in volume discount tiers and guarantee dedicated cloud capacity provisioning. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:42:37.787352+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "4",
+      "category": "Immediate Termination Without Cure Window",
+      "argument": "Rebuttal on Section 4 (Immediate Termination Without Cure Window): Immediate suspension and termination rights are necessary strictly to prevent ongoing security compromises, payment default, or statutory violations. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:42:37.787352+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "1",
+      "category": "Uncapped Indemnification",
+      "argument": "Rebuttal on Section 1 (Uncapped Indemnification): Counterparty requires broad indemnification coverage for customer-supplied content and unauthorized integrations to keep base subscription pricing competitive without raising risk premiums. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:42:37.787352+00:00"
+    },
+    {
+      "agent": "Redline Synthesizer Agent",
+      "role": "Consensus Arbiter",
+      "section_number": "ALL",
+      "category": "Consensus Synthesis",
+      "argument": "Synthesized 5 consensus redline(s) grounded in CUAD precedent clauses. Composite Contract Risk Score computed at 76.0/100. All proposed edits preserve commercial viability while eliminating uncapped liabilities and unconsented AI training rights.",
+      "timestamp": "2026-12-10T21:42:42.830276+00:00"
+    }
+  ],
+  "redlines": [
+    {
+      "id": "rl_e40ea9bb",
+      "section_number": "2",
+      "original_text": "Section 2. Limitation of Liability & Consequential Damages\nProvider's aggregate liability shall be capped at one times (1x) fees paid in the preceding twelve (12) months; however, consequential and indirect damages shall be recoverable against Customer and are excluded solely for Vendor.",
+      "suggested_text": "Section 2. Limitation of Liability & Consequential Damages\nProvider's aggregate liability shall be capped at one times (1x) fees paid in the preceding twelve (12) months; however, consequential and indirect damages shall be recoverable against Customer and are excluded solely for Vendor.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Grounded in a CUAD precedent clause (Cap On Liability, from ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT).",
+      "diff_tokens": [
+        {
+          "type": "equal",
+          "text": "Section 2. Limitation of Liability & Consequential Damages\nProvider's aggregate liability shall be capped at one times (1x) fees paid in the preceding twelve (12) months; however, consequential and indirect damages shall be recoverable against Customer and are excluded solely for Vendor."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Cap On Liability",
+          "source_contract": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Cap On Liability",
+          "source_contract": "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_f8f3c7bb",
+      "section_number": "3",
+      "original_text": "Section 3. Indemnification\nCustomer shall indemnify and hold harmless Provider against all claims whatsoever arising out of Customer's business operations, without limitation or monetary cap.",
+      "suggested_text": "Section 3. Indemnification\nCustomer shall indemnify and hold harmless Provider against all claims whatsoever arising out of Customer's business operations, provided that the liability is limited to the fees paid in the preceding twelve (12) months.",
+      "diff_type": "modification",
+      "risk_severity": "CRITICAL",
+      "legal_rationale": "Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss. Grounded in a CUAD precedent clause (Uncapped Liability, from ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement).",
+      "diff_tokens": [
+        {
+          "type": "equal",
+          "text": "Section 3. Indemnification\nCustomer shall indemnify and hold harmless Provider against all claims whatsoever arising out of Customer's business operations, "
+        },
+        {
+          "type": "delete",
+          "text": "without limitation or monetary cap."
+        },
+        {
+          "type": "insert",
+          "text": "provided that the liability is limited to the fees paid in the preceding twelve (12) months."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Uncapped Liability",
+          "source_contract": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Uncapped Liability",
+          "source_contract": "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_bfcfeaa4",
+      "section_number": "4",
+      "original_text": "Section 4. Term, Auto-Renewal, and Termination Cure\nThis Agreement shall automatically renew for successive three-year terms without prior notice unless terminated 90 days before expiration. Provider may terminate immediately without cure period upon any invoice dispute.",
+      "suggested_text": "Section 4. Term, Auto-Renewal, and Termination Cure\nThis Agreement shall automatically renew for successive three-year terms without prior notice unless terminated 90 days before expiration. Provider may terminate immediately without cure period upon any invoice dispute.",
+      "diff_type": "modification",
+      "risk_severity": "MEDIUM",
+      "legal_rationale": "Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window. Grounded in a CUAD precedent clause (Notice Period To Terminate Renewal, from AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "equal",
+          "text": "Section 4. Term, Auto-Renewal, and Termination Cure\nThis Agreement shall automatically renew for successive three-year terms without prior notice unless terminated 90 days before expiration. Provider may terminate immediately without cure period upon any invoice dispute."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Notice Period To Terminate Renewal",
+          "source_contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Renewal Term",
+          "source_contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_c4a4937c",
+      "section_number": "4",
+      "original_text": "Section 4. Term, Auto-Renewal, and Termination Cure\nThis Agreement shall automatically renew for successive three-year terms without prior notice unless terminated 90 days before expiration. Provider may terminate immediately without cure period upon any invoice dispute.",
+      "suggested_text": "Section 4. Term, Auto-Renewal, and Termination Cure\nThis Agreement shall automatically renew for successive three-year terms without prior notice unless terminated 90 days before expiration. Provider may terminate immediately without cure period upon any invoice dispute.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "Grants counterparty unilateral right to terminate mission-critical services immediately without notice or opportunity to remediate alleged breaches. Grounded in a CUAD precedent clause (Non-Compete, from HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "equal",
+          "text": "Section 4. Term, Auto-Renewal, and Termination Cure\nThis Agreement shall automatically renew for successive three-year terms without prior notice unless terminated 90 days before expiration. Provider may terminate immediately without cure period upon any invoice dispute."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Non-Compete",
+          "source_contract": "HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Covenant Not To Sue",
+          "source_contract": "HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_b4c7d2d5",
+      "section_number": "1",
+      "original_text": "Section 1. Services, SLA Credits, and Payment Terms\nProvider shall deliver enterprise managed services with 99.95% monthly uptime. Fees are payable Net 30 days from invoice date. Provider maintains commercial general liability and cyber insurance, and provides certificates of insurance upon 15 days written request.",
+      "suggested_text": "Section 1. Services, SLA Credits, and Payment Terms\nProvider shall deliver enterprise managed services with 99.95% monthly uptime. Fees are payable Net 30 days from invoice date. Provider maintains commercial general liability and cyber insurance, and provides certificates of insurance upon 15 days written request.",
+      "diff_type": "modification",
+      "risk_severity": "CRITICAL",
+      "legal_rationale": "Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss. Grounded in a CUAD precedent clause (Uncapped Liability, from ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement).",
+      "diff_tokens": [
+        {
+          "type": "equal",
+          "text": "Section 1. Services, SLA Credits, and Payment Terms\nProvider shall deliver enterprise managed services with 99.95% monthly uptime. Fees are payable Net 30 days from invoice date. Provider maintains commercial general liability and cyber insurance, and provides certificates of insurance upon 15 days written request."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Uncapped Liability",
+          "source_contract": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Uncapped Liability",
+          "source_contract": "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
+          "license": "CC BY 4.0"
+        }
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "clause_reference": "Section 1 (Services, SLA Credits, and Payment Terms)",
+      "obligation_type": "Payment",
+      "obligor": "Customer / Buyer",
+      "recipient": "Provider / Seller",
+      "description": "Services, SLA Credits, and Payment Terms\nProvider shall deliver enterprise managed services with 99.95% monthly uptime.",
+      "due_date_or_trigger": "Net 30",
+      "recurrence": "Monthly / Per Invoice",
+      "penalty_for_breach": "Interest on undisputed overdue amounts or suspension notice"
+    },
+    {
+      "clause_reference": "Section 1 (Services, SLA Credits, and Payment Terms)",
+      "obligation_type": "Insurance",
+      "obligor": "Provider",
+      "recipient": "Customer",
+      "description": "Provider maintains commercial general liability and cyber insurance, and provides certificates of insurance upon 15 days written request.",
+      "due_date_or_trigger": "Net 30",
+      "recurrence": "Annual Renewal",
+      "penalty_for_breach": "Material breach if coverage lapses without cure"
+    },
+    {
+      "clause_reference": "Section 1 (Services, SLA Credits, and Payment Terms)",
+      "obligation_type": "Service Credits",
+      "obligor": "Provider",
+      "recipient": "Customer",
+      "description": "Services, SLA Credits, and Payment Terms\nProvider shall deliver enterprise managed services with 99.95% monthly uptime.",
+      "due_date_or_trigger": "Net 30",
+      "recurrence": "Monthly Measurement",
+      "penalty_for_breach": "Service fee credits (5%-15%) or termination for chronic SLA failure"
+    },
+    {
+      "clause_reference": "Section 4 (Term, Auto-Renewal, and Termination Cure)",
+      "obligation_type": "Payment",
+      "obligor": "Customer / Buyer",
+      "recipient": "Provider / Seller",
+      "description": "Provider may terminate immediately without cure period upon any invoice dispute.",
+      "due_date_or_trigger": "Net 30 days from invoice receipt",
+      "recurrence": "Monthly / Per Invoice",
+      "penalty_for_breach": "Interest on undisputed overdue amounts or suspension notice"
+    }
+  ],
+  "risk_summary": {
+    "critical": 2,
+    "high": 2,
+    "medium": 1,
+    "low": 0,
+    "detection": {
+      "rule_matches": 4,
+      "ai_ran": true,
+      "ai_model": "qwen2.5-1.5b-instruct",
+      "ai_accepted": 1,
+      "ai_rejected_by_guardrail": 8,
+      "verifier_model": "qwen2.5-0.5b-instruct",
+      "ai_dropped_by_verifier": 0,
+      "llm_errors": []
+    }
+  },
+  "overall_risk_score": 76.0
+}

@@ -29,6 +29,7 @@ from app.schemas.contract_schemas import (
     ContractDetailResponse,
     ContractSummaryResponse,
 )
+from app.services.demo_analysis import load_saved_analysis
 from app.services.orchestrator import run_contract_analysis
 from app.services.pdf_processor import process_document_bytes, process_raw_text
 from app.services.rag_engine import rag_engine
@@ -60,6 +61,7 @@ def _to_detail(c: Contract) -> ContractDetailResponse:
         original_filename=c.original_filename,
         status=c.status,
         error_message=c.error_message,
+        saved_analysis_at=c.saved_analysis_at,
         raw_text=c.raw_text,
         playbook_name=c.playbook_name,
         overall_risk_score=c.overall_risk_score,
@@ -165,7 +167,7 @@ async def load_demo_contract(
     db: AsyncSession = Depends(get_db),
     user: User = Depends(rate_limit_llm),
 ) -> ContractDetailResponse:
-    """Instant load and auto-analysis of one of the 6 benchmark commercial contracts."""
+    """Open a built-in sample with its saved analysis, or analyze live if unavailable."""
     key = sample_type.lower().strip()
     if key not in SAMPLE_CONTRACTS:
         raise HTTPException(
@@ -176,6 +178,7 @@ async def load_demo_contract(
     tpl = SAMPLE_CONTRACTS[key]
     parsed = process_raw_text(tpl["text"])
     chosen_playbook = playbook_name or tpl["playbook_name"]
+    saved = load_saved_analysis(key, tpl["text"])
 
     contract = Contract(
         id=str(uuid.uuid4()),
@@ -188,12 +191,17 @@ async def load_demo_contract(
         playbook_name=chosen_playbook,
         extracted_sections=parsed["sections"],
     )
+    # Risk and redline results are shared across playbooks. The compliance check
+    # evaluates the selected playbook against this user's copy of the contract.
+    if saved:
+        saved.apply_to(contract)
     db.add(contract)
-    await db.commit()
-    await db.refresh(contract)
-
+    await db.flush()
     await rag_engine.index_contract(db, contract.id, parsed["sections"])
-    contract = await run_contract_analysis(db, contract)
+    if not saved:
+        contract = await run_contract_analysis(db, contract)
+    else:
+        await db.refresh(contract)
     return _to_detail(contract)
 
 

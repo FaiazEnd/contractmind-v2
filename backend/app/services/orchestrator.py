@@ -69,6 +69,7 @@ async def run_contract_analysis(
         contract.overall_risk_score = float(
             final_state.get("overall_risk_score", 0.0)
         )
+        contract.saved_analysis_at = None
         contract.status = "completed"
 
         for log_entry in final_state.get("audit_logs", []):
