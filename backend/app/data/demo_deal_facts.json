@@ -1,0 +1,358 @@
+{
+ "meta": {
+  "model": "gemini-3.1-flash-lite",
+  "generated": "2026-12-10"
+ },
+ "documents": {
+  "msa": {
+   "facts": [
+    {
+     "type": "precedence",
+     "section": "1",
+     "quote": "In the event of a conflict between this MSA and any SOW, this MSA shall prevail unless the SOW expressly overrides a named Section of this MSA.",
+     "value": {
+      "prevails": "MSA",
+      "over": "SOW",
+      "scope": "all",
+      "exception": "SOW expressly overrides a named Section of this MSA"
+     },
+     "source": "ai"
+    },
+    {
+     "type": "precedence",
+     "section": "1",
+     "quote": "In the event of a conflict between this MSA and the Data Processing Addendum (\"DPA\") concerning the processing of personal data, the DPA shall prevail.",
+     "value": {
+      "prevails": "DPA",
+      "over": "MSA",
+      "scope": "personal data",
+      "exception": null
+     },
+     "source": "ai"
+    },
+    {
+     "type": "payment_terms",
+     "section": "2",
+     "quote": "Customer shall pay undisputed invoices within thirty (30) days of receipt.",
+     "value": {
+      "days": 30
+     },
+     "source": "ai"
+    },
+    {
+     "type": "liability_cap",
+     "section": "3",
+     "quote": "Except for breaches of confidentiality, each party's aggregate liability arising out of this MSA shall not exceed one times (1x) the fees paid by Customer in the twelve (12) months preceding the claim.",
+     "value": {
+      "description": "one times (1x) the fees paid by Customer in the twelve (12) months preceding the claim",
+      "multiple": 1,
+      "uncapped": false,
+      "scope": "general"
+     },
+     "source": "ai"
+    },
+    {
+     "type": "termination_convenience",
+     "section": "4",
+     "quote": "Either party may terminate this MSA for convenience upon ninety (90) days' prior written notice.",
+     "value": {
+      "notice_days": 90
+     },
+     "source": "ai"
+    },
+    {
+     "type": "termination_breach",
+     "section": "4",
+     "quote": "Either party may terminate for material breach if the breach is not cured within thirty (30) days after written notice.",
+     "value": {
+      "cure_days": 30
+     },
+     "source": "ai"
+    },
+    {
+     "type": "termination_change_of_control",
+     "section": "4",
+     "quote": "Either party may terminate upon thirty (30) days' notice if the other party undergoes a change of control.",
+     "value": {
+      "notice_days": 30
+     },
+     "source": "ai"
+    },
+    {
+     "type": "cascade_termination",
+     "section": "5",
+     "quote": "Upon termination of this MSA, all SOWs then in effect shall terminate automatically.",
+     "value": {
+      "terminates": "SOW",
+      "when": "MSA"
+     },
+     "source": "ai"
+    },
+    {
+     "type": "survival",
+     "section": "6",
+     "quote": "Each party shall protect the other's Confidential Information, and this obligation survives for five (5) years after termination of this MSA.",
+     "value": {
+      "subject": "Confidential Information",
+      "years": 5
+     },
+     "source": "ai"
+    },
+    {
+     "type": "supersedes",
+     "section": "6",
+     "quote": "This MSA supersedes the Mutual Non-Disclosure Agreement between the parties dated January 10, 2026 with respect to information exchanged after the date of this MSA.",
+     "value": {
+      "target_doc": "NDA",
+      "scope": "information exchanged after the date of this MSA"
+     },
+     "source": "ai"
+    },
+    {
+     "type": "governing_law",
+     "section": "7",
+     "quote": "This MSA is governed by the laws of the State of Delaware.",
+     "value": {
+      "jurisdiction": "Delaware"
+     },
+     "source": "ai"
+    }
+   ],
+   "meta": {
+    "model": "gemini-3.1-flash-lite",
+    "is_fallback": false,
+    "errors": [
+     "gemini:gemini-3.5-flash HTTP 429 (retried)",
+     "gemini:gemini-3.5-flash HTTP 429"
+    ],
+    "tokens": 2029,
+    "latency_ms": 8222.27,
+    "rejected": 0,
+    "method": "ai (gemini-3.1-flash-lite)"
+   },
+   "agreement_with_rules": {
+    "both": 10,
+    "ai_only": [],
+    "rules_only": [
+     [
+      "references",
+      "1"
+     ],
+     [
+      "references",
+      "6"
+     ],
+     [
+      "survival",
+      "5"
+     ]
+    ]
+   }
+  },
+  "sow": {
+   "facts": [
+    {
+     "type": "references",
+     "section": "0",
+     "quote": "This SOW No. 1 is issued under the Master Services Agreement dated March 1, 2026 between Northwind Health Inc. and Apex Cloud Systems LLC.",
+     "value": {
+      "target_doc": "MSA"
+     },
+     "source": "ai"
+    },
+    {
+     "type": "payment_terms",
+     "section": "2",
+     "quote": "Implementation fees of USD 480,000 and monthly operating fees of USD 40,000 are payable within forty-five (45) days of invoice.",
+     "value": {
+      "days": 45
+     },
+     "source": "ai"
+    },
+    {
+     "type": "override",
+     "section": "3",
+     "quote": "Notwithstanding Section 3 of the MSA, Provider's aggregate liability for losses arising from the data migration services under this SOW shall not exceed two times (2x) the fees paid under this SOW.",
+     "value": {
+      "target_doc": "MSA",
+      "target_section": "3",
+      "subject": "liability for data migration"
+     },
+     "source": "ai"
+    },
+    {
+     "type": "liability_cap",
+     "section": "3",
+     "quote": "Notwithstanding Section 3 of the MSA, Provider's aggregate liability for losses arising from the data migration services under this SOW shall not exceed two times (2x) the fees paid under this SOW.",
+     "value": {
+      "description": "Provider's aggregate liability for losses arising from the data migration services under this SOW shall not exceed two times (2x) the fees paid under this SOW.",
+      "multiple": 2,
+      "uncapped": false,
+      "scope": "data migration"
+     },
+     "source": "ai"
+    },
+    {
+     "type": "cascade_termination",
+     "section": "4",
+     "quote": "This SOW terminates automatically upon termination of the MSA.",
+     "value": {
+      "terminates": "SOW",
+      "when": "MSA"
+     },
+     "source": "ai"
+    },
+    {
+     "type": "post_termination_duty",
+     "section": "4",
+     "quote": "Within fifteen (15) days after termination, Provider shall issue a final invoice for services performed through the termination date, and Provider shall deliver a final export of Customer's dashboards and data models.",
+     "value": {
+      "action": "deliver a final export of Customer's dashboards and data models",
+      "days": 15,
+      "trigger": "SOW"
+     },
+     "source": "ai"
+    }
+   ],
+   "meta": {
+    "model": "gemini-3.1-flash-lite",
+    "is_fallback": false,
+    "errors": [
+     "gemini:gemini-3.5-flash HTTP 429 (retried)",
+     "gemini:gemini-3.5-flash HTTP 429"
+    ],
+    "tokens": 1440,
+    "latency_ms": 8060.33,
+    "rejected": 0,
+    "method": "ai (gemini-3.1-flash-lite)"
+   },
+   "agreement_with_rules": {
+    "both": 6,
+    "ai_only": [],
+    "rules_only": []
+   }
+  },
+  "dpa": {
+   "facts": [
+    {
+     "type": "references",
+     "section": "0",
+     "quote": "This Data Processing Addendum (\"DPA\") supplements the Master Services Agreement dated March 1, 2026 between Northwind Health Inc. (\"Controller\") and Apex Cloud Systems LLC (\"Processor\").",
+     "value": {
+      "target_doc": "MSA"
+     },
+     "source": "ai"
+    },
+    {
+     "type": "notification_duty",
+     "section": "2",
+     "quote": "Processor shall notify Controller of any personal data breach without undue delay and in any event within forty-eight (48) hours after becoming aware of it.",
+     "value": {
+      "event": "personal data breach",
+      "hours": 48
+     },
+     "source": "ai"
+    },
+    {
+     "type": "liability_cap",
+     "section": "3",
+     "quote": "Processor's liability for breaches of this DPA is not subject to the limitation of liability in the MSA and is unlimited.",
+     "value": {
+      "description": "Processor's liability for breaches of this DPA is not subject to the limitation of liability in the MSA and is unlimited.",
+      "multiple": null,
+      "uncapped": true,
+      "scope": "personal data"
+     },
+     "source": "ai"
+    },
+    {
+     "type": "post_termination_duty",
+     "section": "4",
+     "quote": "Upon termination of the MSA, Processor shall return all personal data to Controller and delete all copies within thirty (30) days after termination, and certify deletion in writing.",
+     "value": {
+      "action": "return all personal data to Controller and delete all copies",
+      "days": 30,
+      "trigger": "MSA"
+     },
+     "source": "ai"
+    },
+    {
+     "type": "notification_duty",
+     "section": "5",
+     "quote": "Processor shall notify Controller in writing within ten (10) days of any change of control of Processor.",
+     "value": {
+      "event": "change of control",
+      "hours": 240
+     },
+     "source": "ai"
+    },
+    {
+     "type": "governing_law",
+     "section": "6",
+     "quote": "This DPA is governed by the laws of the State of California.",
+     "value": {
+      "jurisdiction": "California"
+     },
+     "source": "ai"
+    }
+   ],
+   "meta": {
+    "model": "gemini-3.1-flash-lite",
+    "is_fallback": false,
+    "errors": [
+     "gemini:gemini-3.5-flash HTTP 429 (retried)",
+     "gemini:gemini-3.5-flash HTTP 429"
+    ],
+    "tokens": 1430,
+    "latency_ms": 10747.62,
+    "rejected": 0,
+    "method": "ai (gemini-3.1-flash-lite)"
+   },
+   "agreement_with_rules": {
+    "both": 6,
+    "ai_only": [],
+    "rules_only": []
+   }
+  },
+  "nda": {
+   "facts": [
+    {
+     "type": "survival",
+     "section": "3",
+     "quote": "This NDA remains in effect for two (2) years, and the confidentiality obligations survive for three (3) years after its expiration or termination.",
+     "value": {
+      "subject": "confidentiality obligations",
+      "years": 3
+     },
+     "source": "ai"
+    },
+    {
+     "type": "governing_law",
+     "section": "4",
+     "quote": "This NDA is governed by the laws of the State of New York.",
+     "value": {
+      "jurisdiction": "New York"
+     },
+     "source": "ai"
+    }
+   ],
+   "meta": {
+    "model": "gemini-3.1-flash-lite",
+    "is_fallback": false,
+    "errors": [
+     "gemini:gemini-3.5-flash HTTP 429 (retried)",
+     "gemini:gemini-3.5-flash HTTP 429"
+    ],
+    "tokens": 897,
+    "latency_ms": 32252.77,
+    "rejected": 0,
+    "method": "ai (gemini-3.1-flash-lite)"
+   },
+   "agreement_with_rules": {
+    "both": 2,
+    "ai_only": [],
+    "rules_only": []
+   }
+  }
+ }
+}

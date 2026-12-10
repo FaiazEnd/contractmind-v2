@@ -1,319 +1,316 @@
-"""Contextual RAG & SEC EDGAR Precedent Engine with ChromaDB + cosine fallback."""
+"""Retrieval engine: section-aware chunking, BM25 + dense vectors, weighted rank fusion.
+
+Two indexes:
+
+1. Contract index (per uploaded contract). Each section is split into sentences and
+   packed into chunks of up to 900 characters; chunks never cut a sentence or cross a
+   section boundary, and keep a "[Section N: Title]" prefix. Chunks and their
+   embeddings are stored in the database (a pgvector column on PostgreSQL), so every
+   server instance shares the same index and it survives restarts.
+
+2. Precedent corpus: 7,393 real clauses from 382 commercial contracts filed on SEC
+   EDGAR, labelled by the Atticus Project (CUAD v1, CC BY 4.0). Built offline by
+   scripts/build_cuad_corpus.py with precomputed embeddings; loaded read-only.
+
+Queries are ranked by BM25 (exact legal terms) and, when its weight is above 0, by
+dense similarity; the rankings are fused with weighted Reciprocal Rank Fusion. With
+the bundled local embedding model, dense ranking did not help on CUAD (dev and test
+splits), so both weights are 0 and ranking is BM25. Embeddings are still stored so a
+stronger model can be measured and enabled by weight. See docs/RETRIEVAL_BENCHMARK.md.
+"""
 from __future__ import annotations
 
-import math
+import json
+import logging
 import re
-from collections import Counter
+from pathlib import Path
 from typing import Any
 
+import numpy as np
+from sqlalchemy import Float, delete, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.config import settings
-from app.services.legal_knowledge_base import load_legal_precedents
+from app.services.embeddings import EMBEDDING_MODEL, embed_query, embed_texts, embeddings_available
+from app.services.lexical import BM25, reciprocal_rank_fusion
 from app.services.pdf_processor import redact_pii
 
+logger = logging.getLogger(__name__)
 
-WORD_RE = re.compile(r"[a-z0-9]+")
+CORPUS_PATH = Path(__file__).resolve().parent.parent / "data" / "cuad_precedents.json"
+CORPUS_EMB_PATH = CORPUS_PATH.with_name("cuad_precedents_emb.npy")
+
+MAX_CHUNK_CHARS = 900
+MIN_CHUNK_CHARS = 200
+TOPIC_SHIFT_THRESHOLD = 0.35  # cosine similarity between neighbouring sentences
+SENTENCE_RE = re.compile(r"(?<=[.;:!?])\s+(?=[A-Z(\"'])|\n{2,}")
 
 
-def _tokenize_terms(text: str) -> Counter[str]:
-    return Counter(WORD_RE.findall((text or "").lower()))
-
-
-def _cosine_similarity(vec_a: Counter[str], vec_b: Counter[str]) -> float:
-    if not vec_a or not vec_b:
-        return 0.0
-    common = set(vec_a.keys()) & set(vec_b.keys())
-    if not common:
-        return 0.0
-    dot = sum(vec_a[k] * vec_b[k] for k in common)
-    norm_a = math.sqrt(sum(v * v for v in vec_a.values()))
-    norm_b = math.sqrt(sum(v * v for v in vec_b.values()))
-    if norm_a == 0.0 or norm_b == 0.0:
-        return 0.0
-    return dot / (norm_a * norm_b)
+def split_sentences(text: str) -> list[str]:
+    parts = [p.strip() for p in SENTENCE_RE.split(text or "")]
+    out: list[str] = []
+    for p in parts:
+        if not p:
+            continue
+        # Very long "sentences" (lists, run-on clauses) are cut at word boundaries.
+        while len(p) > MAX_CHUNK_CHARS:
+            cut = p.rfind(" ", 0, MAX_CHUNK_CHARS)
+            cut = cut if cut > MAX_CHUNK_CHARS // 2 else MAX_CHUNK_CHARS
+            out.append(p[:cut].strip())
+            p = p[cut:].strip()
+        if p:
+            out.append(p)
+    return out
 
 
 def chunk_section_text(
-    section_number: str,
-    title: str,
-    text: str,
-    chunk_size: int = 600,
-    overlap: int = 100,
+    section_number: str, title: str, text: str, use_embeddings: bool | None = None
 ) -> list[dict[str, Any]]:
-    """Slide a 600-character window with 100-character overlap and prepend section metadata."""
+    """Sentence-aware chunking inside one section.
+
+    A chunk grows sentence by sentence and is closed before it passes MAX_CHUNK_CHARS,
+    so clauses are not cut mid-sentence and chunks never cross a section boundary.
+    Optionally (RAG_EMBEDDING_BOUNDARIES) a chunk also closes at a topic shift, where
+    neighbouring sentences' embeddings are dissimilar.
+    """
+    if use_embeddings is None:
+        use_embeddings = settings.RAG_EMBEDDING_BOUNDARIES
     clean_text = redact_pii(text or "").strip()
     if not clean_text:
         return []
+    sentences = split_sentences(clean_text)
+    if not sentences:
+        return []
 
-    step = max(1, chunk_size - overlap)
-    chunks: list[dict[str, Any]] = []
-    start = 0
-    idx = 0
-    while start < len(clean_text):
-        piece = clean_text[start : start + chunk_size].strip()
-        if piece:
-            tagged = f"[Section {section_number}: {title}] {piece}"
-            chunks.append(
-                {
-                    "chunk_index": idx,
-                    "section_number": str(section_number),
-                    "title": title,
-                    "text": tagged,
-                }
-            )
-            idx += 1
-        if start + chunk_size >= len(clean_text):
-            break
-        start += step
-    return chunks
+    sims: list[float] = []
+    if use_embeddings and len(sentences) > 1 and embeddings_available():
+        vecs = embed_texts(sentences)
+        sims = [float(vecs[i] @ vecs[i + 1]) for i in range(len(vecs) - 1)]
+
+    groups: list[list[str]] = [[sentences[0]]]
+    for i, sent in enumerate(sentences[1:]):
+        current = groups[-1]
+        size = sum(len(s) + 1 for s in current)
+        topic_shift = bool(sims) and sims[i] < TOPIC_SHIFT_THRESHOLD and size >= MIN_CHUNK_CHARS
+        if size + len(sent) > MAX_CHUNK_CHARS or topic_shift:
+            groups.append([sent])
+        else:
+            current.append(sent)
+
+    prefix = f"[Section {section_number}: {title}]"
+    return [
+        {
+            "chunk_index": idx,
+            "section_number": str(section_number),
+            "title": title,
+            "text": f"{prefix} {' '.join(g)}",
+        }
+        for idx, g in enumerate(groups)
+    ]
+
+
+def _hybrid_rank(
+    query: str, texts: list[str], vectors: np.ndarray | None, k: int, dense_weight: float
+) -> list[tuple[int, float, float, float]]:
+    """Return (index, fused_score, bm25_score, dense_score) for the top k texts."""
+    if not texts:
+        return []
+    bm25_scores = BM25(texts).scores(query)
+    lexical_rank = [i for i in np.argsort(bm25_scores)[::-1] if bm25_scores[i] > 0]
+
+    dense_scores = np.zeros(len(texts), dtype=np.float32)
+    rankings, weights = [lexical_rank], [1.0]
+    if dense_weight > 0 and vectors is not None and len(vectors) and embeddings_available():
+        dense_scores = vectors @ embed_query(query)
+        rankings.append(list(np.argsort(dense_scores)[::-1]))
+        weights.append(dense_weight)
+    if not lexical_rank and len(rankings) == 1:
+        rankings = [list(range(len(texts)))]  # no keyword overlap: keep document order
+
+    fused = reciprocal_rank_fusion(rankings, weights)
+    top = sorted(fused.items(), key=lambda kv: kv[1], reverse=True)[:k]
+    return [(i, s, float(bm25_scores[i]), float(dense_scores[i])) for i, s in top]
 
 
 class RAGEngine:
-    """Persistent ChromaDB vector engine with automatic in-memory cosine fallback."""
-
     def __init__(self) -> None:
-        self._chroma_client: Any = None
-        self._use_chroma = False
-        self._memory_collections: dict[str, list[dict[str, Any]]] = {}
-        self._kb_indexed = False
-        self._init_backend()
-
-    def _init_backend(self) -> None:
-        try:
-            import chromadb  # type: ignore
-
-            self._chroma_client = chromadb.PersistentClient(
-                path=settings.CHROMA_PERSIST_DIR
-            )
-            self._use_chroma = True
-        except Exception:
-            self._chroma_client = None
-            self._use_chroma = False
+        self._corpus: list[dict[str, Any]] = []
+        self._corpus_vecs: np.ndarray | None = None
+        self._corpus_bm25: BM25 | None = None
+        self._corpus_meta: dict[str, Any] = {}
 
     @property
     def backend_name(self) -> str:
-        return "chromadb" if self._use_chroma else "in-memory-cosine"
+        store = "postgres-pgvector" if settings.IS_POSTGRES else "sqlite"
+        dense = EMBEDDING_MODEL if embeddings_available() else "unavailable"
+        return (
+            f"BM25 + dense ({dense}) weighted RRF on {store}; dense weight "
+            f"contract={settings.RAG_DENSE_WEIGHT_CONTRACT}, precedents={settings.RAG_DENSE_WEIGHT_PRECEDENTS}"
+        )
 
-    def _collection_name(self, contract_id: str) -> str:
-        safe = re.sub(r"[^a-zA-Z0-9_-]", "_", contract_id)
-        return f"contract_{safe}"[:63]
-
-    def index_contract(
-        self, contract_id: str, sections: list[dict[str, Any]]
+    # ---- Contract index ------------------------------------------------------------
+    async def index_contract(
+        self, db: AsyncSession, contract_id: str, sections: list[dict[str, Any]]
     ) -> int:
-        """Chunk sections (600 chars / 100 overlap), redact PII, and index into vector store."""
-        all_chunks: list[dict[str, Any]] = []
-        for sec in sections:
-            sec_num = str(sec.get("section_number", "1"))
-            sec_title = str(sec.get("title", "Clause"))
-            sec_text = str(sec.get("text", ""))
-            all_chunks.extend(chunk_section_text(sec_num, sec_title, sec_text))
-
-        if not all_chunks:
-            return 0
-
-        col_name = self._collection_name(contract_id)
-
-        if self._use_chroma and self._chroma_client is not None:
-            try:
-                try:
-                    self._chroma_client.delete_collection(name=col_name)
-                except Exception:
-                    pass
-                col = self._chroma_client.get_or_create_collection(name=col_name)
-                col.add(
-                    ids=[f"{contract_id}_{i}" for i in range(len(all_chunks))],
-                    documents=[c["text"] for c in all_chunks],
-                    metadatas=[
-                        {
-                            "contract_id": contract_id,
-                            "section_number": c["section_number"],
-                            "title": c["title"],
-                        }
-                        for c in all_chunks
-                    ],
+        """(Re)build and persist the chunk index for one contract."""
+        chunks: list[dict[str, Any]] = []
+        for sec in sections or []:
+            chunks.extend(
+                chunk_section_text(
+                    str(sec.get("section_number", "1")),
+                    str(sec.get("title", "Clause")),
+                    str(sec.get("text", "")),
                 )
-            except Exception:
-                self._use_chroma = False
+            )
+        from app.models.chunk import ContractChunk
 
-        # Always keep fast in-memory mirror / fallback synchronized
-        self._memory_collections[col_name] = [
-            {
-                "id": f"{contract_id}_{i}",
-                "text": c["text"],
-                "metadata": {
-                    "contract_id": contract_id,
-                    "section_number": c["section_number"],
-                    "title": c["title"],
-                },
-                "tf": _tokenize_terms(c["text"]),
-            }
-            for i, c in enumerate(all_chunks)
-        ]
-        return len(all_chunks)
+        await db.execute(delete(ContractChunk).where(ContractChunk.contract_id == contract_id))
+        vecs = embed_texts([c["text"] for c in chunks]) if chunks and embeddings_available() else None
+        for i, c in enumerate(chunks):
+            db.add(
+                ContractChunk(
+                    contract_id=contract_id,
+                    chunk_index=i,
+                    section_number=c["section_number"][:32],
+                    title=c["title"][:255],
+                    text=c["text"],
+                    embedding=vecs[i].tolist() if vecs is not None else None,
+                )
+            )
+        await db.commit()
+        return len(chunks)
 
-    def query_similar(
-        self, contract_id: str, query: str, n_results: int = 4
+    async def has_index(self, db: AsyncSession, contract_id: str) -> bool:
+        from app.models.chunk import ContractChunk
+
+        res = await db.execute(
+            select(ContractChunk.id).where(ContractChunk.contract_id == contract_id).limit(1)
+        )
+        return res.first() is not None
+
+    async def query_similar(
+        self, db: AsyncSession, contract_id: str, query: str, n_results: int = 4
     ) -> list[dict[str, Any]]:
-        """Retrieve top matching contextual passages from the target contract."""
-        col_name = self._collection_name(contract_id)
-        if self._use_chroma and self._chroma_client is not None:
-            try:
-                col = self._chroma_client.get_collection(name=col_name)
-                res = col.query(query_texts=[query], n_results=n_results)
-                docs = (res.get("documents") or [[]])[0]
-                metas = (res.get("metadatas") or [[]])[0]
-                dists = (res.get("distances") or [[]])[0]
-                out = []
-                for idx, doc in enumerate(docs):
-                    meta = metas[idx] if idx < len(metas) else {}
-                    dist = dists[idx] if idx < len(dists) else 0.5
-                    out.append(
-                        {
-                            "text": doc,
-                            "section_number": meta.get("section_number", ""),
-                            "title": meta.get("title", ""),
-                            "score": round(max(0.0, 1.0 - float(dist)), 4),
-                        }
-                    )
-                if out:
-                    return out
-            except Exception:
-                pass
+        """Hybrid search over one contract's chunks."""
+        from app.models.chunk import ContractChunk
 
-        items = self._memory_collections.get(col_name, [])
-        if not items:
+        res = await db.execute(
+            select(ContractChunk)
+            .where(ContractChunk.contract_id == contract_id)
+            .order_by(ContractChunk.chunk_index)
+        )
+        rows = list(res.scalars().all())
+        if not rows:
             return []
-        q_tf = _tokenize_terms(query)
-        scored = []
-        for item in items:
-            sim = _cosine_similarity(q_tf, item["tf"])
-            scored.append((sim, item))
-        scored.sort(key=lambda x: x[0], reverse=True)
+        weight = settings.RAG_DENSE_WEIGHT_CONTRACT
+        has_vecs = all(r.embedding for r in rows)
+        if weight > 0 and settings.IS_POSTGRES and embeddings_available() and has_vecs:
+            ranked = await self._hybrid_rank_pgvector(db, contract_id, query, rows, n_results, weight)
+        else:
+            vecs = None
+            if weight > 0 and has_vecs:
+                vecs = np.asarray([r.embedding for r in rows], dtype=np.float32)
+            ranked = _hybrid_rank(query, [r.text for r in rows], vecs, n_results, weight)
         return [
             {
-                "text": item["text"],
-                "section_number": item["metadata"].get("section_number", ""),
-                "title": item["metadata"].get("title", ""),
-                "score": round(sim, 4),
+                "text": rows[i].text,
+                "section_number": rows[i].section_number,
+                "title": rows[i].title,
+                "score": round(fused, 4),
+                "bm25": round(bm25, 4),
+                "dense": round(dense, 4),
             }
-            for sim, item in scored[:n_results]
+            for i, fused, bm25, dense in ranked
         ]
 
-    def delete_contract_index(self, contract_id: str) -> bool:
-        """Purge contract embeddings from ChromaDB and in-memory store."""
-        col_name = self._collection_name(contract_id)
-        removed = False
-        if self._use_chroma and self._chroma_client is not None:
-            try:
-                self._chroma_client.delete_collection(name=col_name)
-                removed = True
-            except Exception:
-                pass
-        if col_name in self._memory_collections:
-            del self._memory_collections[col_name]
-            removed = True
-        return removed
+    async def _hybrid_rank_pgvector(
+        self, db: AsyncSession, contract_id: str, query: str, rows: list[Any], k: int,
+        dense_weight: float,
+    ) -> list[tuple[int, float, float, float]]:
+        """Dense ranking runs inside PostgreSQL with pgvector's cosine distance operator."""
+        from app.models.chunk import ContractChunk
 
+        qvec = embed_query(query).tolist()
+        distance = ContractChunk.embedding.op("<=>", return_type=Float)(qvec)  # pgvector cosine distance
+        res = await db.execute(
+            select(ContractChunk.id, distance.label("d"))
+            .where(ContractChunk.contract_id == contract_id)
+            .order_by(distance)
+            .limit(max(50, k * 5))
+        )
+        pos = {r.id: i for i, r in enumerate(rows)}
+        dense_pairs = [(pos[r.id], 1.0 - float(r.d)) for r in res.all() if r.id in pos]
+        dense_rank = [i for i, _ in dense_pairs]
+        dense_scores = dict(dense_pairs)
+
+        bm25_scores = BM25([r.text for r in rows]).scores(query)
+        lexical_rank = [i for i in np.argsort(bm25_scores)[::-1] if bm25_scores[i] > 0]
+        fused = reciprocal_rank_fusion([lexical_rank, dense_rank], [1.0, dense_weight])
+        top = sorted(fused.items(), key=lambda kv: kv[1], reverse=True)[:k]
+        return [(i, sc, float(bm25_scores[i]), float(dense_scores.get(i, 0.0))) for i, sc in top]
+
+    async def delete_contract_index(self, db: AsyncSession, contract_id: str) -> bool:
+        from app.models.chunk import ContractChunk
+
+        result = await db.execute(delete(ContractChunk).where(ContractChunk.contract_id == contract_id))
+        await db.commit()
+        return bool(result.rowcount)
+
+    # ---- Precedent corpus ----------------------------------------------------------
     def index_knowledge_base(self) -> int:
-        """Load and index all 2,000 SEC EDGAR / LexGLUE LEDGAR legal precedents."""
-        if self._kb_indexed and "legal_precedents" in self._memory_collections:
-            return len(self._memory_collections["legal_precedents"])
-
-        precedents = load_legal_precedents()
-        if not precedents:
+        """Load the CUAD precedent corpus and its precomputed embeddings (once)."""
+        if self._corpus:
+            return len(self._corpus)
+        if not CORPUS_PATH.exists():
+            logger.error("Precedent corpus missing at %s", CORPUS_PATH)
             return 0
+        meta = json.loads(CORPUS_PATH.read_text(encoding="utf-8"))
+        self._corpus = meta.pop("records")
+        self._corpus_meta = meta
+        if CORPUS_EMB_PATH.exists():
+            vecs = np.load(CORPUS_EMB_PATH).astype(np.float32)
+            if len(vecs) == len(self._corpus):
+                self._corpus_vecs = vecs
+        self._corpus_bm25 = BM25([f"{r['category']} {r['text']}" for r in self._corpus])
+        return len(self._corpus)
 
-        if self._use_chroma and self._chroma_client is not None:
-            try:
-                col = self._chroma_client.get_or_create_collection(
-                    name="legal_precedents"
-                )
-                if col.count() < len(precedents):
-                    # Batch add in chunks of 250
-                    for start in range(0, len(precedents), 250):
-                        batch = precedents[start : start + 250]
-                        col.upsert(
-                            ids=[p["id"] for p in batch],
-                            documents=[p["text"] for p in batch],
-                            metadatas=[
-                                {
-                                    "category": p["category"],
-                                    "source": p.get("source", "SEC EDGAR / LexGLUE LEDGAR"),
-                                    "risk_orientation": p.get("risk_orientation", ""),
-                                }
-                                for p in batch
-                            ],
-                        )
-            except Exception:
-                self._use_chroma = False
+    @property
+    def corpus_info(self) -> dict[str, Any]:
+        self.index_knowledge_base()
+        return {**self._corpus_meta, "loaded": len(self._corpus)}
 
-        self._memory_collections["legal_precedents"] = [
-            {
-                "id": p["id"],
-                "text": p["text"],
-                "metadata": {
-                    "category": p["category"],
-                    "source": p.get("source", "SEC EDGAR / LexGLUE LEDGAR"),
-                    "risk_orientation": p.get("risk_orientation", ""),
-                },
-                "tf": _tokenize_terms(f"{p['category']} {p['text']}"),
-            }
-            for p in precedents
-        ]
-        self._kb_indexed = True
-        return len(precedents)
-
-    def query_knowledge_base(
-        self, query: str, n_results: int = 2
-    ) -> list[dict[str, Any]]:
-        """Retrieve relevant SEC EDGAR / LexGLUE LEDGAR precedent clauses."""
-        if not self._kb_indexed:
-            self.index_knowledge_base()
-
-        if self._use_chroma and self._chroma_client is not None:
-            try:
-                col = self._chroma_client.get_collection(name="legal_precedents")
-                res = col.query(query_texts=[query], n_results=n_results)
-                docs = (res.get("documents") or [[]])[0]
-                metas = (res.get("metadatas") or [[]])[0]
-                dists = (res.get("distances") or [[]])[0]
-                out = []
-                for idx, doc in enumerate(docs):
-                    meta = metas[idx] if idx < len(metas) else {}
-                    dist = dists[idx] if idx < len(dists) else 0.4
-                    out.append(
-                        {
-                            "text": doc,
-                            "category": meta.get("category", "General"),
-                            "source": meta.get("source", "SEC EDGAR / LexGLUE LEDGAR"),
-                            "risk_orientation": meta.get("risk_orientation", ""),
-                            "score": round(max(0.0, 1.0 - float(dist)), 4),
-                        }
-                    )
-                if out:
-                    return out
-            except Exception:
-                pass
-
-        items = self._memory_collections.get("legal_precedents", [])
-        if not items:
+    def query_knowledge_base(self, query: str, n_results: int = 2) -> list[dict[str, Any]]:
+        """Hybrid search over the CUAD precedent clauses."""
+        if not self.index_knowledge_base() or self._corpus_bm25 is None:
             return []
-        q_tf = _tokenize_terms(query)
-        scored = []
-        for item in items:
-            sim = _cosine_similarity(q_tf, item["tf"])
-            scored.append((sim, item))
-        scored.sort(key=lambda x: x[0], reverse=True)
-        return [
-            {
-                "text": item["text"],
-                "category": item["metadata"].get("category", "General"),
-                "source": item["metadata"].get("source", "SEC EDGAR / LexGLUE LEDGAR"),
-                "risk_orientation": item["metadata"].get("risk_orientation", ""),
-                "score": round(sim, 4),
-            }
-            for sim, item in scored[:n_results]
-        ]
+        bm25_scores = self._corpus_bm25.scores(query)
+        lexical_rank = [int(i) for i in np.argsort(bm25_scores)[::-1][:200] if bm25_scores[i] > 0]
+        rankings, weights = [lexical_rank], [1.0]
+        dense_scores = None
+        w = settings.RAG_DENSE_WEIGHT_PRECEDENTS
+        if w > 0 and self._corpus_vecs is not None and embeddings_available():
+            dense_scores = self._corpus_vecs @ embed_query(query)
+            rankings.append([int(i) for i in np.argsort(dense_scores)[::-1][:200]])
+            weights.append(w)
+        fused = reciprocal_rank_fusion(rankings, weights)
+        top = sorted(fused.items(), key=lambda kv: kv[1], reverse=True)[:n_results]
+        out = []
+        for i, score in top:
+            r = self._corpus[i]
+            out.append(
+                {
+                    "id": r["id"],
+                    "text": r["text"],
+                    "category": r["category"],
+                    "source": r["source"],
+                    "source_contract": r["source_contract"],
+                    "license": r["license"],
+                    "score": round(score, 4),
+                    "bm25": round(float(bm25_scores[i]), 4),
+                    "dense": round(float(dense_scores[i]), 4) if dense_scores is not None else None,
+                }
+            )
+        return out
 
 
 rag_engine = RAGEngine()

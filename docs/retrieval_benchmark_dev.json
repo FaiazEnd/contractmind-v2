@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "dataset": "CUAD v1 dev split (The Atticus Project, CC BY 4.0)",
+    "split": "dev",
+    "contracts": 60,
+    "queries": 1102,
+    "embedding_model": "wordllama-l2-supercat-256",
+    "production_weights": {
+      "contract": 0.0,
+      "precedents": 0.5
+    },
+    "seconds": 15.5
+  },
+  "contract_retrieval": {
+    "v2.0 baseline: fixed 600-char chunks + term-count cosine": {
+      "recall@1": 0.0708,
+      "recall@3": 0.1488,
+      "recall@5": 0.1924,
+      "mrr@5": 0.1145
+    },
+    "fixed chunks + hybrid (BM25 + dense)": {
+      "recall@1": 0.1951,
+      "recall@3": 0.3548,
+      "recall@5": 0.4564,
+      "mrr@5": 0.2874
+    },
+    "sentence chunks + BM25 only": {
+      "recall@1": 0.2849,
+      "recall@3": 0.4918,
+      "recall@5": 0.5889,
+      "mrr@5": 0.3957
+    },
+    "sentence chunks + dense only": {
+      "recall@1": 0.1697,
+      "recall@3": 0.3194,
+      "recall@5": 0.3975,
+      "mrr@5": 0.2517
+    },
+    "sentence chunks + hybrid, dense weight 0.5": {
+      "recall@1": 0.2387,
+      "recall@3": 0.4392,
+      "recall@5": 0.5499,
+      "mrr@5": 0.3504
+    },
+    "sentence chunks + hybrid, dense weight 1.0": {
+      "recall@1": 0.2223,
+      "recall@3": 0.4192,
+      "recall@5": 0.51,
+      "mrr@5": 0.3274
+    },
+    "PRODUCTION: sentence chunks + weighted RRF (dense weight 0.0)": {
+      "recall@1": 0.2849,
+      "recall@3": 0.4918,
+      "recall@5": 0.5889,
+      "mrr@5": 0.3957
+    }
+  },
+  "precedent_p_at_5": {
+    "dense weight 0.0": 0.6722,
+    "dense weight 0.5": 0.65,
+    "dense weight 1.0": 0.6111
+  }
+}

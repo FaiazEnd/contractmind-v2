@@ -17,6 +17,7 @@ class ContractAnalysisState(TypedDict, total=False):
     redlines: list[dict[str, Any]]
     obligations: list[dict[str, Any]]
     risk_summary: dict[str, int]
+    detection_stats: dict[str, Any]
     overall_risk_score: float
 
     audit_logs: list[dict[str, Any]]

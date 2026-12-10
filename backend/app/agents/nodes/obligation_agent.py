@@ -167,6 +167,7 @@ async def obligation_node(state: ContractAnalysisState) -> ContractAnalysisState
         ),
         system_prompt="You are a Legal Operations Obligation Analyst.",
         fallback_text=f"Extracted {len(obligations)} structured operational obligation(s): {ob_summary}.",
+        role="fast",
     )
 
     elapsed_ms = round((time.time() - t0) * 1000.0, 2)

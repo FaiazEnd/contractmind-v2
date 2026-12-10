@@ -25,8 +25,8 @@ async def run_contract_analysis(
     try:
         # Ensure RAG index exists for this contract & knowledge base
         sections = contract.extracted_sections or []
-        if sections:
-            rag_engine.index_contract(contract.id, sections)
+        if sections and not await rag_engine.has_index(db, contract.id):
+            await rag_engine.index_contract(db, contract.id, sections)
         rag_engine.index_knowledge_base()
 
         # Load assigned Playbook rules
@@ -61,9 +61,11 @@ async def run_contract_analysis(
         contract.debate_transcript = final_state.get("debate_transcript", [])
         contract.redlines = final_state.get("redlines", [])
         contract.obligations = final_state.get("obligations", [])
-        contract.risk_summary = final_state.get(
-            "risk_summary", {"critical": 0, "high": 0, "medium": 0, "low": 0}
-        )
+        contract.risk_summary = {
+            **final_state.get("risk_summary", {"critical": 0, "high": 0, "medium": 0, "low": 0}),
+            # How each risk was found: rules, AI (with guardrail rejections), verifier.
+            "detection": final_state.get("detection_stats", {}),
+        }
         contract.overall_risk_score = float(
             final_state.get("overall_risk_score", 0.0)
         )

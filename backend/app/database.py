@@ -18,14 +18,24 @@ class Base(DeclarativeBase):
     """Declarative base for all ORM models."""
 
 
-engine = create_async_engine(
-    settings.DATABASE_URL,
-    echo=False,
-    future=True,
-    connect_args={"check_same_thread": False}
-    if settings.DATABASE_URL.startswith("sqlite")
-    else {},
-)
+def _engine_kwargs() -> dict:
+    if settings.IS_POSTGRES:
+        connect_args: dict = {
+            # Neon and other poolers run PgBouncer in transaction mode, which breaks
+            # asyncpg's prepared-statement cache.
+            "statement_cache_size": 0,
+        }
+        if settings.DATABASE_SSL:
+            connect_args["ssl"] = "require"
+        # No client-side pool: serverless functions should not hold connections
+        # between requests, and Neon's pooled endpoint (PgBouncer) pools server-side.
+        from sqlalchemy.pool import NullPool
+
+        return {"connect_args": connect_args, "poolclass": NullPool}
+    return {"connect_args": {"check_same_thread": False}}
+
+
+engine = create_async_engine(settings.DATABASE_URL, echo=False, future=True, **_engine_kwargs())
 
 AsyncSessionLocal = async_sessionmaker(
     bind=engine,
@@ -167,16 +177,49 @@ DEFAULT_PLAYBOOKS = [
 ]
 
 
+# Columns added after the first release. create_all() does not alter existing
+# tables, so add them here when an older database is opened.
+_ADDED_COLUMNS: list[tuple[str, str, str]] = [
+    ("contracts", "owner_id", "VARCHAR(36)"),
+]
+
+
+def _add_missing_columns(sync_conn) -> None:  # type: ignore[no-untyped-def]
+    from sqlalchemy import inspect, text
+
+    inspector = inspect(sync_conn)
+    for table, column, ddl_type in _ADDED_COLUMNS:
+        if table not in inspector.get_table_names():
+            continue
+        existing = {c["name"] for c in inspector.get_columns(table)}
+        if column not in existing:
+            sync_conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {ddl_type}"))
+
+
 async def init_db() -> None:
     """Create database tables and seed default playbooks."""
     from app.models.audit import AuditLog  # noqa: F401
     from app.models.contract import Contract, Playbook  # noqa: F401
+    from app.models.chunk import ContractChunk  # noqa: F401
+    from app.models.deal import DealMap  # noqa: F401
     from app.models.user import User  # noqa: F401
 
     async with engine.begin() as conn:
+        if settings.IS_POSTGRES:
+            from sqlalchemy import text
+
+            # Several serverless instances can cold-start at once. A transaction-level
+            # advisory lock makes them run schema setup one at a time.
+            await conn.execute(text("SELECT pg_advisory_xact_lock(724100117)"))
+            await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         await conn.run_sync(Base.metadata.create_all)
+        await conn.run_sync(_add_missing_columns)
 
     async with AsyncSessionLocal() as session:
+        if settings.IS_POSTGRES:
+            from sqlalchemy import text
+
+            await session.execute(text("SELECT pg_advisory_xact_lock(724100118)"))
         existing = await session.execute(select(Playbook))
         if not existing.scalars().first():
             for pb in DEFAULT_PLAYBOOKS:
