@@ -60,7 +60,7 @@ TABLE OF CONTENTS
 - Multi-Document Intelligence:
   - **Deal Map**: Cited cross-document knowledge graph (MSA, SOW, DPA, Order Form, etc.), effective-term resolution across precedence/amendments, and dated event cascade simulator with `.ics` export.
   - **Deal Room Contradiction Analyzer**: Fast deterministic cross-contract conflict audit (liability caps, governing law, termination cure windows, order of precedence, AI data training leaks).
-- Protocol: Authenticated Model Context Protocol (MCP) HTTP/JSON-RPC gateway (`/mcp`, `/mcp/tools`).
+- Protocol: Model Context Protocol server built on the official MCP Python SDK (`mcp>=2.3`, `MCPServer`) at `/mcp` — Streamable HTTP (stateless, JSON responses), Bearer-token auth with RFC 9728 protected-resource metadata, 10 owner-scoped tools including the Deal Map tools.
 - Frontend: Single-Page Application (SPA) built with Alpine.js 3.14, **compiled Tailwind CSS** (`frontend/styles/tailwind.config.js` → `vendor/app.css`, no Play CDN), vendored **Cytoscape.js** (`vendor/cytoscape.min.js`) for Deal Map graphs, FontAwesome 6, Plus Jakarta Sans, and JetBrains Mono.
 - Deployment: Configured for both local 1-click launch (`launch.py` / `run_contractmind.bat`) and Vercel Multi-Service deployment (`vercel.json`).
 
@@ -98,7 +98,7 @@ Create and maintain the following directory layout:
 │   │   │   ├── cuad_precedents_emb.npy
 │   │   │   └── demo_deal_facts.json
 │   │   ├── mcp_server/
-│   │   │   └── fastserver.py
+│   │   │   └── server.py
 │   │   ├── models/
 │   │   │   ├── audit.py
 │   │   │   ├── chunk.py
@@ -326,9 +326,14 @@ Implement in `backend/app/services/calendar_service.py`:
 ================================================================================
 11. MODEL CONTEXT PROTOCOL (MCP) SERVER
 ================================================================================
-Implement in `backend/app/mcp_server/fastserver.py`:
-- Authenticated HTTP/JSON-RPC MCP gateway mounted at `/mcp` and `/mcp/tools` (`Depends(get_current_user)`).
-- Exposes ContractMind legal analysis, retrieval, and contract tools scoped to the authenticated user's workspace.
+Implement in `backend/app/mcp_server/server.py` using the official MCP Python SDK (`mcp>=2.3,<3`, `MCPServer`):
+- Transport: Streamable HTTP at `/mcp`, `stateless_http=True`, `json_response=True` (no sticky sessions, works on serverless). The SDK session manager is started in the FastAPI lifespan; a lazy per-request fallback covers runtimes that skip lifespan.
+- Mounting (`backend/app/main.py`): a small ASGI dispatcher sends `/mcp` and `/mcp/*` to the MCP app and `/.well-known/oauth-protected-resource*` to its metadata route; everything else goes to the FastAPI app. `vercel.json` rewrites `/.well-known/oauth-protected-resource(.*)` to the backend.
+- Auth: `ContractMindTokenVerifier` validates ContractMind's own JWTs (same tokens as the REST API, incl. guest tokens) and grants scope `contracts`. `AuthSettings(issuer_url=PUBLIC_BASE_URL, resource_server_url=PUBLIC_BASE_URL + "/mcp", required_scopes=["contracts"], validate_token_resource=False)`. Missing/invalid token → `401` with `WWW-Authenticate: Bearer ... resource_metadata=...`; metadata served at `/.well-known/oauth-protected-resource/mcp` (RFC 9728).
+- DNS-rebinding protection: `TransportSecuritySettings` enabled when `MCP_ALLOWED_HOSTS` (comma-separated Host values) is set.
+- 10 tools, all scoped to the caller's own contracts and deal maps (foreign IDs → "not found"); 9 carry `readOnlyHint=True`, `analyze_contract` writes analysis results:
+  `list_contracts`, `analyze_contract`, `query_contract_rag`, `query_legal_precedents`, `check_playbook_compliance`, `detect_deal_room_conflicts`, `export_obligations_ics`, `list_deal_maps`, `get_effective_terms`, `simulate_deal_event`.
+- Evidence: official conformance suite (`@modelcontextprotocol/conformance` 0.1.16: server-initialize, ping, tools-list, dns-rebinding-protection all pass) and MCP Inspector CLI tool calls — see `docs/MCP_CONFORMANCE.md` and `docs/evidence/mcp_conformance/`. `backend/scripts/mcp_auth_proxy.py` is a local test proxy that adds a bearer token for tools that cannot send one.
 
 ================================================================================
 12. TOKEN & COST TELEMETRY ENGINE
@@ -399,7 +404,7 @@ Expose in `backend/app/main.py` and `api/v1/`:
 - Copilot & Playbooks (authenticated):
   - `POST /api/v1/copilot/{contract_id}/chat`, `GET/POST/DELETE /api/v1/playbook/*`
 - MCP & System:
-  - `GET /mcp/tools`, `POST /mcp` (authenticated)
+  - `POST /mcp` (MCP Streamable HTTP, Bearer token), `GET /.well-known/oauth-protected-resource/mcp`
   - `GET /health` (returns `status`, `version`, and `storage` mode), `GET /`, `GET /studio`, `/vendor/*`
 
 ================================================================================
@@ -422,7 +427,7 @@ Implement in `backend/static/index.html` and sync to `frontend/public/index.html
    - `run_contractmind.bat` / `python launch.py`: Initializes DB, starts Uvicorn on `0.0.0.0:8000`, opens `http://localhost:8000`.
 2. Vercel Multi-Service Deployment (`vercel.json`):
    - Routes `/api/*`, `/mcp*`, `/health` to `backend` FastAPI service and `/*` to `frontend` Next.js service.
-   - Required production env vars: `SECRET_KEY` (≥ 32 random chars), `DATABASE_URL` (PostgreSQL/Neon with `pgvector`), and at least one LLM key (e.g. `GEMINI_API_KEY`) or Ollama/compat config; optional `ADMIN_TOKEN` and `CORS_ORIGINS`.
+   - Required production env vars: `SECRET_KEY` (≥ 32 random chars), `DATABASE_URL` (PostgreSQL/Neon with `pgvector`), and at least one LLM key (e.g. `GEMINI_API_KEY`) or Ollama/compat config; optional `ADMIN_TOKEN`, `CORS_ORIGINS`, `PUBLIC_BASE_URL` (used in MCP auth metadata) and `MCP_ALLOWED_HOSTS`.
 3. Reproducible Benchmarks (`backend/scripts/`):
    - `eval_retrieval.py` → `docs/RETRIEVAL_BENCHMARK.md`
    - `eval_risk_detection.py` → `docs/RISK_DETECTION_EVAL.md`
@@ -439,5 +444,5 @@ Implement in `backend/static/index.html` and sync to `frontend/public/index.html
    9. [x] Interactive clause Accept/Reject, Accept-All, custom prompt rewriting, Track Changes `.docx`, Clean `.docx`, and `.ics` calendar exports (`test_api_e2e.py`).
    10. [x] Deal Map cited knowledge graph, effective-term resolution, cascade simulator + `.ics` export, and Cytoscape.js UI (`test_deal_map.py`).
    11. [x] Compiled Tailwind CSS (`vendor/app.css`) and synced `backend/static/index.html` ↔ `frontend/public/index.html`.
-   12. [x] Full backend test suite (`pytest -v` in `backend/`) passes all 43 tests.
+   12. [x] Full backend test suite (`pytest -v` in `backend/`) passes all 45 tests (incl. `tests/test_mcp.py`).
 ```
