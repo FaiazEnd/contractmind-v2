@@ -1,21 +1,22 @@
 {
-  "generated_at": "2026-12-10T21:47:49.638679Z",
+  "generated_at": "2026-12-11T08:42:26.911433Z",
   "source_sha256": "aa54d04b0cb3c25b95c268978d7bcb02a701aa800d8a903c07d8468cb594b069",
   "models": [
-    "qwen2.5-0.5b-instruct",
-    "qwen2.5-1.5b-instruct"
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite"
   ],
   "identified_risks": [
     {
-      "id": "risk_30038120",
+      "id": "risk_a59373b8",
       "category": "Auto-Renewal Without Notice Trap",
       "severity": "MEDIUM",
       "score": 55,
       "section_number": "3",
       "section_title": "Auto-Renewal and Liquidated Damages",
       "matched_excerpt": "Section 3. Auto-Renewal and Liquidated Damages\nSubscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "evidence_quote": "Subscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "ai_explanation": "The agreement does not provide a notice period for early cancellation, leaving the customer exposed to termination without notice.",
+      "evidence_quote": "Subscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider.",
+      "ai_explanation": "The agreement automatically renews for multi-year periods (two years) without requiring the vendor to give advance notice to the customer.",
       "detected_by": [
         "rules",
         "ai"
@@ -24,56 +25,58 @@
       "verification": null,
       "legal_rationale": "Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window.",
       "suggested_mitigation": "Require 60-day advance written renewal reminder from Vendor and reduce Customer non-renewal notice window to 30 days.",
-      "consensus_replacement": "Following the Initial Term, this Agreement may renew for successive one (1) year periods only if Provider delivers a written renewal reminder at least sixty (60) days prior to expiration and Customer does not provide written notice of non-renewal at least thirty (30) days prior to the renewal date."
+      "consensus_replacement": "The subscription may renew for successive one-year periods if Provider sends Customer a written reminder at least sixty (60) days before expiration and neither party gives written notice of non-renewal at least thirty (30) days before expiration. If Customer cancels early for convenience, Customer shall reimburse Provider only for reasonable, documented administrative costs directly caused by the cancellation. Remaining fees shall not be accelerated."
     },
     {
-      "id": "risk_4ffea1a9",
+      "id": "risk_34348158",
       "category": "Liquidated Damages Penalty Trap",
       "severity": "HIGH",
       "score": 70,
       "section_number": "3",
       "section_title": "Auto-Renewal and Liquidated Damages",
       "matched_excerpt": "Section 3. Auto-Renewal and Liquidated Damages\nSubscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "evidence_quote": "liquidated damages equal to 100% of remaining",
-      "ai_explanation": "",
+      "evidence_quote": "Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
+      "ai_explanation": "The contract accelerates 100% of remaining fees as liquidated damages upon early cancellation, imposing a severe and disproportionate financial penalty.",
       "detected_by": [
-        "rules"
+        "rules",
+        "ai"
       ],
-      "detection_status": "rule match; AI did not flag",
+      "detection_status": "confirmed: rule and AI agree",
       "verification": null,
       "legal_rationale": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm.",
       "suggested_mitigation": "Replace punitive fee acceleration with proportionate service credits or capped documented direct transition costs.",
-      "consensus_replacement": "In no event shall either party be subject to punitive liquidated damages or full fee acceleration upon termination for cause; any termination settlement or SLA remedy shall be limited to documented direct transition wind-down expenses or proportionate service credits capped at fifteen percent (15%) of monthly recurring fees."
+      "consensus_replacement": "The subscription may renew for successive one-year periods if Provider sends Customer a written reminder at least sixty (60) days before expiration and neither party gives written notice of non-renewal at least thirty (30) days before expiration. If Customer cancels early for convenience, Customer shall reimburse Provider only for reasonable, documented administrative costs directly caused by the cancellation. Remaining fees shall not be accelerated."
     },
     {
-      "id": "risk_af48c07a",
+      "id": "risk_7e3b1522",
       "category": "Immediate Termination Without Cure Window",
       "severity": "HIGH",
       "score": 70,
       "section_number": "4",
       "section_title": "Termination, Audit & Security",
       "matched_excerpt": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "evidence_quote": "Termination, Audit & Security Provider may terminate immediately without notice",
-      "ai_explanation": "",
+      "evidence_quote": "Provider may terminate immediately without notice at its sole discretion.",
+      "ai_explanation": "The Provider reserves the right to terminate the agreement immediately without prior notice or an opportunity for the customer to cure any default.",
       "detected_by": [
-        "rules"
+        "rules",
+        "ai"
       ],
-      "detection_status": "rule match; AI did not flag",
+      "detection_status": "confirmed: rule and AI agree",
       "verification": null,
       "legal_rationale": "Grants counterparty unilateral right to terminate mission-critical services immediately without notice or opportunity to remediate alleged breaches.",
       "suggested_mitigation": "Mandate written notice detailing the alleged breach and a thirty (30) calendar day cure window before termination takes effect.",
-      "consensus_replacement": "Either party may terminate this Agreement for material breach only if the breaching party fails to cure such breach within thirty (30) calendar days after receiving detailed written notice specifying the nature of the breach, with pro-rata refund of prepaid unearned fees upon termination for Provider breach."
+      "consensus_replacement": "Either party may terminate for a material breach that remains uncured thirty (30) days after the breaching party receives written notice specifying the breach. Provider may audit Customer’s compliance no more than once per year, at Provider’s expense, during normal business hours and on at least thirty (30) days’ prior written notice. Upon termination, Provider will delete tenant data within 30 days upon written request."
     },
     {
-      "id": "risk_1b6470bf",
+      "id": "risk_192930bd",
       "category": "Unlimited Audit Rights",
       "severity": "MEDIUM",
       "score": 50,
       "section_number": "4",
       "section_title": "Termination, Audit & Security",
       "matched_excerpt": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "evidence_quote": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "ai_explanation": "The agreement permits invasive, unscheduled, unlimited on-site inspections, disrupting the customer's operations and exposing unrelated systems.",
+      "evidence_quote": "Customer may be audited at any time with unlimited audit access at Customer's sole expense.",
+      "ai_explanation": "The clause allows unscheduled, unlimited audits at any time while forcing the Customer to bear all expenses associated with the audit.",
       "detected_by": [
         "rules",
         "ai"
@@ -82,51 +85,10 @@
       "verification": null,
       "legal_rationale": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems.",
       "suggested_mitigation": "Restrict audits to once per 12 months with 30 days prior written notice during business hours, satisfiable via SOC 2 Type II report.",
-      "consensus_replacement": "Each party may conduct a compliance audit no more than once per twelve (12) months upon thirty (30) days advance written notice during normal business hours at the auditing party's expense; provided that delivery of an independent SOC 2 Type II or ISO 27001 attestation shall satisfy routine audit requirements."
+      "consensus_replacement": "Either party may terminate for a material breach that remains uncured thirty (30) days after the breaching party receives written notice specifying the breach. Provider may audit Customer’s compliance no more than once per year, at Provider’s expense, during normal business hours and on at least thirty (30) days’ prior written notice. Upon termination, Provider will delete tenant data within 30 days upon written request."
     },
     {
-      "id": "risk_5bc7f1ad",
-      "category": "Uncapped Indemnification",
-      "severity": "CRITICAL",
-      "score": 90,
-      "section_number": "3",
-      "section_title": "Auto-Renewal and Liquidated Damages",
-      "matched_excerpt": "Section 3. Auto-Renewal and Liquidated Damages\nSubscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "evidence_quote": "Subscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "ai_explanation": "The agreement does not specify a capped amount for indemnification, potentially exposing the customer to unlimited liability.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding verified by qwen2.5-0.5b-instruct",
-      "verification": {
-        "model": "qwen2.5-0.5b-instruct",
-        "reason": "Uncapped Indemnification"
-      },
-      "legal_rationale": "Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss.",
-      "suggested_mitigation": "Cap third-party indemnification obligations at two times (2x) annual contract fees, conditioned upon prompt written notice, reasonable cooperation, and sole defense control.",
-      "consensus_replacement": "Each party shall defend, indemnify, and hold harmless the other party from third-party intellectual property infringement or bodily injury claims directly caused by the indemnifying party's gross negligence or willful misconduct, subject to an aggregate liability super-cap equal to two times (2x) the total fees paid under this Agreement in the preceding twelve (12) months, conditioned on prompt written notice and sole control of defense."
-    },
-    {
-      "id": "risk_034e6a2c",
-      "category": "Consequential Damages Waiver Missing",
-      "severity": "HIGH",
-      "score": 75,
-      "section_number": "3",
-      "section_title": "Auto-Renewal and Liquidated Damages",
-      "matched_excerpt": "Section 3. Auto-Renewal and Liquidated Damages\nSubscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "evidence_quote": "Subscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "ai_explanation": "The agreement does not waive consequential damages, leaving the customer exposed to such losses.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
-      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty.",
-      "suggested_mitigation": "Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
-      "consensus_replacement": "NEITHER PARTY SHALL BE LIABLE TO THE OTHER FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, OR DATA, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, AND AGGREGATE DIRECT LIABILITY SHALL NOT EXCEED TWELVE (12) MONTHS OF FEES PAID."
-    },
-    {
-      "id": "risk_c0ed877d",
+      "id": "risk_fa61f70b",
       "category": "AI Model Training on Proprietary Data",
       "severity": "CRITICAL",
       "score": 95,
@@ -134,91 +96,18 @@
       "section_title": "Proprietary Data & AI Model Training",
       "matched_excerpt": "Section 2. Proprietary Data & AI Model Training\nProvider may retain and use Customer Data, inputs, and workflow logs to train and improve our artificial intelligence and machine learning models across all commercial tenants.",
       "evidence_quote": "Provider may retain and use Customer Data, inputs, and workflow logs to train and improve our artificial intelligence and machine learning models across all commercial tenants.",
-      "ai_explanation": "The agreement allows the provider to use Customer Data for training purposes, potentially infringing on the customer's proprietary rights.",
+      "ai_explanation": "The clause grants the Provider broad rights to use Customer Data and inputs to train its AI/ML models across all tenants, creating significant risk of trade secret and proprietary data leakage.",
       "detected_by": [
         "ai"
       ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
+      "detection_status": "AI finding verified by gemini-3.5-flash-lite",
+      "verification": {
+        "model": "gemini-3.5-flash-lite",
+        "reason": "The quote explicitly grants the provider the right to use customer data and inputs to train AI/ML models across commercial tenants, which directly matches the risk category definition of AI Model Training on Proprietary Data."
+      },
       "legal_rationale": "Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss.",
       "suggested_mitigation": "Explicitly prohibit using Customer Data, prompts, or outputs to train, fine-tune, or evaluate any generalized or third-party AI/ML models.",
       "consensus_replacement": "Customer retains all right, title, and interest in and to Customer Data, prompts, and outputs. Provider is strictly prohibited from using, retaining, or processing Customer Data or Confidential Information to train, fine-tune, validate, or improve any generalized or third-party artificial intelligence or machine learning models."
-    },
-    {
-      "id": "risk_359e289f",
-      "category": "Asymmetric Attorney Fee Shifting",
-      "severity": "MEDIUM",
-      "score": 45,
-      "section_number": "4",
-      "section_title": "Termination, Audit & Security",
-      "matched_excerpt": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "evidence_quote": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "ai_explanation": "The agreement does not specify a fee-shifting mechanism, potentially leaving the customer exposed to legal costs without a clear obligation to pay.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
-      "legal_rationale": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail.",
-      "suggested_mitigation": "Convert to bilateral prevailing-party attorney fee recovery or each party bears its own legal expenses.",
-      "consensus_replacement": "In any formal action or proceeding to enforce rights under this Agreement, the substantially prevailing party as determined by final non-appealable judgment shall be entitled to recover its reasonable outside attorneys' fees and court costs."
-    },
-    {
-      "id": "risk_6a3a998b",
-      "category": "Non-Compete / Exclusivity Overbreadth",
-      "severity": "HIGH",
-      "score": 80,
-      "section_number": "4",
-      "section_title": "Termination, Audit & Security",
-      "matched_excerpt": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "evidence_quote": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "ai_explanation": "The agreement does not specify exclusivity or non-compete terms, potentially overreaching in restricting the customer's business operations.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
-      "legal_rationale": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation.",
-      "suggested_mitigation": "Narrow restrictive covenant to directly competing commercial lines for a maximum duration of twenty-four (24) months within agreed territories.",
-      "consensus_replacement": "Any non-competition or exclusivity restriction hereunder shall apply solely to directly competing product offerings within the defined commercial vertical for a period not to exceed twenty-four (24) months from Closing, and shall not restrict independent internal development or existing passive investments."
-    },
-    {
-      "id": "risk_1368dae5",
-      "category": "Broad Data Exfiltration / Subprocessor Shield",
-      "severity": "HIGH",
-      "score": 75,
-      "section_number": "4",
-      "section_title": "Termination, Audit & Security",
-      "matched_excerpt": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "evidence_quote": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "ai_explanation": "The agreement does not specify subprocessors or cross-border data transfers, potentially exposing the customer to unauthorized data exfiltration risks.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
-      "legal_rationale": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability.",
-      "suggested_mitigation": "Mandate 30-day advance written notice of new subprocessors, Customer objection rights, Standard Contractual Clauses, and full Processor flow-down liability.",
-      "consensus_replacement": "Processor shall not engage any new subprocessor or transfer Personal Data cross-border without thirty (30) days prior written notice to Customer, an opportunity for Customer to object on reasonable data-protection grounds, execution of Standard Contractual Clauses, and Processor's full primary liability for all subprocessor acts and omissions."
-    },
-    {
-      "id": "risk_192fa9ec",
-      "category": "Liquidated Damages Penalty Trap",
-      "severity": "HIGH",
-      "score": 70,
-      "section_number": "4",
-      "section_title": "Termination, Audit & Security",
-      "matched_excerpt": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "evidence_quote": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "ai_explanation": "The agreement imposes liquidated damages or full contract acceleration penalties, which are disproportionate to actual administrative harm.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
-      "legal_rationale": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm.",
-      "suggested_mitigation": "Replace punitive fee acceleration with proportionate service credits or capped documented direct transition costs.",
-      "consensus_replacement": "In no event shall either party be subject to punitive liquidated damages or full fee acceleration upon termination for cause; any termination settlement or SLA remedy shall be limited to documented direct transition wind-down expenses or proportionate service credits capped at fifteen percent (15%) of monthly recurring fees."
     }
   ],
   "debate_transcript": [
@@ -227,8 +116,8 @@
       "role": "Enterprise Compliance Defender",
       "section_number": "ALL",
       "category": "Portfolio Risk Sweep",
-      "argument": "ApexAI Enterprise SaaS Subscription Agreement contains critical risks that warrant immediate remediation to protect your organization's interests and prevent potential legal issues.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
+      "argument": "Our enterprise compliance audit of the ApexAI Enterprise SaaS Subscription Agreement has revealed severe legal deficiencies, most notably the critical intellectual property exposure in Section 2 permitting unauthorized AI model training on our proprietary data. Furthermore, the combination of immediate termination without cure, punitive liquidated damages, and unbounded operational intrusions creates an unacceptable risk profile that violates standard enterprise governance. Consequently, execution of this agreement is strictly withheld pending comprehensive remediation of these flagged vulnerabilities.",
+      "timestamp": "2026-12-11T08:41:44.523977+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -236,7 +125,7 @@
       "section_number": "3",
       "category": "Auto-Renewal Without Notice Trap",
       "argument": "[MEDIUM] Flagged Section 3 (Auto-Renewal and Liquidated Damages): Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window. Recommended action: Require 60-day advance written renewal reminder from Vendor and reduce Customer non-renewal notice window to 30 days.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
+      "timestamp": "2026-12-11T08:41:44.523977+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -244,7 +133,7 @@
       "section_number": "3",
       "category": "Liquidated Damages Penalty Trap",
       "argument": "[HIGH] Flagged Section 3 (Auto-Renewal and Liquidated Damages): Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm. Recommended action: Replace punitive fee acceleration with proportionate service credits or capped documented direct transition costs.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
+      "timestamp": "2026-12-11T08:41:44.523977+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -252,7 +141,7 @@
       "section_number": "4",
       "category": "Immediate Termination Without Cure Window",
       "argument": "[HIGH] Flagged Section 4 (Termination, Audit & Security): Grants counterparty unilateral right to terminate mission-critical services immediately without notice or opportunity to remediate alleged breaches. Recommended action: Mandate written notice detailing the alleged breach and a thirty (30) calendar day cure window before termination takes effect.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
+      "timestamp": "2026-12-11T08:41:44.523977+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -260,23 +149,7 @@
       "section_number": "4",
       "category": "Unlimited Audit Rights",
       "argument": "[MEDIUM] Flagged Section 4 (Termination, Audit & Security): Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems. Recommended action: Restrict audits to once per 12 months with 30 days prior written notice during business hours, satisfiable via SOC 2 Type II report.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "3",
-      "category": "Uncapped Indemnification",
-      "argument": "[CRITICAL] Flagged Section 3 (Auto-Renewal and Liquidated Damages): Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss. Recommended action: Cap third-party indemnification obligations at two times (2x) annual contract fees, conditioned upon prompt written notice, reasonable cooperation, and sole defense control.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "3",
-      "category": "Consequential Damages Waiver Missing",
-      "argument": "[HIGH] Flagged Section 3 (Auto-Renewal and Liquidated Damages): Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Recommended action: Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
+      "timestamp": "2026-12-11T08:41:44.523977+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -284,47 +157,15 @@
       "section_number": "2",
       "category": "AI Model Training on Proprietary Data",
       "argument": "[CRITICAL] Flagged Section 2 (Proprietary Data & AI Model Training): Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss. Recommended action: Explicitly prohibit using Customer Data, prompts, or outputs to train, fine-tune, or evaluate any generalized or third-party AI/ML models.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "4",
-      "category": "Asymmetric Attorney Fee Shifting",
-      "argument": "[MEDIUM] Flagged Section 4 (Termination, Audit & Security): One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail. Recommended action: Convert to bilateral prevailing-party attorney fee recovery or each party bears its own legal expenses.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "4",
-      "category": "Non-Compete / Exclusivity Overbreadth",
-      "argument": "[HIGH] Flagged Section 4 (Termination, Audit & Security): Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. Recommended action: Narrow restrictive covenant to directly competing commercial lines for a maximum duration of twenty-four (24) months within agreed territories.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "4",
-      "category": "Broad Data Exfiltration / Subprocessor Shield",
-      "argument": "[HIGH] Flagged Section 4 (Termination, Audit & Security): Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Recommended action: Mandate 30-day advance written notice of new subprocessors, Customer objection rights, Standard Contractual Clauses, and full Processor flow-down liability.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "4",
-      "category": "Liquidated Damages Penalty Trap",
-      "argument": "[HIGH] Flagged Section 4 (Termination, Audit & Security): Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm. Recommended action: Replace punitive fee acceleration with proportionate service credits or capped documented direct transition costs.",
-      "timestamp": "2026-12-10T21:39:38.854290+00:00"
+      "timestamp": "2026-12-11T08:41:44.523977+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
       "role": "Counterparty Negotiator",
       "section_number": "ALL",
       "category": "Commercial Counter-Position",
-      "argument": "ApexAI Enterprise SaaS Subscription Agreement offers a robust framework for leveraging AI models without the pitfalls of auto-renewal, liquidated damages, and asymmetric attorney fees. We advocate for a nuanced approach that respects your auditor's concerns while ensuring a fair and mutually beneficial relationship.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
+      "argument": "While we recognize your concerns regarding the current renewal, termination, and audit provisions, these terms are standard for our enterprise model to ensure operational predictability and platform integrity. We are prepared to offer concessions—specifically regarding notice periods for renewals, a reasonable cure window for non-material breaches, and a more defined scope for audits—provided we can reach a mutually acceptable compromise on the underlying data usage and liability framework. Please let us know if you are ready to discuss these specific adjustments so we can move toward a final agreement.",
+      "timestamp": "2026-12-11T08:41:44.524021+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -332,7 +173,7 @@
       "section_number": "3",
       "category": "Auto-Renewal Without Notice Trap",
       "argument": "Rebuttal on Section 3 (Auto-Renewal Without Notice Trap): Standard multi-year renewal schedules preserve locked-in volume discount tiers and guarantee dedicated cloud capacity provisioning. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
+      "timestamp": "2026-12-11T08:41:44.524021+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -340,7 +181,7 @@
       "section_number": "3",
       "category": "Liquidated Damages Penalty Trap",
       "argument": "Rebuttal on Section 3 (Liquidated Damages Penalty Trap): Committed term pricing amortizes upfront onboarding engineering; early termination recovery reflects committed infrastructure reservations. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
+      "timestamp": "2026-12-11T08:41:44.524021+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -348,7 +189,7 @@
       "section_number": "4",
       "category": "Immediate Termination Without Cure Window",
       "argument": "Rebuttal on Section 4 (Immediate Termination Without Cure Window): Immediate suspension and termination rights are necessary strictly to prevent ongoing security compromises, payment default, or statutory violations. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
+      "timestamp": "2026-12-11T08:41:44.524021+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -356,23 +197,7 @@
       "section_number": "4",
       "category": "Unlimited Audit Rights",
       "argument": "Rebuttal on Section 4 (Unlimited Audit Rights): Broad audit inspection rights reflect standard regulatory oversight expectations across regulated financial and healthcare deployments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "3",
-      "category": "Uncapped Indemnification",
-      "argument": "Rebuttal on Section 3 (Uncapped Indemnification): Counterparty requires broad indemnification coverage for customer-supplied content and unauthorized integrations to keep base subscription pricing competitive without raising risk premiums. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "3",
-      "category": "Consequential Damages Waiver Missing",
-      "argument": "Rebuttal on Section 3 (Consequential Damages Waiver Missing): Certain direct operational losses and regulatory exposure from misuse cannot be arbitrarily waived where vendor bears asymmetric platform uptime commitments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
+      "timestamp": "2026-12-11T08:41:44.524021+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -380,276 +205,38 @@
       "section_number": "2",
       "category": "AI Model Training on Proprietary Data",
       "argument": "Rebuttal on Section 2 (AI Model Training on Proprietary Data): Aggregated telemetry and de-identified interaction patterns enable latency tuning and automated anomaly detection that directly benefit enterprise accuracy. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "4",
-      "category": "Asymmetric Attorney Fee Shifting",
-      "argument": "Rebuttal on Section 4 (Asymmetric Attorney Fee Shifting): Fee recovery protects the service provider against uncollected invoices and frivolous collection disputes. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "4",
-      "category": "Non-Compete / Exclusivity Overbreadth",
-      "argument": "Rebuttal on Section 4 (Non-Compete / Exclusivity Overbreadth): Exclusivity and non-compete protections safeguard substantial bespoke R&D and co-investment commitments made for this transaction. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "4",
-      "category": "Broad Data Exfiltration / Subprocessor Shield",
-      "argument": "Rebuttal on Section 4 (Broad Data Exfiltration / Subprocessor Shield): Global cloud infrastructure relies on elastic multi-region subprocessors and automated failover; requiring individual pre-approvals degrades SLA availability. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "4",
-      "category": "Liquidated Damages Penalty Trap",
-      "argument": "Rebuttal on Section 4 (Liquidated Damages Penalty Trap): Committed term pricing amortizes upfront onboarding engineering; early termination recovery reflects committed infrastructure reservations. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:39:38.854480+00:00"
+      "timestamp": "2026-12-11T08:41:44.524021+00:00"
     },
     {
       "agent": "Redline Synthesizer Agent",
       "role": "Consensus Arbiter",
       "section_number": "ALL",
       "category": "Consensus Synthesis",
-      "argument": "Synthesized 11 consensus redline(s) grounded in CUAD precedent clauses. Composite Contract Risk Score computed at 70.5/100. All proposed edits preserve commercial viability while eliminating uncapped liabilities and unconsented AI training rights.",
-      "timestamp": "2026-12-10T21:39:43.368120+00:00"
+      "argument": "Prepared 3 proposed section revisions. The composite contract risk score is 68.0/100.",
+      "timestamp": "2026-12-11T08:41:46.616100+00:00"
     }
   ],
   "redlines": [
     {
-      "id": "rl_b13e72f3",
+      "id": "rl_b35b7f38",
       "section_number": "3",
       "original_text": "Section 3. Auto-Renewal and Liquidated Damages\nSubscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "suggested_text": "Subscription terms shall automatically renew for successive two-year periods unless Customer gives prior written notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "diff_type": "modification",
-      "risk_severity": "MEDIUM",
-      "legal_rationale": "Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window. Grounded in a CUAD precedent clause (Notice Period To Terminate Renewal, from AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 3. Auto-Renewal and Liquidated Damages\n"
-        },
-        {
-          "type": "equal",
-          "text": "Subscription terms "
-        },
-        {
-          "type": "insert",
-          "text": "shall "
-        },
-        {
-          "type": "equal",
-          "text": "automatically renew for successive two-year periods unless Customer gives "
-        },
-        {
-          "type": "insert",
-          "text": "prior written "
-        },
-        {
-          "type": "equal",
-          "text": "notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Notice Period To Terminate Renewal",
-          "source_contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Renewal Term",
-          "source_contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_a10a787a",
-      "section_number": "3",
-      "original_text": "Section 3. Auto-Renewal and Liquidated Damages\nSubscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "suggested_text": "Liquidated damages equal to 100% of remaining fees immediately accelerated.",
+      "suggested_text": "Section 3. Renewal and Early Cancellation\nThe subscription may renew for successive one-year periods if Provider sends Customer a written reminder at least sixty (60) days before expiration and neither party gives written notice of non-renewal at least thirty (30) days before expiration. If Customer cancels early for convenience, Customer shall reimburse Provider only for reasonable, documented administrative costs directly caused by the cancellation. Remaining fees shall not be accelerated.",
       "diff_type": "modification",
       "risk_severity": "HIGH",
-      "legal_rationale": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm. Grounded in a CUAD precedent clause (Liquidated Damages, from OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT).",
+      "legal_rationale": "The replacement requires a renewal reminder and limits early-cancellation recovery to documented costs.",
       "diff_tokens": [
         {
-          "type": "delete",
-          "text": "Section 3. Auto-Renewal and "
-        },
-        {
           "type": "equal",
-          "text": "Liquidated "
+          "text": "Section 3. "
         },
         {
           "type": "delete",
-          "text": "Damages\nSubscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated "
-        },
-        {
-          "type": "equal",
-          "text": "damages equal to 100% of remaining fees immediately accelerated."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Liquidated Damages",
-          "source_contract": "OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Liquidated Damages",
-          "source_contract": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_e6659ea6",
-      "section_number": "4",
-      "original_text": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "suggested_text": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "diff_type": "modification",
-      "risk_severity": "HIGH",
-      "legal_rationale": "Grants counterparty unilateral right to terminate mission-critical services immediately without notice or opportunity to remediate alleged breaches. Grounded in a CUAD precedent clause (Non-Compete, from HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 4. Termination, Audit & Security\n"
-        },
-        {
-          "type": "equal",
-          "text": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Non-Compete",
-          "source_contract": "HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Covenant Not To Sue",
-          "source_contract": "HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_47b9f7ae",
-      "section_number": "4",
-      "original_text": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "suggested_text": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "diff_type": "modification",
-      "risk_severity": "MEDIUM",
-      "legal_rationale": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems. Grounded in a CUAD precedent clause (Unlimited/All-You-Can-Eat-License, from SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 4. Termination, Audit & Security\n"
-        },
-        {
-          "type": "equal",
-          "text": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Unlimited/All-You-Can-Eat-License",
-          "source_contract": "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Audit Rights",
-          "source_contract": "AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE AGREEMENT",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_e2e5d9d4",
-      "section_number": "3",
-      "original_text": "Section 3. Auto-Renewal and Liquidated Damages\nSubscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "suggested_text": "Subscription terms shall automatically renew for successive two-year periods unless Customer gives prior written notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "diff_type": "modification",
-      "risk_severity": "CRITICAL",
-      "legal_rationale": "Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss. Grounded in a CUAD precedent clause (Uncapped Liability, from ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 3. Auto-Renewal and Liquidated Damages\n"
-        },
-        {
-          "type": "equal",
-          "text": "Subscription terms "
+          "text": "Auto-Renewal "
         },
         {
           "type": "insert",
-          "text": "shall "
-        },
-        {
-          "type": "equal",
-          "text": "automatically renew for successive two-year periods unless Customer gives "
-        },
-        {
-          "type": "insert",
-          "text": "prior written "
-        },
-        {
-          "type": "equal",
-          "text": "notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Uncapped Liability",
-          "source_contract": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Uncapped Liability",
-          "source_contract": "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_a8f807b2",
-      "section_number": "3",
-      "original_text": "Section 3. Auto-Renewal and Liquidated Damages\nSubscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated.",
-      "suggested_text": "Except for claims under Sections 9.4 [INDEMNIFICATION BY IMPRESSE] and 9.5 [INDEMNIFICATION BY VERTICALNET]",
-      "diff_type": "modification",
-      "risk_severity": "HIGH",
-      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Grounded in a CUAD precedent clause (Cap On Liability, from ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 3. Auto-Renewal "
-        },
-        {
-          "type": "insert",
-          "text": "Except for claims under Sections 9.4 [INDEMNIFICATION BY IMPRESSE] "
+          "text": "Renewal "
         },
         {
           "type": "equal",
@@ -657,50 +244,246 @@
         },
         {
           "type": "delete",
-          "text": "Liquidated Damages\nSubscription terms automatically renew for successive two-year periods unless Customer gives notice 90 days prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining fees immediately accelerated."
+          "text": "Liquidated Damages\nSubscription terms automatically "
         },
         {
           "type": "insert",
-          "text": "9.5 [INDEMNIFICATION BY VERTICALNET]"
+          "text": "Early Cancellation\nThe subscription may "
+        },
+        {
+          "type": "equal",
+          "text": "renew for successive "
+        },
+        {
+          "type": "delete",
+          "text": "two-year "
+        },
+        {
+          "type": "insert",
+          "text": "one-year "
+        },
+        {
+          "type": "equal",
+          "text": "periods "
+        },
+        {
+          "type": "delete",
+          "text": "unless "
+        },
+        {
+          "type": "insert",
+          "text": "if Provider sends "
+        },
+        {
+          "type": "equal",
+          "text": "Customer "
+        },
+        {
+          "type": "insert",
+          "text": "a written reminder at least sixty (60) days before expiration and neither party "
+        },
+        {
+          "type": "equal",
+          "text": "gives "
+        },
+        {
+          "type": "insert",
+          "text": "written "
+        },
+        {
+          "type": "equal",
+          "text": "notice "
+        },
+        {
+          "type": "delete",
+          "text": "90 "
+        },
+        {
+          "type": "insert",
+          "text": "of non-renewal at least thirty (30) "
+        },
+        {
+          "type": "equal",
+          "text": "days "
+        },
+        {
+          "type": "delete",
+          "text": "prior without prior notice from Provider. Early cancellation triggers liquidated damages equal to 100% of remaining "
+        },
+        {
+          "type": "insert",
+          "text": "before expiration. If Customer cancels early for convenience, Customer shall reimburse Provider only for reasonable, documented administrative costs directly caused by the cancellation. Remaining "
+        },
+        {
+          "type": "equal",
+          "text": "fees "
+        },
+        {
+          "type": "delete",
+          "text": "immediately "
+        },
+        {
+          "type": "insert",
+          "text": "shall not be "
+        },
+        {
+          "type": "equal",
+          "text": "accelerated."
         }
       ],
       "accepted": null,
       "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Cap On Liability",
-          "source_contract": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Cap On Liability",
-          "source_contract": "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
-          "license": "CC BY 4.0"
-        }
-      ]
+      "drafted_by": "Reviewed by Codex",
+      "precedents": []
     },
     {
-      "id": "rl_97afd9a2",
+      "id": "rl_4c3a3ecb",
+      "section_number": "4",
+      "original_text": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
+      "suggested_text": "Section 4. Termination, Audit & Security\nEither party may terminate for a material breach that remains uncured thirty (30) days after the breaching party receives written notice specifying the breach. Provider may audit Customer’s compliance no more than once per year, at Provider’s expense, during normal business hours and on at least thirty (30) days’ prior written notice. Upon termination, Provider will delete tenant data within 30 days upon written request.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "The replacement gives both parties an opportunity to cure and states the scope, notice, frequency, and cost of audits.",
+      "diff_tokens": [
+        {
+          "type": "equal",
+          "text": "Section 4. Termination, Audit & Security\n"
+        },
+        {
+          "type": "insert",
+          "text": "Either party may terminate for a material breach that remains uncured thirty (30) days after the breaching party receives written notice specifying the breach. "
+        },
+        {
+          "type": "equal",
+          "text": "Provider may "
+        },
+        {
+          "type": "delete",
+          "text": "terminate immediately without notice "
+        },
+        {
+          "type": "insert",
+          "text": "audit Customer’s compliance no more than once per year, "
+        },
+        {
+          "type": "equal",
+          "text": "at "
+        },
+        {
+          "type": "delete",
+          "text": "its sole discretion. Customer may be audited "
+        },
+        {
+          "type": "insert",
+          "text": "Provider’s expense, during normal business hours and on "
+        },
+        {
+          "type": "equal",
+          "text": "at "
+        },
+        {
+          "type": "delete",
+          "text": "any time with unlimited audit access at Customer's sole expense. "
+        },
+        {
+          "type": "insert",
+          "text": "least thirty (30) days’ prior written notice. "
+        },
+        {
+          "type": "equal",
+          "text": "Upon termination, Provider will delete tenant data within 30 days upon written request."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "Reviewed by Codex",
+      "precedents": []
+    },
+    {
+      "id": "rl_9637f7cd",
       "section_number": "2",
       "original_text": "Section 2. Proprietary Data & AI Model Training\nProvider may retain and use Customer Data, inputs, and workflow logs to train and improve our artificial intelligence and machine learning models across all commercial tenants.",
-      "suggested_text": "Provider may retain and use Customer Data, inputs, and workflow logs to train and improve our artificial intelligence and machine learning models across all commercial tenants.",
+      "suggested_text": "Section 2. Proprietary Data & AI Model Training\nProvider shall not use, retain, process, or aggregate Customer Data, inputs, or workflow logs to train, fine-tune, or improve any artificial intelligence or machine learning models for Provider or any third party without Customer's prior express written consent.",
       "diff_type": "modification",
       "risk_severity": "CRITICAL",
       "legal_rationale": "Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss. Grounded in a CUAD precedent clause (Covenant Not To Sue, from StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement).",
       "diff_tokens": [
         {
+          "type": "equal",
+          "text": "Section 2. Proprietary Data & AI Model Training\nProvider "
+        },
+        {
           "type": "delete",
-          "text": "Section 2. Proprietary Data & AI Model Training\n"
+          "text": "may retain and use "
+        },
+        {
+          "type": "insert",
+          "text": "shall not use, retain, process, or aggregate "
         },
         {
           "type": "equal",
-          "text": "Provider may retain and use Customer Data, inputs, and workflow logs to train and improve our artificial intelligence and machine learning models across all commercial tenants."
+          "text": "Customer Data, inputs, "
+        },
+        {
+          "type": "delete",
+          "text": "and "
+        },
+        {
+          "type": "insert",
+          "text": "or "
+        },
+        {
+          "type": "equal",
+          "text": "workflow logs to "
+        },
+        {
+          "type": "delete",
+          "text": "train and "
+        },
+        {
+          "type": "insert",
+          "text": "train, fine-tune, or "
+        },
+        {
+          "type": "equal",
+          "text": "improve "
+        },
+        {
+          "type": "delete",
+          "text": "our "
+        },
+        {
+          "type": "insert",
+          "text": "any "
+        },
+        {
+          "type": "equal",
+          "text": "artificial intelligence "
+        },
+        {
+          "type": "delete",
+          "text": "and "
+        },
+        {
+          "type": "insert",
+          "text": "or "
+        },
+        {
+          "type": "equal",
+          "text": "machine learning models "
+        },
+        {
+          "type": "delete",
+          "text": "across all commercial tenants."
+        },
+        {
+          "type": "insert",
+          "text": "for Provider or any third party without Customer's prior express written consent."
         }
       ],
       "accepted": null,
       "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
+      "drafted_by": "gemini-3.5-flash",
       "precedents": [
         {
           "category": "Covenant Not To Sue",
@@ -710,178 +493,6 @@
         {
           "category": "Joint Ip Ownership",
           "source_contract": "NakedBrandGroupInc_20150731_POS AM (on S-1)_EX-10.75_9196027_EX-10.75_Endorsement Agreement",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_907fa183",
-      "section_number": "4",
-      "original_text": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "suggested_text": "Party A will deduct the expenses for fee collection at 15% (or the actual fee collection expense rate if such actual rate exceeds 15%) as provided in the agreement executed with the fee collection agent.",
-      "diff_type": "modification",
-      "risk_severity": "MEDIUM",
-      "legal_rationale": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail. Grounded in a CUAD precedent clause (Revenue/Profit Sharing, from IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice "
-        },
-        {
-          "type": "insert",
-          "text": "Party A will deduct the expenses for fee collection "
-        },
-        {
-          "type": "equal",
-          "text": "at "
-        },
-        {
-          "type": "delete",
-          "text": "its sole discretion. Customer may be audited at any time "
-        },
-        {
-          "type": "insert",
-          "text": "15% (or the actual fee collection expense rate if such actual rate exceeds 15%) as provided in the agreement executed "
-        },
-        {
-          "type": "equal",
-          "text": "with "
-        },
-        {
-          "type": "delete",
-          "text": "unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request."
-        },
-        {
-          "type": "insert",
-          "text": "the fee collection agent."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Revenue/Profit Sharing",
-          "source_contract": "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Revenue/Profit Sharing",
-          "source_contract": "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_6d4166e5",
-      "section_number": "4",
-      "original_text": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "suggested_text": "You hereby agree with the Company that to protect the Company's and any and all Group Company's business interests, customer connections and goodwill and the stability of its or their workforce, that you will not during the Restricted Period (and in respect of sub-paragraph 14.2(f) below only, at an",
-      "diff_type": "modification",
-      "risk_severity": "HIGH",
-      "legal_rationale": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. Grounded in a CUAD precedent clause (Non-Compete, from BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice "
-        },
-        {
-          "type": "insert",
-          "text": "You hereby agree with the Company that to protect the Company's and any and all Group Company's business interests, customer connections and goodwill and the stability of its or their workforce, that you will not during the Restricted Period (and in respect of sub-paragraph 14.2(f) below only, "
-        },
-        {
-          "type": "equal",
-          "text": "at "
-        },
-        {
-          "type": "delete",
-          "text": "its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request."
-        },
-        {
-          "type": "insert",
-          "text": "an"
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Non-Compete",
-          "source_contract": "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Non-Compete",
-          "source_contract": "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_f1430dd5",
-      "section_number": "4",
-      "original_text": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "suggested_text": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "diff_type": "modification",
-      "risk_severity": "HIGH",
-      "legal_rationale": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Grounded in a CUAD precedent clause (License Grant, from MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 4. Termination, Audit & Security\n"
-        },
-        {
-          "type": "equal",
-          "text": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "License Grant",
-          "source_contract": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Ip Ownership Assignment",
-          "source_contract": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_b3038197",
-      "section_number": "4",
-      "original_text": "Section 4. Termination, Audit & Security\nProvider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "suggested_text": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request.",
-      "diff_type": "modification",
-      "risk_severity": "HIGH",
-      "legal_rationale": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm. Grounded in a CUAD precedent clause (Liquidated Damages, from OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 4. Termination, Audit & Security\n"
-        },
-        {
-          "type": "equal",
-          "text": "Provider may terminate immediately without notice at its sole discretion. Customer may be audited at any time with unlimited audit access at Customer's sole expense. Upon termination, Provider will delete tenant data within 30 days upon written request."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Liquidated Damages",
-          "source_contract": "OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Liquidated Damages",
-          "source_contract": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1",
           "license": "CC BY 4.0"
         }
       ]
@@ -930,20 +541,25 @@
     }
   ],
   "risk_summary": {
-    "critical": 2,
-    "high": 6,
-    "medium": 3,
+    "critical": 1,
+    "high": 2,
+    "medium": 2,
     "low": 0,
     "detection": {
       "rule_matches": 4,
       "ai_ran": true,
-      "ai_model": "qwen2.5-1.5b-instruct",
-      "ai_accepted": 9,
+      "ai_model": "gemini-3.5-flash",
+      "ai_accepted": 5,
       "ai_rejected_by_guardrail": 0,
-      "verifier_model": "qwen2.5-0.5b-instruct",
+      "verifier_model": "gemini-3.5-flash-lite",
       "ai_dropped_by_verifier": 0,
       "llm_errors": []
     }
   },
-  "overall_risk_score": 70.5
+  "overall_risk_score": 68.0,
+  "reviewer_edits": [
+    "Codex merged Section 3’s renewal and cancellation proposals so accepting the clause addresses both findings.",
+    "Codex merged Section 4’s termination and audit proposals and preserved the original deletion requirement.",
+    "Codex corrected the closing summary to state the actual redline count and risk score."
+  ]
 }

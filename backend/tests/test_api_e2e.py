@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -39,16 +40,25 @@ def test_saved_demo_analyses_are_used_without_live_calls(monkeypatch: pytest.Mon
             assert detail["risk_summary"]["detection"]["ai_ran"] is True
             snapshot = load_saved_analysis(key, spec["text"])
             assert snapshot is not None
+            assert all(model.startswith("gemini-") for model in snapshot.models)
             assert detail["saved_analysis_provenance"] == {
                 "models": snapshot.models,
                 "reviewer_edits": snapshot.reviewer_edits,
             }
+            sections = {section["section_number"]: section["text"].strip() for section in detail["extracted_sections"]}
+            redline_sections = [redline["section_number"] for redline in detail["redlines"]]
+            assert len(redline_sections) == len(set(redline_sections))
+            assert set(redline_sections) == {risk["section_number"] for risk in detail["identified_risks"]}
+            for redline in detail["redlines"]:
+                assert redline["original_text"] == sections[redline["section_number"]]
+                references = re.findall(r"\bSections?\s+(\d+(?:\.\d+)*)", redline["suggested_text"], re.IGNORECASE)
+                assert set(references) <= sections.keys()
             assert client.get(f"/api/v1/contracts/{detail['id']}").json() == detail
             samples[key] = detail
 
         ai_training = "AI Model Training on Proprietary Data"
         ma = samples["ma"]
-        assert "Codex removed one unsupported AI-training finding" in ma["saved_analysis_provenance"]["reviewer_edits"][0]
+        assert any("unsupported Section 6 reference" in edit for edit in ma["saved_analysis_provenance"]["reviewer_edits"])
         ma_risks = ma["identified_risks"]
         assert all(risk["category"] != ai_training for risk in ma_risks)
         assert all("train external ai/ml" not in redline["legal_rationale"].lower() for redline in ma["redlines"])
@@ -56,7 +66,6 @@ def test_saved_demo_analyses_are_used_without_live_calls(monkeypatch: pytest.Mon
             entry["category"] != ai_training and "training" not in entry["argument"].lower()
             for entry in ma["debate_transcript"]
         )
-        assert len(ma["redlines"]) == len(ma_risks)
         assert ma["risk_summary"]["critical"] == sum(risk["severity"] == "CRITICAL" for risk in ma_risks)
         assert ma["overall_risk_score"] == round(sum(risk["score"] for risk in ma_risks) / len(ma_risks), 1)
         assert any(risk["category"] == ai_training for risk in samples["cloud_dpa"]["identified_risks"])
@@ -79,16 +88,15 @@ def test_saved_demo_analyses_are_used_without_live_calls(monkeypatch: pytest.Mon
 
 def test_legacy_saved_analysis_provenance_distinguishes_corrected_copies() -> None:
     spec = SAMPLE_CONTRACTS["ma"]
-    snapshot = load_saved_analysis("ma", spec["text"])
-    assert snapshot is not None
-    contract = Contract(original_filename=spec["filename"], saved_analysis_at=snapshot.generated_at.isoformat())
-    assert saved_analysis_provenance(contract) == {"models": snapshot.models, "reviewer_edits": []}
+    contract = Contract(original_filename=spec["filename"], saved_analysis_at="2026-12-10T21:34:55.925987+00:00")
+    models = ["qwen2.5-0.5b-instruct", "qwen2.5-1.5b-instruct"]
+    assert saved_analysis_provenance(contract) == {"models": models, "reviewer_edits": []}
 
-    contract.risk_summary = snapshot.risk_summary
-    assert saved_analysis_provenance(contract) == {
-        "models": snapshot.models,
-        "reviewer_edits": snapshot.reviewer_edits,
-    }
+    contract.risk_summary = {"detection": {"ai_dropped_by_review": 1}}
+    provenance = saved_analysis_provenance(contract)
+    assert provenance is not None
+    assert provenance["models"] == models
+    assert "Codex removed one unsupported AI-training finding" in provenance["reviewer_edits"][0]
 
     contract.saved_analysis_at = "2025-01-01T00:00:00+00:00"
     assert saved_analysis_provenance(contract) is None

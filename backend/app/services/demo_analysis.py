@@ -1,8 +1,10 @@
 """Load precomputed analyses for the built-in fictional contracts."""
 from __future__ import annotations
 
+import json
 import logging
 import uuid
+from functools import cache
 from hashlib import sha256
 from pathlib import Path
 from typing import Any
@@ -10,7 +12,6 @@ from typing import Any
 from pydantic import AwareDatetime, BaseModel, Field, ValidationError
 
 from app.models.contract import Contract
-from app.services.sample_contracts import SAMPLE_CONTRACTS
 
 logger = logging.getLogger(__name__)
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
@@ -66,23 +67,25 @@ def load_saved_analysis(sample_type: str, text: str) -> SavedDemoAnalysis | None
     return snapshot
 
 
+@cache
+def _legacy_demo_provenance() -> dict[str, dict[str, dict[str, list[str]]]]:
+    return json.loads((DATA_DIR / "legacy_demo_provenance.json").read_text(encoding="utf-8"))
+
+
 def saved_analysis_provenance(contract: Contract) -> dict[str, list[str]] | None:
     if not contract.saved_analysis_at:
         return None
     if contract.saved_analysis_provenance is not None:
         return contract.saved_analysis_provenance
 
-    # Older contract rows only recorded the run date. Recover provenance when
-    # the original snapshot is still available and matches that date exactly.
-    for key, spec in SAMPLE_CONTRACTS.items():
-        if spec["filename"] != contract.original_filename:
-            continue
-        snapshot = load_saved_analysis(key, spec["text"])
-        if snapshot is None or snapshot.generated_at.isoformat() != contract.saved_analysis_at:
-            return None
-        detection = (contract.risk_summary or {}).get("detection", {})
-        # The M&A correction kept its original run date. Its review counter
-        # identifies copies created after the correction.
-        edits = snapshot.reviewer_edits if detection.get("ai_dropped_by_review") else []
-        return {"models": snapshot.models, "reviewer_edits": edits}
-    return None
+    # Older contract rows only recorded the run date, so use the original
+    # metadata even after the bundled snapshot has been regenerated.
+    runs = _legacy_demo_provenance().get(contract.original_filename, {})
+    provenance = runs.get(contract.saved_analysis_at)
+    if provenance is None:
+        return None
+    detection = (contract.risk_summary or {}).get("detection", {})
+    # The original M&A correction retained the run date. Its review counter
+    # distinguishes copies made before and after that correction.
+    edits = provenance["reviewer_edits"] if detection.get("ai_dropped_by_review") else []
+    return {"models": provenance["models"], "reviewer_edits": edits}
