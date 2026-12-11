@@ -1,0 +1,361 @@
+{
+  "tools": [
+    {
+      "name": "list_contracts",
+      "description": "List the caller's contracts with their analysis status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "title": "list_contractsArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "list_contractsOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "analyze_contract",
+      "description": "Run the four-agent review (AI risk review with quoted evidence, opposing counsel, redlines, obligations) on one of the caller's contracts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_id": {
+            "title": "Contract Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_id"
+        ],
+        "title": "analyze_contractArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "analyze_contractDictOutput"
+      }
+    },
+    {
+      "name": "query_contract_rag",
+      "description": "Search one of the caller's contracts for the passages most relevant to a question.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_id": {
+            "title": "Contract Id",
+            "type": "string"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "n_results": {
+            "default": 4,
+            "title": "N Results",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract_id",
+          "query"
+        ],
+        "title": "query_contract_ragArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "query_contract_ragOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "query_legal_precedents",
+      "description": "Search 7,393 real precedent clauses from 382 EDGAR-filed contracts (CUAD v1, The Atticus Project, CC BY 4.0). Returns clause text, category and source.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "n_results": {
+            "default": 3,
+            "title": "N Results",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "query_legal_precedentsArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "query_legal_precedentsOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_playbook_compliance",
+      "description": "Check one of the caller's contracts against its assigned corporate playbook.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_id": {
+            "title": "Contract Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_id"
+        ],
+        "title": "check_playbook_complianceArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "check_playbook_complianceDictOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "detect_deal_room_conflicts",
+      "description": "Find contradictions between two or more of the caller's contracts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Contract Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "contract_ids"
+        ],
+        "title": "detect_deal_room_conflictsArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "detect_deal_room_conflictsDictOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "export_obligations_ics",
+      "description": "Export a contract's obligations as an iCalendar (RFC 5545) file body.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract_id": {
+            "title": "Contract Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract_id"
+        ],
+        "title": "export_obligations_icsArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "export_obligations_icsOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_deal_maps",
+      "description": "List the caller's Deal Maps (cited knowledge graphs of multi-document deals).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "title": "list_deal_mapsArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "list_deal_mapsOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_effective_terms",
+      "description": "For a Deal Map, return which clause actually governs each topic (liability, payment, governing law, confidentiality), with the quoted clauses that decide it. Conflicts no clause resolves are reported for lawyer review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deal_id": {
+            "title": "Deal Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deal_id"
+        ],
+        "title": "get_effective_termsArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "get_effective_termsOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "simulate_deal_event",
+      "description": "Simulate an event across a Deal Map and return dated consequences, each citing its clause. event: terminate_convenience | terminate_breach | change_of_control | data_breach; document_type: e.g. MSA; start_date: YYYY-MM-DD (default today).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deal_id": {
+            "title": "Deal Id",
+            "type": "string"
+          },
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "document_type": {
+            "default": "MSA",
+            "title": "Document Type",
+            "type": "string"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Start Date"
+          }
+        },
+        "required": [
+          "deal_id",
+          "event"
+        ],
+        "title": "simulate_deal_eventArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "simulate_deal_eventDictOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

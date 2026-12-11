@@ -13,7 +13,7 @@ from app.api.v1 import deals, analysis, auth, contracts, copilot, playbook, stre
 from app.config import settings
 from app.core.security import get_current_user
 from app.database import init_db
-from app.mcp_server.fastserver import router as mcp_router
+from app.mcp_server.server import mcp_app
 from app.services.rag_engine import rag_engine
 
 
@@ -23,10 +23,12 @@ async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
     settings.validate_security()
     await init_db()
     rag_engine.index_knowledge_base()
-    yield
+    # Start the MCP SDK's session manager once for the life of the process.
+    async with mcp_app.run():
+        yield
 
 
-app = FastAPI(
+api = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
     description="Autonomous Multi-Agent Legal Intelligence, Negotiation & Deal Room Suite",
@@ -34,7 +36,7 @@ app = FastAPI(
 )
 
 # Auth uses bearer tokens, not cookies, so credentials are not needed for CORS.
-app.add_middleware(
+api.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGIN_LIST,
     allow_credentials=False,
@@ -45,19 +47,17 @@ app.add_middleware(
 # API v1 routers. Every router except auth requires a signed-in (or guest) user;
 # individual routes additionally check that the contract belongs to that user.
 _require_user = [Depends(get_current_user)]
-app.include_router(contracts.router, prefix="/api/v1", dependencies=_require_user)
-app.include_router(analysis.router, prefix="/api/v1", dependencies=_require_user)
-app.include_router(copilot.router, prefix="/api/v1", dependencies=_require_user)
-app.include_router(playbook.router, prefix="/api/v1", dependencies=_require_user)
-app.include_router(stream.router, prefix="/api/v1", dependencies=_require_user)
-app.include_router(deals.router, prefix="/api/v1", dependencies=_require_user)
-app.include_router(auth.router, prefix="/api/v1")
-
-# Model Context Protocol (MCP) server: requires a bearer token as well
-app.include_router(mcp_router, dependencies=_require_user)
+api.include_router(contracts.router, prefix="/api/v1", dependencies=_require_user)
+api.include_router(analysis.router, prefix="/api/v1", dependencies=_require_user)
+api.include_router(copilot.router, prefix="/api/v1", dependencies=_require_user)
+api.include_router(playbook.router, prefix="/api/v1", dependencies=_require_user)
+api.include_router(stream.router, prefix="/api/v1", dependencies=_require_user)
+api.include_router(deals.router, prefix="/api/v1", dependencies=_require_user)
+api.include_router(auth.router, prefix="/api/v1")
 
 
-@app.get("/health")
+
+@api.get("/health")
 async def health_check() -> dict[str, str]:
     if settings.IS_POSTGRES:
         storage = "postgresql (persistent)"
@@ -72,11 +72,11 @@ async def health_check() -> dict[str, str]:
 # during a live demo. On Vercel the same files are served from frontend/public/vendor.
 _vendor_dir = settings.STATIC_DIR / "vendor"
 if _vendor_dir.exists():
-    app.mount("/vendor", StaticFiles(directory=_vendor_dir), name="vendor")
+    api.mount("/vendor", StaticFiles(directory=_vendor_dir), name="vendor")
 
 
-@app.get("/", response_model=None)
-@app.get("/studio", response_model=None)
+@api.get("/", response_model=None)
+@api.get("/studio", response_model=None)
 async def serve_studio() -> FileResponse | HTMLResponse:
     index_path = settings.STATIC_DIR / "index.html"
     if index_path.exists():
@@ -84,3 +84,32 @@ async def serve_studio() -> FileResponse | HTMLResponse:
     return HTMLResponse(
         "<h1>ContractMind v2.0</h1><p>Studio frontend not found at backend/static/index.html.</p>"
     )
+
+
+class _MCPDispatch:
+    """Send MCP traffic to the official MCP SDK server and everything else to FastAPI.
+
+    /mcp is served without a redirect (clients POST to exactly /mcp), and the
+    RFC 9728 protected-resource metadata lives at
+    /.well-known/oauth-protected-resource/mcp.
+    """
+
+    def __init__(self, api_app: FastAPI) -> None:
+        self.api = api_app
+
+    async def __call__(self, scope, receive, send):  # type: ignore[no-untyped-def]
+        if scope["type"] == "http":
+            path = scope.get("path", "")
+            if path == "/mcp" or path.startswith("/mcp/"):
+                inner = path[len("/mcp"):] or "/"
+                await mcp_app({**scope, "path": inner, "raw_path": inner.encode(), "root_path": "/mcp"}, receive, send)
+                return
+            if path.startswith("/.well-known/oauth-protected-resource"):
+                await mcp_app(scope, receive, send)
+                return
+        await self.api(scope, receive, send)
+
+
+# ASGI entrypoint (vercel.json: app.main:app; uvicorn app.main:app)
+app = _MCPDispatch(api)
+

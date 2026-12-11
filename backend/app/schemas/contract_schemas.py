@@ -59,6 +59,7 @@ class ContractDetailResponse(BaseModel):
     original_filename: str
     status: str
     error_message: Optional[str] = None
+    saved_analysis_at: Optional[datetime] = None
     raw_text: str
     playbook_name: str
     overall_risk_score: float

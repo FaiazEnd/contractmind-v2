@@ -31,7 +31,6 @@ PROTECTED_ROUTES = [
     ("delete", "/api/v1/contracts/some-id"),
     ("get", "/api/v1/auth/me"),
     ("post", "/mcp"),
-    ("get", "/mcp/tools"),
 ]
 
 
@@ -96,11 +95,13 @@ def test_user_cannot_see_or_change_another_users_contract(client: TestClient) ->
     # MCP tools are scoped the same way
     r = client.post(
         "/mcp",
-        headers=bob,
+        headers={**bob, "Accept": "application/json, text/event-stream", "MCP-Protocol-Version": "2025-11-25"},
         json={"jsonrpc": "2.0", "id": 1, "method": "tools/call",
               "params": {"name": "export_obligations_ics", "arguments": {"contract_id": cid}}},
     )
-    assert "error" in r.json()
+    body = r.json()
+    assert body.get("error") or body["result"].get("isError") is True
+    assert "not found" in str(body).lower()
 
     # Alice still has it
     assert client.get(f"/api/v1/contracts/{cid}", headers=alice).status_code == 200

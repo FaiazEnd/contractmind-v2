@@ -1,0 +1,39 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"id\": \"cuad-d5f0301f411b\",\n  \"text\": \"Company's liability shall not exceed the fees that MA has paid under this Agreement.\",\n  \"category\": \"Cap On Liability\",\n  \"source\": \"CUAD v1 (The Atticus Project)\",\n  \"source_contract\": \"CybergyHoldingsInc_20140520_10-Q_EX-10.27_8605784_EX-10.27_Affiliate Agreement\",\n  \"license\": \"CC BY 4.0\",\n  \"score\": 0.0164,\n  \"bm25\": 19.0465,\n  \"dense\": null\n}"
+    },
+    {
+      "type": "text",
+      "text": "{\n  \"id\": \"cuad-f59f85642f4a\",\n  \"text\": \"IN NO EVENT SHALL A PARTY'S LIABILITY IN RELATION TO SERVICES PROVIDED UNDER THIS AGREEMENT EXCEED THE FEES PAID TO IT UNDER THIS AGREEMENT FOR THE SPECIFIC SERVICE THAT RESULTED IN THE LOSS.\",\n  \"category\": \"Cap On Liability\",\n  \"source\": \"CUAD v1 (The Atticus Project)\",\n  \"source_contract\": \"ReynoldsConsumerProductsInc_20200121_S-1A_EX-10.22_11948918_EX-10.22_Service Agreement\",\n  \"license\": \"CC BY 4.0\",\n  \"score\": 0.0161,\n  \"bm25\": 16.6504,\n  \"dense\": null\n}"
+    }
+  ],
+  "structuredContent": {
+    "result": [
+      {
+        "id": "cuad-d5f0301f411b",
+        "text": "Company's liability shall not exceed the fees that MA has paid under this Agreement.",
+        "category": "Cap On Liability",
+        "source": "CUAD v1 (The Atticus Project)",
+        "source_contract": "CybergyHoldingsInc_20140520_10-Q_EX-10.27_8605784_EX-10.27_Affiliate Agreement",
+        "license": "CC BY 4.0",
+        "score": 0.0164,
+        "bm25": 19.0465,
+        "dense": null
+      },
+      {
+        "id": "cuad-f59f85642f4a",
+        "text": "IN NO EVENT SHALL A PARTY'S LIABILITY IN RELATION TO SERVICES PROVIDED UNDER THIS AGREEMENT EXCEED THE FEES PAID TO IT UNDER THIS AGREEMENT FOR THE SPECIFIC SERVICE THAT RESULTED IN THE LOSS.",
+        "category": "Cap On Liability",
+        "source": "CUAD v1 (The Atticus Project)",
+        "source_contract": "ReynoldsConsumerProductsInc_20200121_S-1A_EX-10.22_11948918_EX-10.22_Service Agreement",
+        "license": "CC BY 4.0",
+        "score": 0.0161,
+        "bm25": 16.6504,
+        "dense": null
+      }
+    ]
+  },
+  "isError": false
+}

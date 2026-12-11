@@ -181,6 +181,7 @@ DEFAULT_PLAYBOOKS = [
 # tables, so add them here when an older database is opened.
 _ADDED_COLUMNS: list[tuple[str, str, str]] = [
     ("contracts", "owner_id", "VARCHAR(36)"),
+    ("contracts", "saved_analysis_at", "VARCHAR(40)"),
 ]
 
 

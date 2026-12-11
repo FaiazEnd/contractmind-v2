@@ -1,0 +1,729 @@
+{
+  "generated_at": "2026-12-10T21:34:55.925987Z",
+  "source_sha256": "e4d27758040714624770246e2cc1f83e9b12cb6a697597ce7327cc5aa248e515",
+  "models": [
+    "qwen2.5-0.5b-instruct",
+    "qwen2.5-1.5b-instruct"
+  ],
+  "identified_risks": [
+    {
+      "id": "risk_9285b3d5",
+      "category": "Uncapped Indemnification",
+      "severity": "CRITICAL",
+      "score": 90,
+      "section_number": "2",
+      "section_title": "Uncapped Indemnification and Remedies",
+      "matched_excerpt": "Section 2. Uncapped Indemnification and Remedies\nSeller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded.",
+      "evidence_quote": "Seller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded.",
+      "ai_explanation": "This clause imposes uncapped indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss.",
+      "detected_by": [
+        "rules",
+        "ai"
+      ],
+      "detection_status": "confirmed: rule and AI agree",
+      "verification": null,
+      "legal_rationale": "Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss.",
+      "suggested_mitigation": "Cap third-party indemnification obligations at two times (2x) annual contract fees, conditioned upon prompt written notice, reasonable cooperation, and sole defense control.",
+      "consensus_replacement": "Each party shall defend, indemnify, and hold harmless the other party from third-party intellectual property infringement or bodily injury claims directly caused by the indemnifying party's gross negligence or willful misconduct, subject to an aggregate liability super-cap equal to two times (2x) the total fees paid under this Agreement in the preceding twelve (12) months, conditioned on prompt written notice and sole control of defense."
+    },
+    {
+      "id": "risk_5f278af8",
+      "category": "Consequential Damages Waiver Missing",
+      "severity": "HIGH",
+      "score": 75,
+      "section_number": "2",
+      "section_title": "Uncapped Indemnification and Remedies",
+      "matched_excerpt": "Section 2. Uncapped Indemnification and Remedies\nSeller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded.",
+      "evidence_quote": "Seller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded.",
+      "ai_explanation": "This clause fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty.",
+      "detected_by": [
+        "rules",
+        "ai"
+      ],
+      "detection_status": "confirmed: rule and AI agree",
+      "verification": null,
+      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty.",
+      "suggested_mitigation": "Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
+      "consensus_replacement": "NEITHER PARTY SHALL BE LIABLE TO THE OTHER FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, OR DATA, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, AND AGGREGATE DIRECT LIABILITY SHALL NOT EXCEED TWELVE (12) MONTHS OF FEES PAID."
+    },
+    {
+      "id": "risk_d2ea282c",
+      "category": "Non-Compete / Exclusivity Overbreadth",
+      "severity": "HIGH",
+      "score": 80,
+      "section_number": "3",
+      "section_title": "Non-Compete and Perpetual Exclusivity",
+      "matched_excerpt": "Section 3. Non-Compete and Perpetual Exclusivity\nFor a period of ten (10) years following Closing, Seller and its founders agree to a perpetual worldwide non-compete prohibiting them from engaging in any software, technology, or enterprise business whatsoever.",
+      "evidence_quote": "For a period of ten (10) years following Closing, Seller and its founders agree to a perpetual worldwide non-compete prohibiting them from engaging in any software, technology, or enterprise business whatsoever.",
+      "ai_explanation": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation.",
+      "detected_by": [
+        "rules",
+        "ai"
+      ],
+      "detection_status": "confirmed: rule and AI agree",
+      "verification": null,
+      "legal_rationale": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation.",
+      "suggested_mitigation": "Narrow restrictive covenant to directly competing commercial lines for a maximum duration of twenty-four (24) months within agreed territories.",
+      "consensus_replacement": "Any non-competition or exclusivity restriction hereunder shall apply solely to directly competing product offerings within the defined commercial vertical for a period not to exceed twenty-four (24) months from Closing, and shall not restrict independent internal development or existing passive investments."
+    },
+    {
+      "id": "risk_698c446b",
+      "category": "Auto-Renewal Without Notice Trap",
+      "severity": "MEDIUM",
+      "score": 55,
+      "section_number": "5",
+      "section_title": "Governing Law and Order of Precedence",
+      "matched_excerpt": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "evidence_quote": "Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "ai_explanation": "This clause grants counterparty unilateral right to terminate mission-critical services immediately without notice or opportunity to remediate alleged breaches.",
+      "detected_by": [
+        "ai"
+      ],
+      "detection_status": "AI finding, not independently verified",
+      "verification": null,
+      "legal_rationale": "Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window.",
+      "suggested_mitigation": "Require 60-day advance written renewal reminder from Vendor and reduce Customer non-renewal notice window to 30 days.",
+      "consensus_replacement": "Following the Initial Term, this Agreement may renew for successive one (1) year periods only if Provider delivers a written renewal reminder at least sixty (60) days prior to expiration and Customer does not provide written notice of non-renewal at least thirty (30) days prior to the renewal date."
+    },
+    {
+      "id": "risk_8a3abc73",
+      "category": "Unlimited Audit Rights",
+      "severity": "MEDIUM",
+      "score": 50,
+      "section_number": "5",
+      "section_title": "Governing Law and Order of Precedence",
+      "matched_excerpt": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "evidence_quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "ai_explanation": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems.",
+      "detected_by": [
+        "ai"
+      ],
+      "detection_status": "AI finding, not independently verified",
+      "verification": null,
+      "legal_rationale": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems.",
+      "suggested_mitigation": "Restrict audits to once per 12 months with 30 days prior written notice during business hours, satisfiable via SOC 2 Type II report.",
+      "consensus_replacement": "Each party may conduct a compliance audit no more than once per twelve (12) months upon thirty (30) days advance written notice during normal business hours at the auditing party's expense; provided that delivery of an independent SOC 2 Type II or ISO 27001 attestation shall satisfy routine audit requirements."
+    },
+    {
+      "id": "risk_307d5ed7",
+      "category": "Asymmetric Attorney Fee Shifting",
+      "severity": "MEDIUM",
+      "score": 45,
+      "section_number": "4",
+      "section_title": "Asymmetric Attorney Fee Shifting",
+      "matched_excerpt": "Section 4. Asymmetric Attorney Fee Shifting\nIn any litigation or arbitration arising under this Agreement, only Seller shall reimburse Buyer for all outside attorneys' fees and legal costs regardless of which party prevails.",
+      "evidence_quote": "In any litigation or arbitration arising under this Agreement, only Seller shall reimburse Buyer for all outside attorneys' fees and legal costs regardless of which party prevails.",
+      "ai_explanation": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail.",
+      "detected_by": [
+        "ai"
+      ],
+      "detection_status": "AI finding, not independently verified",
+      "verification": null,
+      "legal_rationale": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail.",
+      "suggested_mitigation": "Convert to bilateral prevailing-party attorney fee recovery or each party bears its own legal expenses.",
+      "consensus_replacement": "In any formal action or proceeding to enforce rights under this Agreement, the substantially prevailing party as determined by final non-appealable judgment shall be entitled to recover its reasonable outside attorneys' fees and court costs."
+    },
+    {
+      "id": "risk_eced56fe",
+      "category": "Broad Data Exfiltration / Subprocessor Shield",
+      "severity": "HIGH",
+      "score": 75,
+      "section_number": "5",
+      "section_title": "Governing Law and Order of Precedence",
+      "matched_excerpt": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "evidence_quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "ai_explanation": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability.",
+      "detected_by": [
+        "ai"
+      ],
+      "detection_status": "AI finding, not independently verified",
+      "verification": null,
+      "legal_rationale": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability.",
+      "suggested_mitigation": "Mandate 30-day advance written notice of new subprocessors, Customer objection rights, Standard Contractual Clauses, and full Processor flow-down liability.",
+      "consensus_replacement": "Processor shall not engage any new subprocessor or transfer Personal Data cross-border without thirty (30) days prior written notice to Customer, an opportunity for Customer to object on reasonable data-protection grounds, execution of Standard Contractual Clauses, and Processor's full primary liability for all subprocessor acts and omissions."
+    },
+    {
+      "id": "risk_4f3a6c8d",
+      "category": "Liquidated Damages Penalty Trap",
+      "severity": "HIGH",
+      "score": 70,
+      "section_number": "5",
+      "section_title": "Governing Law and Order of Precedence",
+      "matched_excerpt": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "evidence_quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "ai_explanation": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm.",
+      "detected_by": [
+        "ai"
+      ],
+      "detection_status": "AI finding, not independently verified",
+      "verification": null,
+      "legal_rationale": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm.",
+      "suggested_mitigation": "Replace punitive fee acceleration with proportionate service credits or capped documented direct transition costs.",
+      "consensus_replacement": "In no event shall either party be subject to punitive liquidated damages or full fee acceleration upon termination for cause; any termination settlement or SLA remedy shall be limited to documented direct transition wind-down expenses or proportionate service credits capped at fifteen percent (15%) of monthly recurring fees."
+    }
+  ],
+  "debate_transcript": [
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "ALL",
+      "category": "Portfolio Risk Sweep",
+      "argument": "The uncapped indemnification in Section 2 is the most severe exposure. Review the worldwide non-compete in Section 3 and the one-sided attorney fee provision in Section 4.",
+      "timestamp": "2026-12-10T21:33:03.572167+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "2",
+      "category": "Uncapped Indemnification",
+      "argument": "[CRITICAL] Flagged Section 2 (Uncapped Indemnification and Remedies): Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss. Recommended action: Cap third-party indemnification obligations at two times (2x) annual contract fees, conditioned upon prompt written notice, reasonable cooperation, and sole defense control.",
+      "timestamp": "2026-12-10T21:33:03.572167+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "2",
+      "category": "Consequential Damages Waiver Missing",
+      "argument": "[HIGH] Flagged Section 2 (Uncapped Indemnification and Remedies): Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Recommended action: Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
+      "timestamp": "2026-12-10T21:33:03.572167+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "3",
+      "category": "Non-Compete / Exclusivity Overbreadth",
+      "argument": "[HIGH] Flagged Section 3 (Non-Compete and Perpetual Exclusivity): Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. Recommended action: Narrow restrictive covenant to directly competing commercial lines for a maximum duration of twenty-four (24) months within agreed territories.",
+      "timestamp": "2026-12-10T21:33:03.572167+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "5",
+      "category": "Auto-Renewal Without Notice Trap",
+      "argument": "[MEDIUM] Flagged Section 5 (Governing Law and Order of Precedence): Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window. Recommended action: Require 60-day advance written renewal reminder from Vendor and reduce Customer non-renewal notice window to 30 days.",
+      "timestamp": "2026-12-10T21:33:03.572167+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "5",
+      "category": "Unlimited Audit Rights",
+      "argument": "[MEDIUM] Flagged Section 5 (Governing Law and Order of Precedence): Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems. Recommended action: Restrict audits to once per 12 months with 30 days prior written notice during business hours, satisfiable via SOC 2 Type II report.",
+      "timestamp": "2026-12-10T21:33:03.572167+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "4",
+      "category": "Asymmetric Attorney Fee Shifting",
+      "argument": "[MEDIUM] Flagged Section 4 (Asymmetric Attorney Fee Shifting): One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail. Recommended action: Convert to bilateral prevailing-party attorney fee recovery or each party bears its own legal expenses.",
+      "timestamp": "2026-12-10T21:33:03.572167+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "5",
+      "category": "Broad Data Exfiltration / Subprocessor Shield",
+      "argument": "[HIGH] Flagged Section 5 (Governing Law and Order of Precedence): Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Recommended action: Mandate 30-day advance written notice of new subprocessors, Customer objection rights, Standard Contractual Clauses, and full Processor flow-down liability.",
+      "timestamp": "2026-12-10T21:33:03.572167+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "5",
+      "category": "Liquidated Damages Penalty Trap",
+      "argument": "[HIGH] Flagged Section 5 (Governing Law and Order of Precedence): Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm. Recommended action: Replace punitive fee acceleration with proportionate service credits or capped documented direct transition costs.",
+      "timestamp": "2026-12-10T21:33:03.572167+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "ALL",
+      "category": "Commercial Counter-Position",
+      "argument": "We propose keeping indemnity and non-compete protections, with room to negotiate the liability cap and the scope of the non-compete.",
+      "timestamp": "2026-12-10T21:33:03.572225+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "2",
+      "category": "Uncapped Indemnification",
+      "argument": "Rebuttal on Section 2 (Uncapped Indemnification): Counterparty requires broad indemnification coverage for customer-supplied content and unauthorized integrations to keep base subscription pricing competitive without raising risk premiums. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:33:03.572225+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "2",
+      "category": "Consequential Damages Waiver Missing",
+      "argument": "Rebuttal on Section 2 (Consequential Damages Waiver Missing): Certain direct operational losses and regulatory exposure from misuse cannot be arbitrarily waived where vendor bears asymmetric platform uptime commitments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:33:03.572225+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "3",
+      "category": "Non-Compete / Exclusivity Overbreadth",
+      "argument": "Rebuttal on Section 3 (Non-Compete / Exclusivity Overbreadth): Exclusivity and non-compete protections safeguard substantial bespoke R&D and co-investment commitments made for this transaction. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:33:03.572225+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "5",
+      "category": "Auto-Renewal Without Notice Trap",
+      "argument": "Rebuttal on Section 5 (Auto-Renewal Without Notice Trap): Standard multi-year renewal schedules preserve locked-in volume discount tiers and guarantee dedicated cloud capacity provisioning. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:33:03.572225+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "5",
+      "category": "Unlimited Audit Rights",
+      "argument": "Rebuttal on Section 5 (Unlimited Audit Rights): Broad audit inspection rights reflect standard regulatory oversight expectations across regulated financial and healthcare deployments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:33:03.572225+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "4",
+      "category": "Asymmetric Attorney Fee Shifting",
+      "argument": "Rebuttal on Section 4 (Asymmetric Attorney Fee Shifting): Fee recovery protects the service provider against uncollected invoices and frivolous collection disputes. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:33:03.572225+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "5",
+      "category": "Broad Data Exfiltration / Subprocessor Shield",
+      "argument": "Rebuttal on Section 5 (Broad Data Exfiltration / Subprocessor Shield): Global cloud infrastructure relies on elastic multi-region subprocessors and automated failover; requiring individual pre-approvals degrades SLA availability. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:33:03.572225+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "5",
+      "category": "Liquidated Damages Penalty Trap",
+      "argument": "Rebuttal on Section 5 (Liquidated Damages Penalty Trap): Committed term pricing amortizes upfront onboarding engineering; early termination recovery reflects committed infrastructure reservations. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:33:03.572225+00:00"
+    },
+    {
+      "agent": "Redline Synthesizer Agent",
+      "role": "Consensus Arbiter",
+      "section_number": "ALL",
+      "category": "Consensus Synthesis",
+      "argument": "Synthesized 8 consensus redline(s) grounded in CUAD precedent clauses. Composite Contract Risk Score computed at 67.5/100.",
+      "timestamp": "2026-12-10T21:33:06.746930+00:00"
+    }
+  ],
+  "redlines": [
+    {
+      "id": "rl_27a67f1c",
+      "section_number": "2",
+      "original_text": "Section 2. Uncapped Indemnification and Remedies\nSeller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded.",
+      "suggested_text": "Seller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded.",
+      "diff_type": "modification",
+      "risk_severity": "CRITICAL",
+      "legal_rationale": "Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss. Grounded in a CUAD precedent clause (Uncapped Liability, from ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 2. Uncapped Indemnification and Remedies\n"
+        },
+        {
+          "type": "equal",
+          "text": "Seller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Uncapped Liability",
+          "source_contract": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Uncapped Liability",
+          "source_contract": "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_affcfa74",
+      "section_number": "2",
+      "original_text": "Section 2. Uncapped Indemnification and Remedies\nSeller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded.",
+      "suggested_text": "Except for claims under Sections 9.4 [INDEMNIFICATION BY IMPRESSE] and 9.5 [INDEMNIFICATION BY VERTICALNET], the indemnification obligations of NEOFORMA under Section 15.4(c) [INDEMNIFICATION BY NEOFORMA] and (d) and the indemnification obligations of VERTICALNET under Section 15.5(c) [INDEMNIFICATION BY VERTICALNET] and (d), each party's liability is limited to the amount of the actual loss or damage suffered by the other party.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Grounded in a CUAD precedent clause (Cap On Liability, from ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT).",
+      "diff_tokens": [
+        {
+          "type": "insert",
+          "text": "Except for claims under Sections 9.4 [INDEMNIFICATION BY IMPRESSE] and 9.5 [INDEMNIFICATION BY VERTICALNET], the indemnification obligations of NEOFORMA under "
+        },
+        {
+          "type": "equal",
+          "text": "Section "
+        },
+        {
+          "type": "delete",
+          "text": "2. Uncapped Indemnification "
+        },
+        {
+          "type": "insert",
+          "text": "15.4(c) [INDEMNIFICATION BY NEOFORMA] "
+        },
+        {
+          "type": "equal",
+          "text": "and "
+        },
+        {
+          "type": "delete",
+          "text": "Remedies\nSeller shall indemnify, defend, "
+        },
+        {
+          "type": "insert",
+          "text": "(d) "
+        },
+        {
+          "type": "equal",
+          "text": "and "
+        },
+        {
+          "type": "delete",
+          "text": "hold harmless Buyer "
+        },
+        {
+          "type": "insert",
+          "text": "the indemnification obligations of VERTICALNET under Section 15.5(c) [INDEMNIFICATION BY VERTICALNET] "
+        },
+        {
+          "type": "equal",
+          "text": "and "
+        },
+        {
+          "type": "delete",
+          "text": "its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, "
+        },
+        {
+          "type": "insert",
+          "text": "(d), each party's liability is limited to the amount of the actual loss "
+        },
+        {
+          "type": "equal",
+          "text": "or "
+        },
+        {
+          "type": "delete",
+          "text": "third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded."
+        },
+        {
+          "type": "insert",
+          "text": "damage suffered by the other party."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Cap On Liability",
+          "source_contract": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Cap On Liability",
+          "source_contract": "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_461f0c25",
+      "section_number": "3",
+      "original_text": "Section 3. Non-Compete and Perpetual Exclusivity\nFor a period of ten (10) years following Closing, Seller and its founders agree to a perpetual worldwide non-compete prohibiting them from engaging in any software, technology, or enterprise business whatsoever.",
+      "suggested_text": "Seller and its founders agree to a perpetual worldwide non-compete prohibiting them from engaging in any software, technology, or enterprise business whatsoever, except for the scope of the business activities that are necessary to the operation of the Company.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. Grounded in a CUAD precedent clause (Non-Compete, from BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 3. Non-Compete and Perpetual Exclusivity\nFor a period of ten (10) years following Closing, "
+        },
+        {
+          "type": "equal",
+          "text": "Seller and its founders agree to a perpetual worldwide non-compete prohibiting them from engaging in any software, technology, or enterprise business "
+        },
+        {
+          "type": "delete",
+          "text": "whatsoever."
+        },
+        {
+          "type": "insert",
+          "text": "whatsoever, except for the scope of the business activities that are necessary to the operation of the Company."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Non-Compete",
+          "source_contract": "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Non-Compete",
+          "source_contract": "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_387331b2",
+      "section_number": "5",
+      "original_text": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "suggested_text": "Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification. In the event of a termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "diff_type": "modification",
+      "risk_severity": "MEDIUM",
+      "legal_rationale": "Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window. Grounded in a CUAD precedent clause (Notice Period To Terminate Renewal, from AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. "
+        },
+        {
+          "type": "equal",
+          "text": "Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written "
+        },
+        {
+          "type": "insert",
+          "text": "certification. In the event of a termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written "
+        },
+        {
+          "type": "equal",
+          "text": "certification."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Notice Period To Terminate Renewal",
+          "source_contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Renewal Term",
+          "source_contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_40100072",
+      "section_number": "5",
+      "original_text": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "suggested_text": "Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification. In the event of a termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "diff_type": "modification",
+      "risk_severity": "MEDIUM",
+      "legal_rationale": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems. Grounded in a CUAD precedent clause (Unlimited/All-You-Can-Eat-License, from SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. "
+        },
+        {
+          "type": "equal",
+          "text": "Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written "
+        },
+        {
+          "type": "insert",
+          "text": "certification. In the event of a termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written "
+        },
+        {
+          "type": "equal",
+          "text": "certification."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Unlimited/All-You-Can-Eat-License",
+          "source_contract": "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Audit Rights",
+          "source_contract": "AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE AGREEMENT",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_377c804e",
+      "section_number": "4",
+      "original_text": "Section 4. Asymmetric Attorney Fee Shifting\nIn any litigation or arbitration arising under this Agreement, only Seller shall reimburse Buyer for all outside attorneys' fees and legal costs regardless of which party prevails.",
+      "suggested_text": "In any litigation or arbitration arising under this Agreement, only Seller shall reimburse Buyer for all outside attorneys' fees and legal costs regardless of which party prevails.",
+      "diff_type": "modification",
+      "risk_severity": "MEDIUM",
+      "legal_rationale": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail. Grounded in a CUAD precedent clause (Revenue/Profit Sharing, from IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 4. Asymmetric Attorney Fee Shifting\n"
+        },
+        {
+          "type": "equal",
+          "text": "In any litigation or arbitration arising under this Agreement, only Seller shall reimburse Buyer for all outside attorneys' fees and legal costs regardless of which party prevails."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Revenue/Profit Sharing",
+          "source_contract": "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Revenue/Profit Sharing",
+          "source_contract": "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_ed41f445",
+      "section_number": "5",
+      "original_text": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "suggested_text": "Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification. In the event of a termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Grounded in a CUAD precedent clause (License Grant, from MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. "
+        },
+        {
+          "type": "equal",
+          "text": "Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written "
+        },
+        {
+          "type": "insert",
+          "text": "certification. In the event of a termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written "
+        },
+        {
+          "type": "equal",
+          "text": "certification."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "License Grant",
+          "source_contract": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Ip Ownership Assignment",
+          "source_contract": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_cc1a16f2",
+      "section_number": "5",
+      "original_text": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "suggested_text": "Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification. In the event of a termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm. Grounded in a CUAD precedent clause (Liquidated Damages, from OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 5. Governing Law and Order of Precedence\nThis Agreement shall be governed by and construed in accordance with the laws of the State of Delaware. "
+        },
+        {
+          "type": "equal",
+          "text": "Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written "
+        },
+        {
+          "type": "insert",
+          "text": "certification. In the event of a termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written "
+        },
+        {
+          "type": "equal",
+          "text": "certification."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Liquidated Damages",
+          "source_contract": "OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Liquidated Damages",
+          "source_contract": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1",
+          "license": "CC BY 4.0"
+        }
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "clause_reference": "Section 1 (Purchase Price and Escrow Payment Terms)",
+      "obligation_type": "Payment",
+      "obligor": "Customer / Buyer",
+      "recipient": "Provider / Seller",
+      "description": "Purchase Price and Escrow Payment Terms\nBuyer shall remit the Purchase Price of USD 24,500,000 at Closing, with payment terms Net 30 days for working capital true-up adjustments.",
+      "due_date_or_trigger": "Net 30",
+      "recurrence": "Monthly / Per Invoice",
+      "penalty_for_breach": "Interest on undisputed overdue amounts or suspension notice"
+    },
+    {
+      "clause_reference": "Section 5 (Governing Law and Order of Precedence)",
+      "obligation_type": "Data Deletion",
+      "obligor": "Provider / Processor",
+      "recipient": "Customer",
+      "description": "Upon termination or closing unwind, Seller shall delete or destroy all retained buyer diligence records within 30 days and deliver written certification.",
+      "due_date_or_trigger": "within 30 days",
+      "recurrence": "Upon Termination",
+      "penalty_for_breach": "Breach of Data Processing Addendum & statutory regulatory exposure"
+    }
+  ],
+  "risk_summary": {
+    "critical": 1,
+    "high": 4,
+    "medium": 3,
+    "low": 0,
+    "detection": {
+      "rule_matches": 3,
+      "ai_ran": true,
+      "ai_model": "qwen2.5-1.5b-instruct",
+      "ai_accepted": 9,
+      "ai_rejected_by_guardrail": 0,
+      "verifier_model": "qwen2.5-0.5b-instruct",
+      "ai_dropped_by_verifier": 0,
+      "llm_errors": [],
+      "ai_dropped_by_review": 1
+    }
+  },
+  "overall_risk_score": 67.5
+}

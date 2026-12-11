@@ -1,0 +1,985 @@
+{
+  "generated_at": "2026-12-10T21:50:04.085053Z",
+  "source_sha256": "e168da98e6c6ea8de8622b506edc5e0b0a369988e9cf37c323b961b8843c8718",
+  "models": [
+    "qwen2.5-0.5b-instruct",
+    "qwen2.5-1.5b-instruct"
+  ],
+  "identified_risks": [
+    {
+      "id": "risk_cece4d19",
+      "category": "AI Model Training on Proprietary Data",
+      "severity": "CRITICAL",
+      "score": 95,
+      "section_number": "2",
+      "section_title": "AI Training and Derivative Model Ownership",
+      "matched_excerpt": "Section 2. AI Training and Derivative Model Ownership\nVendor receives an irrevocable, perpetual license to use Customer Data, proprietary prompts, and co-developed datasets to train artificial intelligence models for commercial resale.",
+      "evidence_quote": "Vendor receives an irrevocable, perpetual license to use Customer Data, proprietary prompts, and co-developed datasets to train artificial intelligence models for commercial resale.",
+      "ai_explanation": "Counterparty claims a broad right to use proprietary Customer Data, prompts, and confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss.",
+      "detected_by": [
+        "rules",
+        "ai"
+      ],
+      "detection_status": "confirmed: rule and AI agree",
+      "verification": null,
+      "legal_rationale": "Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss.",
+      "suggested_mitigation": "Explicitly prohibit using Customer Data, prompts, or outputs to train, fine-tune, or evaluate any generalized or third-party AI/ML models.",
+      "consensus_replacement": "Customer retains all right, title, and interest in and to Customer Data, prompts, and outputs. Provider is strictly prohibited from using, retaining, or processing Customer Data or Confidential Information to train, fine-tune, validate, or improve any generalized or third-party artificial intelligence or machine learning models."
+    },
+    {
+      "id": "risk_8e2e2a84",
+      "category": "Non-Compete / Exclusivity Overbreadth",
+      "severity": "HIGH",
+      "score": 80,
+      "section_number": "3",
+      "section_title": "Exclusivity and Non-Compete Covenant",
+      "matched_excerpt": "Section 3. Exclusivity and Non-Compete Covenant\nCustomer agrees to worldwide exclusivity for five (5) years and is prohibited from engaging any other AI or software vendor in any technology domain whatsoever.",
+      "evidence_quote": "Customer agrees to worldwide exclusivity for five (5) years and is prohibited from engaging any other AI or software vendor in any technology domain whatsoever.",
+      "ai_explanation": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation.",
+      "detected_by": [
+        "rules",
+        "ai"
+      ],
+      "detection_status": "confirmed: rule and AI agree",
+      "verification": null,
+      "legal_rationale": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation.",
+      "suggested_mitigation": "Narrow restrictive covenant to directly competing commercial lines for a maximum duration of twenty-four (24) months within agreed territories.",
+      "consensus_replacement": "Any non-competition or exclusivity restriction hereunder shall apply solely to directly competing product offerings within the defined commercial vertical for a period not to exceed twenty-four (24) months from Closing, and shall not restrict independent internal development or existing passive investments."
+    },
+    {
+      "id": "risk_af7bd269",
+      "category": "Uncapped Indemnification",
+      "severity": "CRITICAL",
+      "score": 90,
+      "section_number": "4",
+      "section_title": "Indemnification & Liquidated Damages",
+      "matched_excerpt": "Section 4. Indemnification & Liquidated Damages\nCustomer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier.",
+      "evidence_quote": "Customer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier.",
+      "ai_explanation": "The clause imposes uncapped indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss.",
+      "detected_by": [
+        "rules",
+        "ai"
+      ],
+      "detection_status": "confirmed: rule and AI agree",
+      "verification": null,
+      "legal_rationale": "Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss.",
+      "suggested_mitigation": "Cap third-party indemnification obligations at two times (2x) annual contract fees, conditioned upon prompt written notice, reasonable cooperation, and sole defense control.",
+      "consensus_replacement": "Each party shall defend, indemnify, and hold harmless the other party from third-party intellectual property infringement or bodily injury claims directly caused by the indemnifying party's gross negligence or willful misconduct, subject to an aggregate liability super-cap equal to two times (2x) the total fees paid under this Agreement in the preceding twelve (12) months, conditioned on prompt written notice and sole control of defense."
+    },
+    {
+      "id": "risk_5072fd24",
+      "category": "Liquidated Damages Penalty Trap",
+      "severity": "HIGH",
+      "score": 70,
+      "section_number": "4",
+      "section_title": "Indemnification & Liquidated Damages",
+      "matched_excerpt": "Section 4. Indemnification & Liquidated Damages\nCustomer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier.",
+      "evidence_quote": "Customer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier.",
+      "ai_explanation": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm.",
+      "detected_by": [
+        "rules",
+        "ai"
+      ],
+      "detection_status": "confirmed: rule and AI agree",
+      "verification": null,
+      "legal_rationale": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm.",
+      "suggested_mitigation": "Replace punitive fee acceleration with proportionate service credits or capped documented direct transition costs.",
+      "consensus_replacement": "In no event shall either party be subject to punitive liquidated damages or full fee acceleration upon termination for cause; any termination settlement or SLA remedy shall be limited to documented direct transition wind-down expenses or proportionate service credits capped at fifteen percent (15%) of monthly recurring fees."
+    },
+    {
+      "id": "risk_13f27846",
+      "category": "Immediate Termination Without Cure Window",
+      "severity": "HIGH",
+      "score": 70,
+      "section_number": "5",
+      "section_title": "Termination and Governing Law",
+      "matched_excerpt": "Section 5. Termination and Governing Law\nVendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "evidence_quote": "Vendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "ai_explanation": "Grants counterparty unilateral right to terminate mission-critical services immediately without notice or opportunity to remediate alleged breaches.",
+      "detected_by": [
+        "rules",
+        "ai"
+      ],
+      "detection_status": "confirmed: rule and AI agree",
+      "verification": null,
+      "legal_rationale": "Grants counterparty unilateral right to terminate mission-critical services immediately without notice or opportunity to remediate alleged breaches.",
+      "suggested_mitigation": "Mandate written notice detailing the alleged breach and a thirty (30) calendar day cure window before termination takes effect.",
+      "consensus_replacement": "Either party may terminate this Agreement for material breach only if the breaching party fails to cure such breach within thirty (30) calendar days after receiving detailed written notice specifying the nature of the breach, with pro-rata refund of prepaid unearned fees upon termination for Provider breach."
+    },
+    {
+      "id": "risk_5d62d347",
+      "category": "Consequential Damages Waiver Missing",
+      "severity": "HIGH",
+      "score": 75,
+      "section_number": "4",
+      "section_title": "Indemnification & Liquidated Damages",
+      "matched_excerpt": "Section 4. Indemnification & Liquidated Damages\nCustomer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier.",
+      "evidence_quote": "Customer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier.",
+      "ai_explanation": "The agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty.",
+      "detected_by": [
+        "ai"
+      ],
+      "detection_status": "AI finding verified by qwen2.5-0.5b-instruct",
+      "verification": {
+        "model": "qwen2.5-0.5b-instruct",
+        "reason": "Consequential Damages Waiver Missing"
+      },
+      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty.",
+      "suggested_mitigation": "Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
+      "consensus_replacement": "NEITHER PARTY SHALL BE LIABLE TO THE OTHER FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, OR DATA, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, AND AGGREGATE DIRECT LIABILITY SHALL NOT EXCEED TWELVE (12) MONTHS OF FEES PAID."
+    },
+    {
+      "id": "risk_4073c28b",
+      "category": "Auto-Renewal Without Notice Trap",
+      "severity": "MEDIUM",
+      "score": 55,
+      "section_number": "5",
+      "section_title": "Termination and Governing Law",
+      "matched_excerpt": "Section 5. Termination and Governing Law\nVendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "evidence_quote": "Vendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "ai_explanation": "Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window.",
+      "detected_by": [
+        "ai"
+      ],
+      "detection_status": "AI finding, not independently verified",
+      "verification": null,
+      "legal_rationale": "Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window.",
+      "suggested_mitigation": "Require 60-day advance written renewal reminder from Vendor and reduce Customer non-renewal notice window to 30 days.",
+      "consensus_replacement": "Following the Initial Term, this Agreement may renew for successive one (1) year periods only if Provider delivers a written renewal reminder at least sixty (60) days prior to expiration and Customer does not provide written notice of non-renewal at least thirty (30) days prior to the renewal date."
+    },
+    {
+      "id": "risk_83c4db8d",
+      "category": "Unlimited Audit Rights",
+      "severity": "MEDIUM",
+      "score": 50,
+      "section_number": "5",
+      "section_title": "Termination and Governing Law",
+      "matched_excerpt": "Section 5. Termination and Governing Law\nVendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "evidence_quote": "Vendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "ai_explanation": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems.",
+      "detected_by": [
+        "ai"
+      ],
+      "detection_status": "AI finding, not independently verified",
+      "verification": null,
+      "legal_rationale": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems.",
+      "suggested_mitigation": "Restrict audits to once per 12 months with 30 days prior written notice during business hours, satisfiable via SOC 2 Type II report.",
+      "consensus_replacement": "Each party may conduct a compliance audit no more than once per twelve (12) months upon thirty (30) days advance written notice during normal business hours at the auditing party's expense; provided that delivery of an independent SOC 2 Type II or ISO 27001 attestation shall satisfy routine audit requirements."
+    },
+    {
+      "id": "risk_a50c8cae",
+      "category": "Asymmetric Attorney Fee Shifting",
+      "severity": "MEDIUM",
+      "score": 45,
+      "section_number": "5",
+      "section_title": "Termination and Governing Law",
+      "matched_excerpt": "Section 5. Termination and Governing Law\nVendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "evidence_quote": "Vendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "ai_explanation": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail.",
+      "detected_by": [
+        "ai"
+      ],
+      "detection_status": "AI finding, not independently verified",
+      "verification": null,
+      "legal_rationale": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail.",
+      "suggested_mitigation": "Convert to bilateral prevailing-party attorney fee recovery or each party bears its own legal expenses.",
+      "consensus_replacement": "In any formal action or proceeding to enforce rights under this Agreement, the substantially prevailing party as determined by final non-appealable judgment shall be entitled to recover its reasonable outside attorneys' fees and court costs."
+    },
+    {
+      "id": "risk_ba848351",
+      "category": "Broad Data Exfiltration / Subprocessor Shield",
+      "severity": "HIGH",
+      "score": 75,
+      "section_number": "3",
+      "section_title": "Exclusivity and Non-Compete Covenant",
+      "matched_excerpt": "Section 3. Exclusivity and Non-Compete Covenant\nCustomer agrees to worldwide exclusivity for five (5) years and is prohibited from engaging any other AI or software vendor in any technology domain whatsoever.",
+      "evidence_quote": "Customer agrees to worldwide exclusivity for five (5) years and is prohibited from engaging any other AI or software vendor in any technology domain whatsoever.",
+      "ai_explanation": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability.",
+      "detected_by": [
+        "ai"
+      ],
+      "detection_status": "AI finding, not independently verified",
+      "verification": null,
+      "legal_rationale": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability.",
+      "suggested_mitigation": "Mandate 30-day advance written notice of new subprocessors, Customer objection rights, Standard Contractual Clauses, and full Processor flow-down liability.",
+      "consensus_replacement": "Processor shall not engage any new subprocessor or transfer Personal Data cross-border without thirty (30) days prior written notice to Customer, an opportunity for Customer to object on reasonable data-protection grounds, execution of Standard Contractual Clauses, and Processor's full primary liability for all subprocessor acts and omissions."
+    }
+  ],
+  "debate_transcript": [
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "ALL",
+      "category": "Portfolio Risk Sweep",
+      "argument": "In light of the identified risks, we urgently require you to implement stringent measures to mitigate the potential harm and ensure the integrity of our strategic joint IP development & licensing agreement.",
+      "timestamp": "2026-12-10T21:40:34.130896+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "2",
+      "category": "AI Model Training on Proprietary Data",
+      "argument": "[CRITICAL] Flagged Section 2 (AI Training and Derivative Model Ownership): Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss. Recommended action: Explicitly prohibit using Customer Data, prompts, or outputs to train, fine-tune, or evaluate any generalized or third-party AI/ML models.",
+      "timestamp": "2026-12-10T21:40:34.130896+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "3",
+      "category": "Non-Compete / Exclusivity Overbreadth",
+      "argument": "[HIGH] Flagged Section 3 (Exclusivity and Non-Compete Covenant): Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. Recommended action: Narrow restrictive covenant to directly competing commercial lines for a maximum duration of twenty-four (24) months within agreed territories.",
+      "timestamp": "2026-12-10T21:40:34.130896+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "4",
+      "category": "Uncapped Indemnification",
+      "argument": "[CRITICAL] Flagged Section 4 (Indemnification & Liquidated Damages): Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss. Recommended action: Cap third-party indemnification obligations at two times (2x) annual contract fees, conditioned upon prompt written notice, reasonable cooperation, and sole defense control.",
+      "timestamp": "2026-12-10T21:40:34.130896+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "4",
+      "category": "Liquidated Damages Penalty Trap",
+      "argument": "[HIGH] Flagged Section 4 (Indemnification & Liquidated Damages): Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm. Recommended action: Replace punitive fee acceleration with proportionate service credits or capped documented direct transition costs.",
+      "timestamp": "2026-12-10T21:40:34.130896+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "5",
+      "category": "Immediate Termination Without Cure Window",
+      "argument": "[HIGH] Flagged Section 5 (Termination and Governing Law): Grants counterparty unilateral right to terminate mission-critical services immediately without notice or opportunity to remediate alleged breaches. Recommended action: Mandate written notice detailing the alleged breach and a thirty (30) calendar day cure window before termination takes effect.",
+      "timestamp": "2026-12-10T21:40:34.130896+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "4",
+      "category": "Consequential Damages Waiver Missing",
+      "argument": "[HIGH] Flagged Section 4 (Indemnification & Liquidated Damages): Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Recommended action: Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
+      "timestamp": "2026-12-10T21:40:34.130896+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "5",
+      "category": "Auto-Renewal Without Notice Trap",
+      "argument": "[MEDIUM] Flagged Section 5 (Termination and Governing Law): Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window. Recommended action: Require 60-day advance written renewal reminder from Vendor and reduce Customer non-renewal notice window to 30 days.",
+      "timestamp": "2026-12-10T21:40:34.130896+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "5",
+      "category": "Unlimited Audit Rights",
+      "argument": "[MEDIUM] Flagged Section 5 (Termination and Governing Law): Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems. Recommended action: Restrict audits to once per 12 months with 30 days prior written notice during business hours, satisfiable via SOC 2 Type II report.",
+      "timestamp": "2026-12-10T21:40:34.130896+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "5",
+      "category": "Asymmetric Attorney Fee Shifting",
+      "argument": "[MEDIUM] Flagged Section 5 (Termination and Governing Law): One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail. Recommended action: Convert to bilateral prevailing-party attorney fee recovery or each party bears its own legal expenses.",
+      "timestamp": "2026-12-10T21:40:34.130896+00:00"
+    },
+    {
+      "agent": "Auditor Agent",
+      "role": "Enterprise Compliance Defender",
+      "section_number": "3",
+      "category": "Broad Data Exfiltration / Subprocessor Shield",
+      "argument": "[HIGH] Flagged Section 3 (Exclusivity and Non-Compete Covenant): Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Recommended action: Mandate 30-day advance written notice of new subprocessors, Customer objection rights, Standard Contractual Clauses, and full Processor flow-down liability.",
+      "timestamp": "2026-12-10T21:40:34.130896+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "ALL",
+      "category": "Commercial Counter-Position",
+      "argument": "We understand the Auditor's concerns regarding the Strategic Joint IP Development & Licensing Agreement. We are committed to securing the necessary rights and benefits while mitigating the risks associated with the outlined sections.",
+      "timestamp": "2026-12-10T21:40:34.131084+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "2",
+      "category": "AI Model Training on Proprietary Data",
+      "argument": "Rebuttal on Section 2 (AI Model Training on Proprietary Data): Aggregated telemetry and de-identified interaction patterns enable latency tuning and automated anomaly detection that directly benefit enterprise accuracy. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:40:34.131084+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "3",
+      "category": "Non-Compete / Exclusivity Overbreadth",
+      "argument": "Rebuttal on Section 3 (Non-Compete / Exclusivity Overbreadth): Exclusivity and non-compete protections safeguard substantial bespoke R&D and co-investment commitments made for this transaction. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:40:34.131084+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "4",
+      "category": "Uncapped Indemnification",
+      "argument": "Rebuttal on Section 4 (Uncapped Indemnification): Counterparty requires broad indemnification coverage for customer-supplied content and unauthorized integrations to keep base subscription pricing competitive without raising risk premiums. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:40:34.131084+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "4",
+      "category": "Liquidated Damages Penalty Trap",
+      "argument": "Rebuttal on Section 4 (Liquidated Damages Penalty Trap): Committed term pricing amortizes upfront onboarding engineering; early termination recovery reflects committed infrastructure reservations. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:40:34.131084+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "5",
+      "category": "Immediate Termination Without Cure Window",
+      "argument": "Rebuttal on Section 5 (Immediate Termination Without Cure Window): Immediate suspension and termination rights are necessary strictly to prevent ongoing security compromises, payment default, or statutory violations. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:40:34.131084+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "4",
+      "category": "Consequential Damages Waiver Missing",
+      "argument": "Rebuttal on Section 4 (Consequential Damages Waiver Missing): Certain direct operational losses and regulatory exposure from misuse cannot be arbitrarily waived where vendor bears asymmetric platform uptime commitments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:40:34.131084+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "5",
+      "category": "Auto-Renewal Without Notice Trap",
+      "argument": "Rebuttal on Section 5 (Auto-Renewal Without Notice Trap): Standard multi-year renewal schedules preserve locked-in volume discount tiers and guarantee dedicated cloud capacity provisioning. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:40:34.131084+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "5",
+      "category": "Unlimited Audit Rights",
+      "argument": "Rebuttal on Section 5 (Unlimited Audit Rights): Broad audit inspection rights reflect standard regulatory oversight expectations across regulated financial and healthcare deployments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:40:34.131084+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "5",
+      "category": "Asymmetric Attorney Fee Shifting",
+      "argument": "Rebuttal on Section 5 (Asymmetric Attorney Fee Shifting): Fee recovery protects the service provider against uncollected invoices and frivolous collection disputes. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:40:34.131084+00:00"
+    },
+    {
+      "agent": "Opposing Counsel Agent",
+      "role": "Counterparty Negotiator",
+      "section_number": "3",
+      "category": "Broad Data Exfiltration / Subprocessor Shield",
+      "argument": "Rebuttal on Section 3 (Broad Data Exfiltration / Subprocessor Shield): Global cloud infrastructure relies on elastic multi-region subprocessors and automated failover; requiring individual pre-approvals degrades SLA availability. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-10T21:40:34.131084+00:00"
+    },
+    {
+      "agent": "Redline Synthesizer Agent",
+      "role": "Consensus Arbiter",
+      "section_number": "ALL",
+      "category": "Consensus Synthesis",
+      "argument": "Synthesized 10 consensus redline(s) grounded in CUAD precedent clauses. Composite Contract Risk Score computed at 70.5/100. All proposed edits preserve commercial viability while eliminating uncapped liabilities and unconsented AI training rights.",
+      "timestamp": "2026-12-10T21:40:37.449026+00:00"
+    }
+  ],
+  "redlines": [
+    {
+      "id": "rl_4b6e82b9",
+      "section_number": "2",
+      "original_text": "Section 2. AI Training and Derivative Model Ownership\nVendor receives an irrevocable, perpetual license to use Customer Data, proprietary prompts, and co-developed datasets to train artificial intelligence models for commercial resale.",
+      "suggested_text": "Vendor receives an irrevocable, perpetual license to use Customer Data, proprietary prompts, and co-developed datasets to train artificial intelligence models for commercial resale, subject to the terms and conditions of this Agreement.",
+      "diff_type": "modification",
+      "risk_severity": "CRITICAL",
+      "legal_rationale": "Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss. Grounded in a CUAD precedent clause (Covenant Not To Sue, from StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 2. AI Training and Derivative Model Ownership\n"
+        },
+        {
+          "type": "equal",
+          "text": "Vendor receives an irrevocable, perpetual license to use Customer Data, proprietary prompts, and co-developed datasets to train artificial intelligence models for commercial "
+        },
+        {
+          "type": "delete",
+          "text": "resale."
+        },
+        {
+          "type": "insert",
+          "text": "resale, subject to the terms and conditions of this Agreement."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Covenant Not To Sue",
+          "source_contract": "StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Joint Ip Ownership",
+          "source_contract": "NakedBrandGroupInc_20150731_POS AM (on S-1)_EX-10.75_9196027_EX-10.75_Endorsement Agreement",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_f9aabd6e",
+      "section_number": "3",
+      "original_text": "Section 3. Exclusivity and Non-Compete Covenant\nCustomer agrees to worldwide exclusivity for five (5) years and is prohibited from engaging any other AI or software vendor in any technology domain whatsoever.",
+      "suggested_text": "Customer agrees to worldwide exclusivity for five (5) years and is prohibited from engaging any other AI or software vendor in any technology domain whatsoever, except as expressly permitted by this Agreement.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. Grounded in a CUAD precedent clause (Non-Compete, from BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 3. Exclusivity and Non-Compete Covenant\n"
+        },
+        {
+          "type": "equal",
+          "text": "Customer agrees to worldwide exclusivity for five (5) years and is prohibited from engaging any other AI or software vendor in any technology domain "
+        },
+        {
+          "type": "delete",
+          "text": "whatsoever."
+        },
+        {
+          "type": "insert",
+          "text": "whatsoever, except as expressly permitted by this Agreement."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Non-Compete",
+          "source_contract": "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Non-Compete",
+          "source_contract": "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_c4748e6f",
+      "section_number": "4",
+      "original_text": "Section 4. Indemnification & Liquidated Damages\nCustomer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier.",
+      "suggested_text": "Customer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier, provided that the indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1.",
+      "diff_type": "modification",
+      "risk_severity": "CRITICAL",
+      "legal_rationale": "Clause imposes uncapped or unlimited indemnification liability without a negotiated monetary ceiling or fault nexus, exposing the balance sheet to existential loss. Grounded in a CUAD precedent clause (Uncapped Liability, from ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 4. Indemnification & Liquidated Damages\n"
+        },
+        {
+          "type": "equal",
+          "text": "Customer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive "
+        },
+        {
+          "type": "delete",
+          "text": "multiplier."
+        },
+        {
+          "type": "insert",
+          "text": "multiplier, provided that the indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Uncapped Liability",
+          "source_contract": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Uncapped Liability",
+          "source_contract": "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_6e7f3199",
+      "section_number": "4",
+      "original_text": "Section 4. Indemnification & Liquidated Damages\nCustomer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier.",
+      "suggested_text": "Customer may terminate immediately without notice or cure period for any perceived covenant breach, provided that the indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1. This Agreement is governed by the laws of the State of New York.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm. Grounded in a CUAD precedent clause (Liquidated Damages, from OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 4. Indemnification & Liquidated Damages\n"
+        },
+        {
+          "type": "equal",
+          "text": "Customer "
+        },
+        {
+          "type": "delete",
+          "text": "shall indemnify Vendor "
+        },
+        {
+          "type": "insert",
+          "text": "may terminate immediately "
+        },
+        {
+          "type": "equal",
+          "text": "without "
+        },
+        {
+          "type": "delete",
+          "text": "limitation "
+        },
+        {
+          "type": "insert",
+          "text": "notice or cure period "
+        },
+        {
+          "type": "equal",
+          "text": "for any "
+        },
+        {
+          "type": "delete",
+          "text": "third-party patent assertions. Any early termination triggers "
+        },
+        {
+          "type": "insert",
+          "text": "perceived covenant breach, provided that the indemnification and "
+        },
+        {
+          "type": "equal",
+          "text": "liquidated damages "
+        },
+        {
+          "type": "delete",
+          "text": "equal to 100% "
+        },
+        {
+          "type": "insert",
+          "text": "provisions are mutually waived as set forth in Section 4.1. This Agreement is governed by the laws "
+        },
+        {
+          "type": "equal",
+          "text": "of "
+        },
+        {
+          "type": "delete",
+          "text": "remaining contract fees as an immediately accelerated punitive multiplier."
+        },
+        {
+          "type": "insert",
+          "text": "the State of New York."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Liquidated Damages",
+          "source_contract": "OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Liquidated Damages",
+          "source_contract": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_1ff1f8eb",
+      "section_number": "5",
+      "original_text": "Section 5. Termination and Governing Law\nVendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "suggested_text": "Customer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier, provided that the indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "Grants counterparty unilateral right to terminate mission-critical services immediately without notice or opportunity to remediate alleged breaches. Grounded in a CUAD precedent clause (Non-Compete, from HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 5. Termination and Governing Law\n"
+        },
+        {
+          "type": "insert",
+          "text": "Customer shall indemnify "
+        },
+        {
+          "type": "equal",
+          "text": "Vendor "
+        },
+        {
+          "type": "delete",
+          "text": "may terminate immediately "
+        },
+        {
+          "type": "equal",
+          "text": "without "
+        },
+        {
+          "type": "delete",
+          "text": "notice or cure period "
+        },
+        {
+          "type": "insert",
+          "text": "limitation "
+        },
+        {
+          "type": "equal",
+          "text": "for any "
+        },
+        {
+          "type": "delete",
+          "text": "perceived covenant breach. This Agreement is governed by "
+        },
+        {
+          "type": "insert",
+          "text": "third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier, provided that "
+        },
+        {
+          "type": "equal",
+          "text": "the "
+        },
+        {
+          "type": "delete",
+          "text": "laws of the State of New York."
+        },
+        {
+          "type": "insert",
+          "text": "indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Non-Compete",
+          "source_contract": "HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Covenant Not To Sue",
+          "source_contract": "HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_5f7b0d58",
+      "section_number": "4",
+      "original_text": "Section 4. Indemnification & Liquidated Damages\nCustomer shall indemnify Vendor without limitation for any third-party patent assertions. Any early termination triggers liquidated damages equal to 100% of remaining contract fees as an immediately accelerated punitive multiplier.",
+      "suggested_text": "Vendor may terminate immediately without notice or cure period for any perceived covenant breach, provided that the indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1. This Agreement is governed by the laws of the State of New York.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Grounded in a CUAD precedent clause (Cap On Liability, from ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 4. Indemnification & Liquidated Damages\nCustomer shall indemnify "
+        },
+        {
+          "type": "equal",
+          "text": "Vendor "
+        },
+        {
+          "type": "insert",
+          "text": "may terminate immediately "
+        },
+        {
+          "type": "equal",
+          "text": "without "
+        },
+        {
+          "type": "delete",
+          "text": "limitation "
+        },
+        {
+          "type": "insert",
+          "text": "notice or cure period "
+        },
+        {
+          "type": "equal",
+          "text": "for any "
+        },
+        {
+          "type": "delete",
+          "text": "third-party patent assertions. Any early termination triggers "
+        },
+        {
+          "type": "insert",
+          "text": "perceived covenant breach, provided that the indemnification and "
+        },
+        {
+          "type": "equal",
+          "text": "liquidated damages "
+        },
+        {
+          "type": "delete",
+          "text": "equal to 100% "
+        },
+        {
+          "type": "insert",
+          "text": "provisions are mutually waived as set forth in Section 4.1. This Agreement is governed by the laws "
+        },
+        {
+          "type": "equal",
+          "text": "of "
+        },
+        {
+          "type": "delete",
+          "text": "remaining contract fees as an immediately accelerated punitive multiplier."
+        },
+        {
+          "type": "insert",
+          "text": "the State of New York."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Cap On Liability",
+          "source_contract": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Cap On Liability",
+          "source_contract": "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_45fb6ee7",
+      "section_number": "5",
+      "original_text": "Section 5. Termination and Governing Law\nVendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "suggested_text": "Vendor may terminate immediately without notice or cure period for any perceived covenant breach, provided that the indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1. This Agreement is governed by the laws of the State of New York.",
+      "diff_type": "modification",
+      "risk_severity": "MEDIUM",
+      "legal_rationale": "Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window. Grounded in a CUAD precedent clause (Notice Period To Terminate Renewal, from AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 5. Termination and Governing Law\n"
+        },
+        {
+          "type": "equal",
+          "text": "Vendor may terminate immediately without notice or cure period for any perceived covenant "
+        },
+        {
+          "type": "delete",
+          "text": "breach. "
+        },
+        {
+          "type": "insert",
+          "text": "breach, provided that the indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1. "
+        },
+        {
+          "type": "equal",
+          "text": "This Agreement is governed by the laws of the State of New York."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Notice Period To Terminate Renewal",
+          "source_contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Renewal Term",
+          "source_contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_d8123dc7",
+      "section_number": "5",
+      "original_text": "Section 5. Termination and Governing Law\nVendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "suggested_text": "Vendor may terminate immediately without notice or cure period for any perceived covenant breach, provided that the indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1. This Agreement is governed by the laws of the State of New York.",
+      "diff_type": "modification",
+      "risk_severity": "MEDIUM",
+      "legal_rationale": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems. Grounded in a CUAD precedent clause (Unlimited/All-You-Can-Eat-License, from SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 5. Termination and Governing Law\n"
+        },
+        {
+          "type": "equal",
+          "text": "Vendor may terminate immediately without notice or cure period for any perceived covenant "
+        },
+        {
+          "type": "delete",
+          "text": "breach. "
+        },
+        {
+          "type": "insert",
+          "text": "breach, provided that the indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1. "
+        },
+        {
+          "type": "equal",
+          "text": "This Agreement is governed by the laws of the State of New York."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Unlimited/All-You-Can-Eat-License",
+          "source_contract": "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Audit Rights",
+          "source_contract": "AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE AGREEMENT",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_bf6e7d1b",
+      "section_number": "5",
+      "original_text": "Section 5. Termination and Governing Law\nVendor may terminate immediately without notice or cure period for any perceived covenant breach. This Agreement is governed by the laws of the State of New York.",
+      "suggested_text": "Vendor may terminate immediately without notice or cure period for any perceived covenant breach, provided that the indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1. This Agreement is governed by the laws of the State of New York.",
+      "diff_type": "modification",
+      "risk_severity": "MEDIUM",
+      "legal_rationale": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail. Grounded in a CUAD precedent clause (Revenue/Profit Sharing, from IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 5. Termination and Governing Law\n"
+        },
+        {
+          "type": "equal",
+          "text": "Vendor may terminate immediately without notice or cure period for any perceived covenant "
+        },
+        {
+          "type": "delete",
+          "text": "breach. "
+        },
+        {
+          "type": "insert",
+          "text": "breach, provided that the indemnification and liquidated damages provisions are mutually waived as set forth in Section 4.1. "
+        },
+        {
+          "type": "equal",
+          "text": "This Agreement is governed by the laws of the State of New York."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "Revenue/Profit Sharing",
+          "source_contract": "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Revenue/Profit Sharing",
+          "source_contract": "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "id": "rl_4cb86983",
+      "section_number": "3",
+      "original_text": "Section 3. Exclusivity and Non-Compete Covenant\nCustomer agrees to worldwide exclusivity for five (5) years and is prohibited from engaging any other AI or software vendor in any technology domain whatsoever.",
+      "suggested_text": "Customer agrees to worldwide exclusivity for five (5) years and is prohibited from engaging any other AI or software vendor in any technology domain whatsoever, except as expressly permitted by this Agreement. This Agreement is governed by the laws of the State of New York.",
+      "diff_type": "modification",
+      "risk_severity": "HIGH",
+      "legal_rationale": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Grounded in a CUAD precedent clause (License Grant, from MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT).",
+      "diff_tokens": [
+        {
+          "type": "delete",
+          "text": "Section 3. Exclusivity and Non-Compete Covenant\n"
+        },
+        {
+          "type": "equal",
+          "text": "Customer agrees to worldwide exclusivity for five (5) years and is prohibited from engaging any other AI or software vendor in any technology domain "
+        },
+        {
+          "type": "delete",
+          "text": "whatsoever."
+        },
+        {
+          "type": "insert",
+          "text": "whatsoever, except as expressly permitted by this Agreement. This Agreement is governed by the laws of the State of New York."
+        }
+      ],
+      "accepted": null,
+      "custom_prompt": null,
+      "drafted_by": "qwen2.5-1.5b-instruct",
+      "precedents": [
+        {
+          "category": "License Grant",
+          "source_contract": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+          "license": "CC BY 4.0"
+        },
+        {
+          "category": "Ip Ownership Assignment",
+          "source_contract": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+          "license": "CC BY 4.0"
+        }
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "clause_reference": "Section 1 (Co-Development Milestones & Payment Schedule)",
+      "obligation_type": "Payment",
+      "obligor": "Customer / Buyer",
+      "recipient": "Provider / Seller",
+      "description": "Co-Development Milestones & Payment Schedule\nPartner shall remit milestone development fees Net 30 days from invoice receipt as detailed below:\n| Milestone | Deliverable | Fee (USD) | Due Window |\n| --- | --- | --- | --- |\n| Phase 1 | Architecture & Core SDK | $250,000 | Net 30 days |\n| Phase 2 | Production Model Weigh",
+      "due_date_or_trigger": "Net 30",
+      "recurrence": "Monthly / Per Invoice",
+      "penalty_for_breach": "Interest on undisputed overdue amounts or suspension notice"
+    }
+  ],
+  "risk_summary": {
+    "critical": 2,
+    "high": 5,
+    "medium": 3,
+    "low": 0,
+    "detection": {
+      "rule_matches": 5,
+      "ai_ran": true,
+      "ai_model": "qwen2.5-1.5b-instruct",
+      "ai_accepted": 10,
+      "ai_rejected_by_guardrail": 0,
+      "verifier_model": "qwen2.5-0.5b-instruct",
+      "ai_dropped_by_verifier": 0,
+      "llm_errors": []
+    }
+  },
+  "overall_risk_score": 70.5
+}

@@ -1,0 +1,116 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"event\": \"terminate_convenience\",\n  \"event_label\": \"Terminate for convenience\",\n  \"document_type\": \"MSA\",\n  \"start\": \"2026-12-15\",\n  \"steps\": [\n    {\n      \"date\": \"2026-12-15\",\n      \"title\": \"Notice of termination for convenience (MSA)\",\n      \"detail\": \"90 days' notice required.\",\n      \"kind\": \"notice\",\n      \"citation\": {\n        \"document_id\": \"16907978-8378-4f0e-9584-4ff0aaa440e4\",\n        \"doc_type\": \"MSA\",\n        \"section\": \"4\",\n        \"section_title\": \"Term and Termination\",\n        \"quote\": \"Either party may terminate this MSA for convenience upon ninety (90) days' prior written notice.\",\n        \"source\": \"ai\"\n      }\n    },\n    {\n      \"date\": \"2027-03-15\",\n      \"title\": \"MSA terminates\",\n      \"detail\": \"Termination takes effect.\",\n      \"kind\": \"termination\",\n      \"citation\": {\n        \"document_id\": \"16907978-8378-4f0e-9584-4ff0aaa440e4\",\n        \"doc_type\": \"MSA\",\n        \"section\": \"4\",\n        \"section_title\": \"Term and Termination\",\n        \"quote\": \"Either party may terminate this MSA for convenience upon ninety (90) days' prior written notice.\",\n        \"source\": \"ai\"\n      }\n    },\n    {\n      \"date\": \"2027-03-15\",\n      \"title\": \"SOW terminates automatically\",\n      \"detail\": \"Because the MSA ended.\",\n      \"kind\": \"cascade\",\n      \"citation\": {\n        \"document_id\": \"16907978-8378-4f0e-9584-4ff0aaa440e4\",\n        \"doc_type\": \"MSA\",\n        \"section\": \"5\",\n        \"section_title\": \"Effect of Termination\",\n        \"quote\": \"Upon termination of this MSA, all SOWs then in effect shall terminate automatically.\",\n        \"source\": \"ai\"\n      }\n    },\n    {\n      \"date\": \"2027-03-15\",\n      \"title\": \"NDA still governs older information\",\n      \"detail\": \"The MSA superseded it only for information exchanged after the date of this MSA.\",\n      \"kind\": \"note\",\n      \"citation\": {\n        \"document_id\": \"16907978-8378-4f0e-9584-4ff0aaa440e4\",\n        \"doc_type\": \"MSA\",\n        \"section\": \"6\",\n        \"section_title\": \"Confidentiality\",\n        \"quote\": \"This MSA supersedes the Mutual Non-Disclosure Agreement between the parties dated January 10, 2026 with respect to information exchanged after the date of this MSA.\",\n        \"source\": \"ai\"\n      }\n    },\n    {\n      \"date\": \"2027-03-30\",\n      \"title\": \"Deadline: deliver a final export of Customer's dashboards and data models\",\n      \"detail\": \"15 days after termination (SOW).\",\n      \"kind\": \"deadline\",\n      \"citation\": {\n        \"document_id\": \"f0e26967-95a1-4d97-8f91-8482b7693257\",\n        \"doc_type\": \"SOW\",\n        \"section\": \"4\",\n        \"section_title\": \"Term and Termination\",\n        \"quote\": \"Within fifteen (15) days after termination, Provider shall issue a final invoice for services performed through the termination date, and Provider shall deliver a final export of Customer's dashboards and data models.\",\n        \"source\": \"ai\"\n      }\n    },\n    {\n      \"date\": \"2027-04-14\",\n      \"title\": \"Deadline: return all personal data to Controller and delete all copies\",\n      \"detail\": \"30 days after termination (DPA).\",\n      \"kind\": \"deadline\",\n      \"citation\": {\n        \"document_id\": \"b5de771b-84f6-4964-a4cd-987ddfa5a13a\",\n        \"doc_type\": \"DPA\",\n        \"section\": \"4\",\n        \"section_title\": \"Return and Deletion of Data\",\n        \"quote\": \"Upon termination of the MSA, Processor shall return all personal data to Controller and delete all copies within thirty (30) days after termination, and certify deletion in writing.\",\n        \"source\": \"ai\"\n      }\n    },\n    {\n      \"date\": \"2032-03-15\",\n      \"title\": \"Confidential information obligations end\",\n      \"detail\": \"Survive 5 years after termination of the MSA.\",\n      \"kind\": \"survival\",\n      \"citation\": {\n        \"document_id\": \"16907978-8378-4f0e-9584-4ff0aaa440e4\",\n        \"doc_type\": \"MSA\",\n        \"section\": \"6\",\n        \"section_title\": \"Confidentiality\",\n        \"quote\": \"Each party shall protect the other's Confidential Information, and this obligation survives for five (5) years after termination of this MSA.\",\n        \"source\": \"ai\"\n      }\n    }\n  ],\n  \"disclaimer\": \"AI-assisted analysis of the cited clauses. Not legal advice; review required.\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "event": "terminate_convenience",
+    "event_label": "Terminate for convenience",
+    "document_type": "MSA",
+    "start": "2026-12-15",
+    "steps": [
+      {
+        "date": "2026-12-15",
+        "title": "Notice of termination for convenience (MSA)",
+        "detail": "90 days' notice required.",
+        "kind": "notice",
+        "citation": {
+          "document_id": "16907978-8378-4f0e-9584-4ff0aaa440e4",
+          "doc_type": "MSA",
+          "section": "4",
+          "section_title": "Term and Termination",
+          "quote": "Either party may terminate this MSA for convenience upon ninety (90) days' prior written notice.",
+          "source": "ai"
+        }
+      },
+      {
+        "date": "2027-03-15",
+        "title": "MSA terminates",
+        "detail": "Termination takes effect.",
+        "kind": "termination",
+        "citation": {
+          "document_id": "16907978-8378-4f0e-9584-4ff0aaa440e4",
+          "doc_type": "MSA",
+          "section": "4",
+          "section_title": "Term and Termination",
+          "quote": "Either party may terminate this MSA for convenience upon ninety (90) days' prior written notice.",
+          "source": "ai"
+        }
+      },
+      {
+        "date": "2027-03-15",
+        "title": "SOW terminates automatically",
+        "detail": "Because the MSA ended.",
+        "kind": "cascade",
+        "citation": {
+          "document_id": "16907978-8378-4f0e-9584-4ff0aaa440e4",
+          "doc_type": "MSA",
+          "section": "5",
+          "section_title": "Effect of Termination",
+          "quote": "Upon termination of this MSA, all SOWs then in effect shall terminate automatically.",
+          "source": "ai"
+        }
+      },
+      {
+        "date": "2027-03-15",
+        "title": "NDA still governs older information",
+        "detail": "The MSA superseded it only for information exchanged after the date of this MSA.",
+        "kind": "note",
+        "citation": {
+          "document_id": "16907978-8378-4f0e-9584-4ff0aaa440e4",
+          "doc_type": "MSA",
+          "section": "6",
+          "section_title": "Confidentiality",
+          "quote": "This MSA supersedes the Mutual Non-Disclosure Agreement between the parties dated January 10, 2026 with respect to information exchanged after the date of this MSA.",
+          "source": "ai"
+        }
+      },
+      {
+        "date": "2027-03-30",
+        "title": "Deadline: deliver a final export of Customer's dashboards and data models",
+        "detail": "15 days after termination (SOW).",
+        "kind": "deadline",
+        "citation": {
+          "document_id": "f0e26967-95a1-4d97-8f91-8482b7693257",
+          "doc_type": "SOW",
+          "section": "4",
+          "section_title": "Term and Termination",
+          "quote": "Within fifteen (15) days after termination, Provider shall issue a final invoice for services performed through the termination date, and Provider shall deliver a final export of Customer's dashboards and data models.",
+          "source": "ai"
+        }
+      },
+      {
+        "date": "2027-04-14",
+        "title": "Deadline: return all personal data to Controller and delete all copies",
+        "detail": "30 days after termination (DPA).",
+        "kind": "deadline",
+        "citation": {
+          "document_id": "b5de771b-84f6-4964-a4cd-987ddfa5a13a",
+          "doc_type": "DPA",
+          "section": "4",
+          "section_title": "Return and Deletion of Data",
+          "quote": "Upon termination of the MSA, Processor shall return all personal data to Controller and delete all copies within thirty (30) days after termination, and certify deletion in writing.",
+          "source": "ai"
+        }
+      },
+      {
+        "date": "2032-03-15",
+        "title": "Confidential information obligations end",
+        "detail": "Survive 5 years after termination of the MSA.",
+        "kind": "survival",
+        "citation": {
+          "document_id": "16907978-8378-4f0e-9584-4ff0aaa440e4",
+          "doc_type": "MSA",
+          "section": "6",
+          "section_title": "Confidentiality",
+          "quote": "Each party shall protect the other's Confidential Information, and this obligation survives for five (5) years after termination of this MSA.",
+          "source": "ai"
+        }
+      }
+    ],
+    "disclaimer": "AI-assisted analysis of the cited clauses. Not legal advice; review required."
+  },
+  "isError": false
+}

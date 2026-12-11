@@ -18,3 +18,4 @@ asyncpg>=0.30.0
 pgvector>=0.3.6
 numpy>=1.26
 wordllama>=0.4.0
+mcp>=2.3,<3
