@@ -67,28 +67,6 @@
       "consensus_replacement": "Any non-competition or exclusivity restriction hereunder shall apply solely to directly competing product offerings within the defined commercial vertical for a period not to exceed twenty-four (24) months from Closing, and shall not restrict independent internal development or existing passive investments."
     },
     {
-      "id": "risk_f3115cee",
-      "category": "AI Model Training on Proprietary Data",
-      "severity": "CRITICAL",
-      "score": 95,
-      "section_number": "2",
-      "section_title": "Uncapped Indemnification and Remedies",
-      "matched_excerpt": "Section 2. Uncapped Indemnification and Remedies\nSeller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded.",
-      "evidence_quote": "Seller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded.",
-      "ai_explanation": "Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding verified by qwen2.5-0.5b-instruct",
-      "verification": {
-        "model": "qwen2.5-0.5b-instruct",
-        "reason": "AI Model Training on Proprietary Data"
-      },
-      "legal_rationale": "Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss.",
-      "suggested_mitigation": "Explicitly prohibit using Customer Data, prompts, or outputs to train, fine-tune, or evaluate any generalized or third-party AI/ML models.",
-      "consensus_replacement": "Customer retains all right, title, and interest in and to Customer Data, prompts, and outputs. Provider is strictly prohibited from using, retaining, or processing Customer Data or Confidential Information to train, fine-tune, validate, or improve any generalized or third-party artificial intelligence or machine learning models."
-    },
-    {
       "id": "risk_698c446b",
       "category": "Auto-Renewal Without Notice Trap",
       "severity": "MEDIUM",
@@ -190,7 +168,7 @@
       "role": "Enterprise Compliance Defender",
       "section_number": "ALL",
       "category": "Portfolio Risk Sweep",
-      "argument": "TechNova Asset & IP Acquisition Agreement (M&A) is subject to critical risks outlined in Sections 2, 3, 5, and 4, which expose the company to existential loss and potential antitrust or enforceability invalidation. These risks necessitate immediate remediation to protect against potential liabilities and ensure the integrity of the agreement.",
+      "argument": "The uncapped indemnification in Section 2 is the most severe exposure. Review the worldwide non-compete in Section 3 and the one-sided attorney fee provision in Section 4.",
       "timestamp": "2026-12-10T21:33:03.572167+00:00"
     },
     {
@@ -215,14 +193,6 @@
       "section_number": "3",
       "category": "Non-Compete / Exclusivity Overbreadth",
       "argument": "[HIGH] Flagged Section 3 (Non-Compete and Perpetual Exclusivity): Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. Recommended action: Narrow restrictive covenant to directly competing commercial lines for a maximum duration of twenty-four (24) months within agreed territories.",
-      "timestamp": "2026-12-10T21:33:03.572167+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "2",
-      "category": "AI Model Training on Proprietary Data",
-      "argument": "[CRITICAL] Flagged Section 2 (Uncapped Indemnification and Remedies): Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss. Recommended action: Explicitly prohibit using Customer Data, prompts, or outputs to train, fine-tune, or evaluate any generalized or third-party AI/ML models.",
       "timestamp": "2026-12-10T21:33:03.572167+00:00"
     },
     {
@@ -270,7 +240,7 @@
       "role": "Counterparty Negotiator",
       "section_number": "ALL",
       "category": "Commercial Counter-Position",
-      "argument": "We advocate for a structured, comprehensive M&A agreement that addresses all concerns, including the AI model training on proprietary data, non-compete and exclusivity clauses, and the liquidated damages penalty trap. By aligning with your vision, we can ensure a fair and balanced transaction that benefits both parties.",
+      "argument": "We propose keeping indemnity and non-compete protections, with room to negotiate the liability cap and the scope of the non-compete.",
       "timestamp": "2026-12-10T21:33:03.572225+00:00"
     },
     {
@@ -295,14 +265,6 @@
       "section_number": "3",
       "category": "Non-Compete / Exclusivity Overbreadth",
       "argument": "Rebuttal on Section 3 (Non-Compete / Exclusivity Overbreadth): Exclusivity and non-compete protections safeguard substantial bespoke R&D and co-investment commitments made for this transaction. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:33:03.572225+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "2",
-      "category": "AI Model Training on Proprietary Data",
-      "argument": "Rebuttal on Section 2 (AI Model Training on Proprietary Data): Aggregated telemetry and de-identified interaction patterns enable latency tuning and automated anomaly detection that directly benefit enterprise accuracy. Counterparty will compromise only if mutual procedural safeguards are preserved.",
       "timestamp": "2026-12-10T21:33:03.572225+00:00"
     },
     {
@@ -350,7 +312,7 @@
       "role": "Consensus Arbiter",
       "section_number": "ALL",
       "category": "Consensus Synthesis",
-      "argument": "Synthesized 9 consensus redline(s) grounded in CUAD precedent clauses. Composite Contract Risk Score computed at 70.6/100. All proposed edits preserve commercial viability while eliminating uncapped liabilities and unconsented AI training rights.",
+      "argument": "Synthesized 8 consensus redline(s) grounded in CUAD precedent clauses. Composite Contract Risk Score computed at 67.5/100.",
       "timestamp": "2026-12-10T21:33:06.746930+00:00"
     }
   ],
@@ -517,40 +479,6 @@
         {
           "category": "Non-Compete",
           "source_contract": "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_03aaac46",
-      "section_number": "2",
-      "original_text": "Section 2. Uncapped Indemnification and Remedies\nSeller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded.",
-      "suggested_text": "Seller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded.",
-      "diff_type": "modification",
-      "risk_severity": "CRITICAL",
-      "legal_rationale": "Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss. Grounded in a CUAD precedent clause (Covenant Not To Sue, from StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 2. Uncapped Indemnification and Remedies\n"
-        },
-        {
-          "type": "equal",
-          "text": "Seller shall indemnify, defend, and hold harmless Buyer and its affiliates from and against all claims whatsoever arising from pre-closing operations, intellectual property title, or third-party assertions, without limitation or monetary cap, regardless of any cap elsewhere in this Agreement. Consequential and indirect damages shall be recoverable in full and are not excluded."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Covenant Not To Sue",
-          "source_contract": "StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Joint Ip Ownership",
-          "source_contract": "NakedBrandGroupInc_20150731_POS AM (on S-1)_EX-10.75_9196027_EX-10.75_Endorsement Agreement",
           "license": "CC BY 4.0"
         }
       ]
@@ -781,7 +709,7 @@
     }
   ],
   "risk_summary": {
-    "critical": 2,
+    "critical": 1,
     "high": 4,
     "medium": 3,
     "low": 0,
@@ -793,8 +721,9 @@
       "ai_rejected_by_guardrail": 0,
       "verifier_model": "qwen2.5-0.5b-instruct",
       "ai_dropped_by_verifier": 0,
-      "llm_errors": []
+      "llm_errors": [],
+      "ai_dropped_by_review": 1
     }
   },
-  "overall_risk_score": 70.6
+  "overall_risk_score": 67.5
 }

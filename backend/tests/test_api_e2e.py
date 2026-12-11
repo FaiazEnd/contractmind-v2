@@ -38,6 +38,20 @@ def test_saved_demo_analyses_are_used_without_live_calls(monkeypatch: pytest.Mon
             assert client.get(f"/api/v1/contracts/{detail['id']}").json() == detail
             samples[key] = detail
 
+        ai_training = "AI Model Training on Proprietary Data"
+        ma = samples["ma"]
+        ma_risks = ma["identified_risks"]
+        assert all(risk["category"] != ai_training for risk in ma_risks)
+        assert all("train external ai/ml" not in redline["legal_rationale"].lower() for redline in ma["redlines"])
+        assert all(
+            entry["category"] != ai_training and "training" not in entry["argument"].lower()
+            for entry in ma["debate_transcript"]
+        )
+        assert len(ma["redlines"]) == len(ma_risks)
+        assert ma["risk_summary"]["critical"] == sum(risk["severity"] == "CRITICAL" for risk in ma_risks)
+        assert ma["overall_risk_score"] == round(sum(risk["score"] for risk in ma_risks) / len(ma_risks), 1)
+        assert any(risk["category"] == ai_training for risk in samples["cloud_dpa"]["identified_risks"])
+
         sample = samples["msa"]
         redline_id = sample["redlines"][0]["id"]
         assert client.patch(
