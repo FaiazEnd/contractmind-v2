@@ -40,7 +40,8 @@ Keep **ContractMind v2.0 (JusticeSphere AI)** as the project name, **JusticeSphe
 | Other Links | Add the proof links below in this order. |
 
 - [Recorded Deal Map run with dates and source quotes](https://github.com/FaiazEnd/contractmind-v2/blob/labib-improvements/docs/evidence/mcp_conformance/inspector_simulate_deal_event.json)
-- [GitHub test run with 47 passing tests](https://github.com/FaiazEnd/contractmind-v2/actions/runs/48843889786)
+- [GitHub test run with 47 passing tests](https://github.com/FaiazEnd/contractmind-v2/actions/runs/48853634061)
+- [Updated master prompt and build steps](https://github.com/FaiazEnd/contractmind-v2/blob/784cc9a23b3e0a9d3a6a42fef49b853e795e4cdd/MASTER_PROMPT.md)
 - [Six refreshed Gemini demo runs and notes on later edits](https://github.com/FaiazEnd/contractmind-v2/commit/a76c99e)
 - [Code for the final-round improvements](https://github.com/FaiazEnd/contractmind-v2/tree/labib-improvements)
 - [Search test results](https://github.com/FaiazEnd/contractmind-v2/blob/labib-improvements/docs/RETRIEVAL_BENCHMARK.md)
@@ -120,7 +121,7 @@ Keep the box for building an MCP server selected. Enter one server and select **
 
 > We tested clause search on 799 queries across 102 held-out CUAD contracts. Recall@1 rose from 0.145 to 0.499 and Recall@5 from 0.332 to 0.773. In a separate Gemini risk test on 18 held-out CUAD contracts, precision was 0.862, recall was 0.848, and F1 was 0.855. GitHub Actions passed 47 backend tests on the improvement branch.
 
-[Search test](https://github.com/FaiazEnd/contractmind-v2/blob/labib-improvements/docs/RETRIEVAL_BENCHMARK.md) · [Risk test](https://github.com/FaiazEnd/contractmind-v2/blob/labib-improvements/docs/RISK_DETECTION_EVAL.md) · [GitHub test run](https://github.com/FaiazEnd/contractmind-v2/actions/runs/48843889786)
+[Search test](https://github.com/FaiazEnd/contractmind-v2/blob/labib-improvements/docs/RETRIEVAL_BENCHMARK.md) · [Risk test](https://github.com/FaiazEnd/contractmind-v2/blob/labib-improvements/docs/RISK_DETECTION_EVAL.md) · [GitHub test run](https://github.com/FaiazEnd/contractmind-v2/actions/runs/48853634061)
 
 ### Guardrails
 
@@ -272,7 +273,7 @@ Leave tunnel boxes and usage notes blank. The public demo is hosted on Vercel.
 
 ### Prompt Library entries
 
-Keep the current master prompt entry. If the form allows more entries, use these real examples from the app and their source links.
+Update the master prompt entry with the current build steps and checks. If the form allows more entries, use these real examples from the app and their source links. [Updated master prompt](https://github.com/FaiazEnd/contractmind-v2/blob/784cc9a23b3e0a9d3a6a42fef49b853e795e4cdd/MASTER_PROMPT.md)
 
 - **Auditor.** “You are a senior commercial contracts lawyer doing first-pass risk review. You are precise, cite verbatim evidence, and never invent text.” [Auditor prompt](https://github.com/FaiazEnd/contractmind-v2/blob/labib-improvements/backend/app/agents/clause_classifier.py)
 - **Verifier.** “You are an independent legal reviewer checking another model's work. Judge only whether the quoted clause, on its own, matches the risk category's definition.” [Verifier prompt](https://github.com/FaiazEnd/contractmind-v2/blob/labib-improvements/backend/app/agents/clause_classifier.py)
