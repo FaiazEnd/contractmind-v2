@@ -5,6 +5,9 @@
     "qwen2.5-0.5b-instruct",
     "qwen2.5-1.5b-instruct"
   ],
+  "reviewer_edits": [
+    "On December 11, 2026, Codex removed one unsupported AI-training finding and its redline, then updated the debate summary and risk score."
+  ],
   "identified_risks": [
     {
       "id": "risk_9285b3d5",

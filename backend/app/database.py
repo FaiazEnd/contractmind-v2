@@ -182,6 +182,7 @@ DEFAULT_PLAYBOOKS = [
 _ADDED_COLUMNS: list[tuple[str, str, str]] = [
     ("contracts", "owner_id", "VARCHAR(36)"),
     ("contracts", "saved_analysis_at", "VARCHAR(40)"),
+    ("contracts", "saved_analysis_provenance", "JSON"),
 ]
 
 

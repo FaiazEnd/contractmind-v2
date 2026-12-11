@@ -571,10 +571,22 @@
             Playbook: <span class="font-semibold text-ink-800" x-text="activeContract?.playbook_name"></span>
           </div>
           <template x-if="activeContract?.saved_analysis_at">
-            <p class="text-xs text-ink-500 mt-1">
-              Based on a saved analysis from
-              <time :datetime="activeContract.saved_analysis_at" x-text="new Date(activeContract.saved_analysis_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })"></time>
-            </p>
+            <div class="text-xs text-ink-500 mt-1">
+              <p>
+                Based on a saved analysis from
+                <time :datetime="activeContract.saved_analysis_at" x-text="new Date(activeContract.saved_analysis_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })"></time>
+              </p>
+              <template x-if="activeContract.saved_analysis_provenance">
+                <div>
+                  <p>Models used <span class="font-semibold text-ink-800" x-text="activeContract.saved_analysis_provenance.models.join(', ')"></span></p>
+                  <p x-show="activeContract.saved_analysis_provenance.reviewer_edits.length === 0">Snapshot saved as generated.</p>
+                  <template x-for="(edit, index) in activeContract.saved_analysis_provenance.reviewer_edits" :key="index">
+                    <p x-text="edit"></p>
+                  </template>
+                </div>
+              </template>
+              <p x-show="!activeContract.saved_analysis_provenance">Model and edit details are unavailable for this saved analysis.</p>
+            </div>
           </template>
         </div>
       </div>

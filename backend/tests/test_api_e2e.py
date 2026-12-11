@@ -15,6 +15,8 @@ if str(BACKEND_DIR) not in sys.path:
 
 from app.api.v1 import contracts
 from app.main import app
+from app.models.contract import Contract
+from app.services.demo_analysis import load_saved_analysis, saved_analysis_provenance
 from app.services.sample_contracts import SAMPLE_CONTRACTS
 
 
@@ -28,18 +30,25 @@ def test_saved_demo_analyses_are_used_without_live_calls(monkeypatch: pytest.Mon
         client.headers["Authorization"] = f"Bearer {token}"
 
         samples = {}
-        for key in SAMPLE_CONTRACTS:
+        for key, spec in SAMPLE_CONTRACTS.items():
             response = client.post(f"/api/v1/contracts/demo/{key}")
             assert response.status_code == 201
             detail = response.json()
             assert detail["status"] == "completed"
             assert detail["saved_analysis_at"]
             assert detail["risk_summary"]["detection"]["ai_ran"] is True
+            snapshot = load_saved_analysis(key, spec["text"])
+            assert snapshot is not None
+            assert detail["saved_analysis_provenance"] == {
+                "models": snapshot.models,
+                "reviewer_edits": snapshot.reviewer_edits,
+            }
             assert client.get(f"/api/v1/contracts/{detail['id']}").json() == detail
             samples[key] = detail
 
         ai_training = "AI Model Training on Proprietary Data"
         ma = samples["ma"]
+        assert "Codex removed one unsupported AI-training finding" in ma["saved_analysis_provenance"]["reviewer_edits"][0]
         ma_risks = ma["identified_risks"]
         assert all(risk["category"] != ai_training for risk in ma_risks)
         assert all("train external ai/ml" not in redline["legal_rationale"].lower() for redline in ma["redlines"])
@@ -66,6 +75,23 @@ def test_saved_demo_analyses_are_used_without_live_calls(monkeypatch: pytest.Mon
         assert copy["redlines"][0]["id"] != redline_id
         assert copy["redlines"][0]["accepted"] is None
         assert client.get("/api/v1/analysis/audit/summary").json()["total_runs"] == 0
+
+
+def test_legacy_saved_analysis_provenance_distinguishes_corrected_copies() -> None:
+    spec = SAMPLE_CONTRACTS["ma"]
+    snapshot = load_saved_analysis("ma", spec["text"])
+    assert snapshot is not None
+    contract = Contract(original_filename=spec["filename"], saved_analysis_at=snapshot.generated_at.isoformat())
+    assert saved_analysis_provenance(contract) == {"models": snapshot.models, "reviewer_edits": []}
+
+    contract.risk_summary = snapshot.risk_summary
+    assert saved_analysis_provenance(contract) == {
+        "models": snapshot.models,
+        "reviewer_edits": snapshot.reviewer_edits,
+    }
+
+    contract.saved_analysis_at = "2025-01-01T00:00:00+00:00"
+    assert saved_analysis_provenance(contract) is None
 
 
 def test_full_e2e_workflow() -> None:
@@ -222,6 +248,7 @@ def test_full_e2e_workflow() -> None:
         uploaded = r_upload.json()
         assert uploaded["status"] == "completed"
         assert uploaded["saved_analysis_at"] is None
+        assert uploaded["saved_analysis_provenance"] is None
 
         # 14. Audit Summary & Cleanup
         r_audit = client.get("/api/v1/analysis/audit/summary")
@@ -231,7 +258,9 @@ def test_full_e2e_workflow() -> None:
 
         r_trigger = client.post(f"/api/v1/analysis/{msa_id}/trigger")
         assert r_trigger.status_code == 200
-        assert client.get(f"/api/v1/contracts/{msa_id}").json()["saved_analysis_at"] is None
+        refreshed = client.get(f"/api/v1/contracts/{msa_id}").json()
+        assert refreshed["saved_analysis_at"] is None
+        assert refreshed["saved_analysis_provenance"] is None
 
         assert client.delete(f"/api/v1/contracts/{msa_id}").status_code == 200
         assert client.delete(f"/api/v1/contracts/{dpa_id}").status_code == 200
