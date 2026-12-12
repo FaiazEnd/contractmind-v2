@@ -53,6 +53,11 @@ class ContractSummaryResponse(BaseModel):
     updated_at: datetime
 
 
+class SavedAnalysisProvenance(BaseModel):
+    models: list[str]
+    reviewer_edits: list[str] = Field(default_factory=list)
+
+
 class ContractDetailResponse(BaseModel):
     id: str
     title: str
@@ -60,6 +65,7 @@ class ContractDetailResponse(BaseModel):
     status: str
     error_message: Optional[str] = None
     saved_analysis_at: Optional[datetime] = None
+    saved_analysis_provenance: SavedAnalysisProvenance | None = None
     raw_text: str
     playbook_name: str
     overall_risk_score: float

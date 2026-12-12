@@ -32,6 +32,9 @@ class Contract(Base):
     status: Mapped[str] = mapped_column(String(50), nullable=False, default="uploaded")
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     saved_analysis_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    saved_analysis_provenance: Mapped[dict[str, list[str]] | None] = mapped_column(
+        JSON(none_as_null=True), nullable=True
+    )
     raw_text: Mapped[str] = mapped_column(Text, nullable=False, default="")
     playbook_name: Mapped[str] = mapped_column(
         String(100), nullable=False, default="Standard Corporate Playbook"

@@ -29,7 +29,7 @@ from app.schemas.contract_schemas import (
     ContractDetailResponse,
     ContractSummaryResponse,
 )
-from app.services.demo_analysis import load_saved_analysis
+from app.services.demo_analysis import load_saved_analysis, saved_analysis_provenance
 from app.services.orchestrator import run_contract_analysis
 from app.services.pdf_processor import process_document_bytes, process_raw_text
 from app.services.rag_engine import rag_engine
@@ -62,6 +62,7 @@ def _to_detail(c: Contract) -> ContractDetailResponse:
         status=c.status,
         error_message=c.error_message,
         saved_analysis_at=c.saved_analysis_at,
+        saved_analysis_provenance=saved_analysis_provenance(c),
         raw_text=c.raw_text,
         playbook_name=c.playbook_name,
         overall_risk_score=c.overall_risk_score,

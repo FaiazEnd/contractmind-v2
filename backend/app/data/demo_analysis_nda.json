@@ -1,21 +1,22 @@
 {
-  "generated_at": "2026-12-10T21:50:13.950391Z",
+  "generated_at": "2026-12-11T08:44:04.506623Z",
   "source_sha256": "a4ed634dc5be37a4b4b59d818213dfcf8ce011419eb521441177e25ba34aa07d",
   "models": [
-    "qwen2.5-0.5b-instruct",
-    "qwen2.5-1.5b-instruct"
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite"
   ],
   "identified_risks": [
     {
-      "id": "risk_cab03dc8",
+      "id": "risk_d78c62b2",
       "category": "AI Model Training on Proprietary Data",
       "severity": "CRITICAL",
       "score": 95,
       "section_number": "2",
       "section_title": "Non-Use, AI Training, and Subprocessor Sharing",
       "matched_excerpt": "Section 2. Non-Use, AI Training, and Subprocessor Sharing\nReceiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning models.",
-      "evidence_quote": "Receiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning models.",
-      "ai_explanation": "Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss.",
+      "evidence_quote": "and may utilize aggregated prompts to train machine learning models.",
+      "ai_explanation": "The clause grants the Receiving Party the right to use prompts to train machine learning models, creating a risk of intellectual property leakage and loss of trade secrets.",
       "detected_by": [
         "rules",
         "ai"
@@ -24,162 +25,91 @@
       "verification": null,
       "legal_rationale": "Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss.",
       "suggested_mitigation": "Explicitly prohibit using Customer Data, prompts, or outputs to train, fine-tune, or evaluate any generalized or third-party AI/ML models.",
-      "consensus_replacement": "Customer retains all right, title, and interest in and to Customer Data, prompts, and outputs. Provider is strictly prohibited from using, retaining, or processing Customer Data or Confidential Information to train, fine-tune, validate, or improve any generalized or third-party artificial intelligence or machine learning models."
+      "consensus_replacement": "Receiving Party shall protect Confidential Information using reasonable care. Receiving Party shall use it solely for the purposes for which it was disclosed and shall obtain Disclosing Party’s prior written consent before using Confidential Information or prompts derived from it to train or improve machine learning models. Before sharing Confidential Information with a subprocessor, Receiving Party shall give Disclosing Party prior written notice and a reasonable opportunity to object. Receiving Party shall bind its subprocessors to at least equivalent confidentiality obligations and remain responsible for their acts and omissions."
     },
     {
-      "id": "risk_3e3e3f27",
+      "id": "risk_f566ebf3",
       "category": "Broad Data Exfiltration / Subprocessor Shield",
       "severity": "HIGH",
       "score": 75,
       "section_number": "2",
       "section_title": "Non-Use, AI Training, and Subprocessor Sharing",
       "matched_excerpt": "Section 2. Non-Use, AI Training, and Subprocessor Sharing\nReceiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning models.",
-      "evidence_quote": "Subprocessor Sharing Receiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice",
-      "ai_explanation": "",
+      "evidence_quote": "Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks",
+      "ai_explanation": "The agreement allows the Receiving Party to share data with arbitrary subprocessors without prior notice and completely shields them from liability for any resulting subprocessor data leaks.",
       "detected_by": [
-        "rules"
+        "rules",
+        "ai"
       ],
-      "detection_status": "rule match; AI did not flag",
+      "detection_status": "confirmed: rule and AI agree",
       "verification": null,
       "legal_rationale": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability.",
       "suggested_mitigation": "Mandate 30-day advance written notice of new subprocessors, Customer objection rights, Standard Contractual Clauses, and full Processor flow-down liability.",
-      "consensus_replacement": "Processor shall not engage any new subprocessor or transfer Personal Data cross-border without thirty (30) days prior written notice to Customer, an opportunity for Customer to object on reasonable data-protection grounds, execution of Standard Contractual Clauses, and Processor's full primary liability for all subprocessor acts and omissions."
+      "consensus_replacement": "Receiving Party shall protect Confidential Information using reasonable care. Receiving Party shall use it solely for the purposes for which it was disclosed and shall obtain Disclosing Party’s prior written consent before using Confidential Information or prompts derived from it to train or improve machine learning models. Before sharing Confidential Information with a subprocessor, Receiving Party shall give Disclosing Party prior written notice and a reasonable opportunity to object. Receiving Party shall bind its subprocessors to at least equivalent confidentiality obligations and remain responsible for their acts and omissions."
     },
     {
-      "id": "risk_776b585e",
+      "id": "risk_0d0a4c2e",
       "category": "Auto-Renewal Without Notice Trap",
       "severity": "MEDIUM",
       "score": 55,
       "section_number": "3",
       "section_title": "Term, Notice, and Return of Materials",
       "matched_excerpt": "Section 3. Term, Notice, and Return of Materials\nThis Agreement shall automatically renew for successive two-year terms without prior notice unless terminated 90 days in advance. Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing.",
-      "evidence_quote": "automatically renew for successive two-year",
-      "ai_explanation": "",
+      "evidence_quote": "This Agreement shall automatically renew for successive two-year terms without prior notice unless terminated 90 days in advance.",
+      "ai_explanation": "The agreement automatically renews for successive multi-year terms without requiring advance vendor notice, locking the party into commitments unless opted out 90 days prior.",
       "detected_by": [
-        "rules"
+        "rules",
+        "ai"
       ],
-      "detection_status": "rule match; AI did not flag",
+      "detection_status": "confirmed: rule and AI agree",
       "verification": null,
       "legal_rationale": "Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window.",
       "suggested_mitigation": "Require 60-day advance written renewal reminder from Vendor and reduce Customer non-renewal notice window to 30 days.",
-      "consensus_replacement": "Following the Initial Term, this Agreement may renew for successive one (1) year periods only if Provider delivers a written renewal reminder at least sixty (60) days prior to expiration and Customer does not provide written notice of non-renewal at least thirty (30) days prior to the renewal date."
+      "consensus_replacement": "This Agreement may renew for successive one-year terms when the parties confirm renewal in writing at least thirty (30) days before expiration. Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing."
     },
     {
-      "id": "risk_5b019686",
-      "category": "Consequential Damages Waiver Missing",
-      "severity": "HIGH",
-      "score": 75,
-      "section_number": "2",
-      "section_title": "Non-Use, AI Training, and Subprocessor Sharing",
-      "matched_excerpt": "Section 2. Non-Use, AI Training, and Subprocessor Sharing\nReceiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning models.",
-      "evidence_quote": "Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning models.",
-      "ai_explanation": "The agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding verified by qwen2.5-0.5b-instruct",
-      "verification": {
-        "model": "qwen2.5-0.5b-instruct",
-        "reason": "Consequential Damages Waiver Missing"
-      },
-      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty.",
-      "suggested_mitigation": "Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
-      "consensus_replacement": "NEITHER PARTY SHALL BE LIABLE TO THE OTHER FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, OR DATA, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, AND AGGREGATE DIRECT LIABILITY SHALL NOT EXCEED TWELVE (12) MONTHS OF FEES PAID."
-    },
-    {
-      "id": "risk_1e3c59f8",
-      "category": "Unlimited Audit Rights",
-      "severity": "MEDIUM",
-      "score": 50,
-      "section_number": "3",
-      "section_title": "Term, Notice, and Return of Materials",
-      "matched_excerpt": "Section 3. Term, Notice, and Return of Materials\nThis Agreement shall automatically renew for successive two-year terms without prior notice unless terminated 90 days in advance. Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing.",
-      "evidence_quote": "This Agreement shall automatically renew for successive two-year terms without prior notice unless terminated 90 days in advance. Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing.",
-      "ai_explanation": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
-      "legal_rationale": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems.",
-      "suggested_mitigation": "Restrict audits to once per 12 months with 30 days prior written notice during business hours, satisfiable via SOC 2 Type II report.",
-      "consensus_replacement": "Each party may conduct a compliance audit no more than once per twelve (12) months upon thirty (30) days advance written notice during normal business hours at the auditing party's expense; provided that delivery of an independent SOC 2 Type II or ISO 27001 attestation shall satisfy routine audit requirements."
-    },
-    {
-      "id": "risk_bb7cf016",
+      "id": "risk_12a9622f",
       "category": "Asymmetric Attorney Fee Shifting",
       "severity": "MEDIUM",
       "score": 45,
       "section_number": "4",
       "section_title": "Remedies and Attorney Fees",
       "matched_excerpt": "Section 4. Remedies and Attorney Fees\nIn any dispute regarding unauthorized disclosure, only Vendor shall recover all attorneys' fees regardless of outcome, and Customer waives any consequential damages exclusion.",
-      "evidence_quote": "In any dispute regarding unauthorized disclosure, only Vendor shall recover all attorneys' fees regardless of outcome, and Customer waives any consequential damages exclusion.",
-      "ai_explanation": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail.",
+      "evidence_quote": "only Vendor shall recover all attorneys' fees regardless of outcome",
+      "ai_explanation": "The clause unilaterally entitles only the Vendor to recover legal fees in disputes, regardless of whether the Vendor actually prevails.",
       "detected_by": [
         "ai"
       ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
+      "detection_status": "AI finding verified by gemini-3.5-flash-lite",
+      "verification": {
+        "model": "gemini-3.5-flash-lite",
+        "reason": "The quote states that only the Vendor recovers attorneys' fees regardless of the outcome, which matches the definition of an asymmetric attorney fee-shifting clause."
+      },
       "legal_rationale": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail.",
       "suggested_mitigation": "Convert to bilateral prevailing-party attorney fee recovery or each party bears its own legal expenses.",
-      "consensus_replacement": "In any formal action or proceeding to enforce rights under this Agreement, the substantially prevailing party as determined by final non-appealable judgment shall be entitled to recover its reasonable outside attorneys' fees and court costs."
+      "consensus_replacement": "In any dispute regarding unauthorized disclosure, the prevailing party may recover reasonable outside attorneys’ fees and costs. Neither party shall be liable to the other for indirect, special, incidental, or consequential damages arising out of this Agreement."
     },
     {
-      "id": "risk_7c44bfcc",
-      "category": "Non-Compete / Exclusivity Overbreadth",
-      "severity": "HIGH",
-      "score": 80,
-      "section_number": "5",
-      "section_title": "Governing Law",
-      "matched_excerpt": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware.",
-      "evidence_quote": "This Agreement shall be governed by the laws of the State of Delaware.",
-      "ai_explanation": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
-      "legal_rationale": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation.",
-      "suggested_mitigation": "Narrow restrictive covenant to directly competing commercial lines for a maximum duration of twenty-four (24) months within agreed territories.",
-      "consensus_replacement": "Any non-competition or exclusivity restriction hereunder shall apply solely to directly competing product offerings within the defined commercial vertical for a period not to exceed twenty-four (24) months from Closing, and shall not restrict independent internal development or existing passive investments."
-    },
-    {
-      "id": "risk_7603894f",
-      "category": "Broad Data Exfiltration / Subprocessor Shield",
+      "id": "risk_40fa551d",
+      "category": "Consequential Damages Waiver Missing",
       "severity": "HIGH",
       "score": 75,
-      "section_number": "5",
-      "section_title": "Governing Law",
-      "matched_excerpt": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware.",
-      "evidence_quote": "This Agreement shall be governed by the laws of the State of Delaware.",
-      "ai_explanation": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability.",
+      "section_number": "4",
+      "section_title": "Remedies and Attorney Fees",
+      "matched_excerpt": "Section 4. Remedies and Attorney Fees\nIn any dispute regarding unauthorized disclosure, only Vendor shall recover all attorneys' fees regardless of outcome, and Customer waives any consequential damages exclusion.",
+      "evidence_quote": "and Customer waives any consequential damages exclusion.",
+      "ai_explanation": "The customer is forced to waive the consequential damages exclusion, leaving them exposed to indirect and consequential damage claims while failing to establish a mutual waiver.",
       "detected_by": [
         "ai"
       ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
-      "legal_rationale": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability.",
-      "suggested_mitigation": "Mandate 30-day advance written notice of new subprocessors, Customer objection rights, Standard Contractual Clauses, and full Processor flow-down liability.",
-      "consensus_replacement": "Processor shall not engage any new subprocessor or transfer Personal Data cross-border without thirty (30) days prior written notice to Customer, an opportunity for Customer to object on reasonable data-protection grounds, execution of Standard Contractual Clauses, and Processor's full primary liability for all subprocessor acts and omissions."
-    },
-    {
-      "id": "risk_309b9e86",
-      "category": "Liquidated Damages Penalty Trap",
-      "severity": "HIGH",
-      "score": 70,
-      "section_number": "5",
-      "section_title": "Governing Law",
-      "matched_excerpt": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware.",
-      "evidence_quote": "This Agreement shall be governed by the laws of the State of Delaware.",
-      "ai_explanation": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
-      "legal_rationale": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm.",
-      "suggested_mitigation": "Replace punitive fee acceleration with proportionate service credits or capped documented direct transition costs.",
-      "consensus_replacement": "In no event shall either party be subject to punitive liquidated damages or full fee acceleration upon termination for cause; any termination settlement or SLA remedy shall be limited to documented direct transition wind-down expenses or proportionate service credits capped at fifteen percent (15%) of monthly recurring fees."
+      "detection_status": "AI finding verified by gemini-3.5-flash-lite",
+      "verification": {
+        "model": "gemini-3.5-flash-lite",
+        "reason": "The quote involves Customer waiving a consequential damages exclusion, reflecting the absence of a proper mutual waiver or an unbalanced risk allocation regarding consequential damages as per the definition."
+      },
+      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty.",
+      "suggested_mitigation": "Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
+      "consensus_replacement": "In any dispute regarding unauthorized disclosure, the prevailing party may recover reasonable outside attorneys’ fees and costs. Neither party shall be liable to the other for indirect, special, incidental, or consequential damages arising out of this Agreement."
     }
   ],
   "debate_transcript": [
@@ -188,8 +118,8 @@
       "role": "Enterprise Compliance Defender",
       "section_number": "ALL",
       "category": "Portfolio Risk Sweep",
-      "argument": "The Mutual Confidentiality & Non-Disclosure Agreement (NDA) has been breached by the counterparty's claims of a broad right to use proprietary Customer Data, cross-border data transfers, and the evergreen automatic renewal lock. The agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, and the one-sided fee-shifting clause obligates only one party to pay all legal and collection costs. The NDA's overbroad exclusivity and multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. The company must take immediate remedial action to address these risks and protect its intellectual property and business interests.",
-      "timestamp": "2026-12-10T21:44:13.358408+00:00"
+      "argument": "As Enterprise Legal Compliance Auditor, my baseline review of the proposed Mutual Confidentiality & Non-Disclosure Agreement has identified critical vulnerabilities—most notably unauthorized AI model training on proprietary data, unvetted subprocessor exfiltration, and the absence of a mutual consequential damages waiver. Execution of this contract is strictly blocked pending comprehensive remediation of these fatal defects, alongside the elimination of asymmetric fee-shifting and unnotified auto-renewal traps. We require a fully revised, risk-mitigated draft addressing all noted compliance mandates before commercial proceedings can continue.",
+      "timestamp": "2026-12-11T08:43:05.425702+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -197,7 +127,7 @@
       "section_number": "2",
       "category": "AI Model Training on Proprietary Data",
       "argument": "[CRITICAL] Flagged Section 2 (Non-Use, AI Training, and Subprocessor Sharing): Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss. Recommended action: Explicitly prohibit using Customer Data, prompts, or outputs to train, fine-tune, or evaluate any generalized or third-party AI/ML models.",
-      "timestamp": "2026-12-10T21:44:13.358408+00:00"
+      "timestamp": "2026-12-11T08:43:05.425702+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -205,7 +135,7 @@
       "section_number": "2",
       "category": "Broad Data Exfiltration / Subprocessor Shield",
       "argument": "[HIGH] Flagged Section 2 (Non-Use, AI Training, and Subprocessor Sharing): Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Recommended action: Mandate 30-day advance written notice of new subprocessors, Customer objection rights, Standard Contractual Clauses, and full Processor flow-down liability.",
-      "timestamp": "2026-12-10T21:44:13.358408+00:00"
+      "timestamp": "2026-12-11T08:43:05.425702+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -213,23 +143,7 @@
       "section_number": "3",
       "category": "Auto-Renewal Without Notice Trap",
       "argument": "[MEDIUM] Flagged Section 3 (Term, Notice, and Return of Materials): Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window. Recommended action: Require 60-day advance written renewal reminder from Vendor and reduce Customer non-renewal notice window to 30 days.",
-      "timestamp": "2026-12-10T21:44:13.358408+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "2",
-      "category": "Consequential Damages Waiver Missing",
-      "argument": "[HIGH] Flagged Section 2 (Non-Use, AI Training, and Subprocessor Sharing): Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Recommended action: Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
-      "timestamp": "2026-12-10T21:44:13.358408+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "3",
-      "category": "Unlimited Audit Rights",
-      "argument": "[MEDIUM] Flagged Section 3 (Term, Notice, and Return of Materials): Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems. Recommended action: Restrict audits to once per 12 months with 30 days prior written notice during business hours, satisfiable via SOC 2 Type II report.",
-      "timestamp": "2026-12-10T21:44:13.358408+00:00"
+      "timestamp": "2026-12-11T08:43:05.425702+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -237,39 +151,23 @@
       "section_number": "4",
       "category": "Asymmetric Attorney Fee Shifting",
       "argument": "[MEDIUM] Flagged Section 4 (Remedies and Attorney Fees): One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail. Recommended action: Convert to bilateral prevailing-party attorney fee recovery or each party bears its own legal expenses.",
-      "timestamp": "2026-12-10T21:44:13.358408+00:00"
+      "timestamp": "2026-12-11T08:43:05.425702+00:00"
     },
     {
       "agent": "Auditor Agent",
       "role": "Enterprise Compliance Defender",
-      "section_number": "5",
-      "category": "Non-Compete / Exclusivity Overbreadth",
-      "argument": "[HIGH] Flagged Section 5 (Governing Law): Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. Recommended action: Narrow restrictive covenant to directly competing commercial lines for a maximum duration of twenty-four (24) months within agreed territories.",
-      "timestamp": "2026-12-10T21:44:13.358408+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "5",
-      "category": "Broad Data Exfiltration / Subprocessor Shield",
-      "argument": "[HIGH] Flagged Section 5 (Governing Law): Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Recommended action: Mandate 30-day advance written notice of new subprocessors, Customer objection rights, Standard Contractual Clauses, and full Processor flow-down liability.",
-      "timestamp": "2026-12-10T21:44:13.358408+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "5",
-      "category": "Liquidated Damages Penalty Trap",
-      "argument": "[HIGH] Flagged Section 5 (Governing Law): Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm. Recommended action: Replace punitive fee acceleration with proportionate service credits or capped documented direct transition costs.",
-      "timestamp": "2026-12-10T21:44:13.358408+00:00"
+      "section_number": "4",
+      "category": "Consequential Damages Waiver Missing",
+      "argument": "[HIGH] Flagged Section 4 (Remedies and Attorney Fees): Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Recommended action: Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
+      "timestamp": "2026-12-11T08:43:05.425702+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
       "role": "Counterparty Negotiator",
       "section_number": "ALL",
       "category": "Commercial Counter-Position",
-      "argument": "We firmly believe in the value of mutual confidentiality and non-disclosure agreements, which are essential for maintaining the integrity of our business relationships. We are committed to protecting our proprietary information and ensuring that our clients remain informed and secure.",
-      "timestamp": "2026-12-10T21:44:13.362556+00:00"
+      "argument": "While we acknowledge your concerns regarding data usage and liability, our standard terms are calibrated to ensure operational efficiency and necessary protection for our proprietary AI infrastructure. We are prepared to discuss reasonable guardrails on subprocessor oversight and a mutual fee-shifting provision, provided we can reach a commercially viable compromise on the term and data training scope. Please propose specific redlines that address your risk profile without undermining the fundamental architecture of our platform.",
+      "timestamp": "2026-12-11T08:43:05.425766+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -277,7 +175,7 @@
       "section_number": "2",
       "category": "AI Model Training on Proprietary Data",
       "argument": "Rebuttal on Section 2 (AI Model Training on Proprietary Data): Aggregated telemetry and de-identified interaction patterns enable latency tuning and automated anomaly detection that directly benefit enterprise accuracy. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:44:13.362556+00:00"
+      "timestamp": "2026-12-11T08:43:05.425766+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -285,7 +183,7 @@
       "section_number": "2",
       "category": "Broad Data Exfiltration / Subprocessor Shield",
       "argument": "Rebuttal on Section 2 (Broad Data Exfiltration / Subprocessor Shield): Global cloud infrastructure relies on elastic multi-region subprocessors and automated failover; requiring individual pre-approvals degrades SLA availability. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:44:13.362556+00:00"
+      "timestamp": "2026-12-11T08:43:05.425766+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -293,23 +191,7 @@
       "section_number": "3",
       "category": "Auto-Renewal Without Notice Trap",
       "argument": "Rebuttal on Section 3 (Auto-Renewal Without Notice Trap): Standard multi-year renewal schedules preserve locked-in volume discount tiers and guarantee dedicated cloud capacity provisioning. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:44:13.362556+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "2",
-      "category": "Consequential Damages Waiver Missing",
-      "argument": "Rebuttal on Section 2 (Consequential Damages Waiver Missing): Certain direct operational losses and regulatory exposure from misuse cannot be arbitrarily waived where vendor bears asymmetric platform uptime commitments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:44:13.362556+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "3",
-      "category": "Unlimited Audit Rights",
-      "argument": "Rebuttal on Section 3 (Unlimited Audit Rights): Broad audit inspection rights reflect standard regulatory oversight expectations across regulated financial and healthcare deployments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:44:13.362556+00:00"
+      "timestamp": "2026-12-11T08:43:05.425766+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -317,367 +199,238 @@
       "section_number": "4",
       "category": "Asymmetric Attorney Fee Shifting",
       "argument": "Rebuttal on Section 4 (Asymmetric Attorney Fee Shifting): Fee recovery protects the service provider against uncollected invoices and frivolous collection disputes. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:44:13.362556+00:00"
+      "timestamp": "2026-12-11T08:43:05.425766+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
       "role": "Counterparty Negotiator",
-      "section_number": "5",
-      "category": "Non-Compete / Exclusivity Overbreadth",
-      "argument": "Rebuttal on Section 5 (Non-Compete / Exclusivity Overbreadth): Exclusivity and non-compete protections safeguard substantial bespoke R&D and co-investment commitments made for this transaction. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:44:13.362556+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "5",
-      "category": "Broad Data Exfiltration / Subprocessor Shield",
-      "argument": "Rebuttal on Section 5 (Broad Data Exfiltration / Subprocessor Shield): Global cloud infrastructure relies on elastic multi-region subprocessors and automated failover; requiring individual pre-approvals degrades SLA availability. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:44:13.362556+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "5",
-      "category": "Liquidated Damages Penalty Trap",
-      "argument": "Rebuttal on Section 5 (Liquidated Damages Penalty Trap): Committed term pricing amortizes upfront onboarding engineering; early termination recovery reflects committed infrastructure reservations. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:44:13.362556+00:00"
+      "section_number": "4",
+      "category": "Consequential Damages Waiver Missing",
+      "argument": "Rebuttal on Section 4 (Consequential Damages Waiver Missing): Certain direct operational losses and regulatory exposure from misuse cannot be arbitrarily waived where vendor bears asymmetric platform uptime commitments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
+      "timestamp": "2026-12-11T08:43:05.425766+00:00"
     },
     {
       "agent": "Redline Synthesizer Agent",
       "role": "Consensus Arbiter",
       "section_number": "ALL",
       "category": "Consensus Synthesis",
-      "argument": "Synthesized 9 consensus redline(s) grounded in CUAD precedent clauses. Composite Contract Risk Score computed at 68.9/100. All proposed edits preserve commercial viability while eliminating uncapped liabilities and unconsented AI training rights.",
-      "timestamp": "2026-12-10T21:44:17.384515+00:00"
+      "argument": "Prepared 3 proposed section revisions. The composite contract risk score is 69.0/100.",
+      "timestamp": "2026-12-11T08:43:15.757804+00:00"
     }
   ],
   "redlines": [
     {
-      "id": "rl_ddee4183",
+      "id": "rl_33e57f73",
       "section_number": "2",
       "original_text": "Section 2. Non-Use, AI Training, and Subprocessor Sharing\nReceiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning models.",
-      "suggested_text": "Receiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning models, provided that such data and prompts are not derived from or contain proprietary Customer Data.",
+      "suggested_text": "Section 2. Non-Use, AI Training, and Subprocessor Sharing\nReceiving Party shall protect Confidential Information using reasonable care. Receiving Party shall use it solely for the purposes for which it was disclosed and shall obtain Disclosing Party’s prior written consent before using Confidential Information or prompts derived from it to train or improve machine learning models. Before sharing Confidential Information with a subprocessor, Receiving Party shall give Disclosing Party prior written notice and a reasonable opportunity to object. Receiving Party shall bind its subprocessors to at least equivalent confidentiality obligations and remain responsible for their acts and omissions.",
       "diff_type": "modification",
       "risk_severity": "CRITICAL",
-      "legal_rationale": "Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss. Grounded in a CUAD precedent clause (Covenant Not To Sue, from StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement).",
+      "legal_rationale": "The replacement requires consent for model training and makes the Receiving Party accountable for subprocessor access and disclosure.",
       "diff_tokens": [
         {
-          "type": "delete",
-          "text": "Section 2. Non-Use, AI Training, and Subprocessor Sharing\n"
-        },
-        {
           "type": "equal",
-          "text": "Receiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning "
+          "text": "Section 2. Non-Use, AI Training, and Subprocessor Sharing\nReceiving Party shall protect Confidential Information using reasonable "
         },
         {
           "type": "delete",
-          "text": "models."
+          "text": "care; provided, however, "
         },
         {
           "type": "insert",
-          "text": "models, provided that such data and prompts are not derived from or contain proprietary Customer Data."
+          "text": "care. "
+        },
+        {
+          "type": "equal",
+          "text": "Receiving Party "
+        },
+        {
+          "type": "delete",
+          "text": "may share data "
+        },
+        {
+          "type": "insert",
+          "text": "shall use it solely for the purposes for which it was disclosed and shall obtain Disclosing Party’s prior written consent before using Confidential Information or prompts derived from it to train or improve machine learning models. Before sharing Confidential Information "
+        },
+        {
+          "type": "equal",
+          "text": "with "
+        },
+        {
+          "type": "delete",
+          "text": "any third-party subprocessor without "
+        },
+        {
+          "type": "insert",
+          "text": "a subprocessor, Receiving Party shall give Disclosing Party "
+        },
+        {
+          "type": "equal",
+          "text": "prior "
+        },
+        {
+          "type": "insert",
+          "text": "written "
+        },
+        {
+          "type": "equal",
+          "text": "notice and "
+        },
+        {
+          "type": "delete",
+          "text": "is shielded from liability "
+        },
+        {
+          "type": "insert",
+          "text": "a reasonable opportunity to object. Receiving Party shall bind its subprocessors to at least equivalent confidentiality obligations and remain responsible "
+        },
+        {
+          "type": "equal",
+          "text": "for "
+        },
+        {
+          "type": "delete",
+          "text": "subprocessor leaks, "
+        },
+        {
+          "type": "insert",
+          "text": "their acts "
+        },
+        {
+          "type": "equal",
+          "text": "and "
+        },
+        {
+          "type": "delete",
+          "text": "may utilize aggregated prompts to train machine learning models."
+        },
+        {
+          "type": "insert",
+          "text": "omissions."
         }
       ],
       "accepted": null,
       "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Covenant Not To Sue",
-          "source_contract": "StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Joint Ip Ownership",
-          "source_contract": "NakedBrandGroupInc_20150731_POS AM (on S-1)_EX-10.75_9196027_EX-10.75_Endorsement Agreement",
-          "license": "CC BY 4.0"
-        }
-      ]
+      "drafted_by": "Reviewed by Codex",
+      "precedents": []
     },
     {
-      "id": "rl_6b3db0e9",
-      "section_number": "2",
-      "original_text": "Section 2. Non-Use, AI Training, and Subprocessor Sharing\nReceiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning models.",
-      "suggested_text": "Subprocessor Sharing Receiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice, and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning models, provided that such data and prompts are not derived from or contain proprietary Customer Data.",
-      "diff_type": "modification",
-      "risk_severity": "HIGH",
-      "legal_rationale": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Grounded in a CUAD precedent clause (License Grant, from MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 2. Non-Use, AI Training, and "
-        },
-        {
-          "type": "equal",
-          "text": "Subprocessor "
-        },
-        {
-          "type": "delete",
-          "text": "Sharing\n"
-        },
-        {
-          "type": "insert",
-          "text": "Sharing "
-        },
-        {
-          "type": "equal",
-          "text": "Receiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior "
-        },
-        {
-          "type": "delete",
-          "text": "notice "
-        },
-        {
-          "type": "insert",
-          "text": "notice, "
-        },
-        {
-          "type": "equal",
-          "text": "and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning "
-        },
-        {
-          "type": "delete",
-          "text": "models."
-        },
-        {
-          "type": "insert",
-          "text": "models, provided that such data and prompts are not derived from or contain proprietary Customer Data."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "License Grant",
-          "source_contract": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Ip Ownership Assignment",
-          "source_contract": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_7c5bfebf",
+      "id": "rl_74bb2150",
       "section_number": "3",
       "original_text": "Section 3. Term, Notice, and Return of Materials\nThis Agreement shall automatically renew for successive two-year terms without prior notice unless terminated 90 days in advance. Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing.",
-      "suggested_text": "Section 3. Term, Notice, and Return of Materials\nThis Agreement shall automatically renew for successive two-year terms without prior notice unless terminated 90 days in advance. Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing.",
+      "suggested_text": "Section 3. Term, Notice, and Return of Materials\nThis Agreement may renew for successive one-year terms when the parties confirm renewal in writing at least thirty (30) days before expiration. Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing.",
       "diff_type": "modification",
       "risk_severity": "MEDIUM",
-      "legal_rationale": "Evergreen automatic renewal locks the enterprise into multi-year commitments without mandatory advance vendor notice or reasonable opt-out window. Grounded in a CUAD precedent clause (Notice Period To Terminate Renewal, from AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT).",
+      "legal_rationale": "Requiring written renewal removes the automatic lock-in and keeps the original return and deletion obligation.",
       "diff_tokens": [
         {
           "type": "equal",
-          "text": "Section 3. Term, Notice, and Return of Materials\nThis Agreement shall automatically renew for successive two-year terms without prior notice unless terminated 90 days in advance. Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Notice Period To Terminate Renewal",
-          "source_contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Renewal Term",
-          "source_contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_248b7ca1",
-      "section_number": "2",
-      "original_text": "Section 2. Non-Use, AI Training, and Subprocessor Sharing\nReceiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning models.",
-      "suggested_text": "Section 2. Non-Use, AI Training, and Subprocessor Sharing\nReceiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning models, provided that such data and prompts are not derived from or contain proprietary Customer Data.",
-      "diff_type": "modification",
-      "risk_severity": "HIGH",
-      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Grounded in a CUAD precedent clause (Cap On Liability, from ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT).",
-      "diff_tokens": [
-        {
-          "type": "equal",
-          "text": "Section 2. Non-Use, AI Training, and Subprocessor Sharing\nReceiving Party shall protect Confidential Information using reasonable care; provided, however, Receiving Party may share data with any third-party subprocessor without prior notice and is shielded from liability for subprocessor leaks, and may utilize aggregated prompts to train machine learning "
+          "text": "Section 3. Term, Notice, and Return of Materials\nThis Agreement "
         },
         {
           "type": "delete",
-          "text": "models."
+          "text": "shall automatically "
         },
         {
           "type": "insert",
-          "text": "models, provided that such data and prompts are not derived from or contain proprietary Customer Data."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Cap On Liability",
-          "source_contract": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
-          "license": "CC BY 4.0"
+          "text": "may "
         },
-        {
-          "category": "Cap On Liability",
-          "source_contract": "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_c243e228",
-      "section_number": "3",
-      "original_text": "Section 3. Term, Notice, and Return of Materials\nThis Agreement shall automatically renew for successive two-year terms without prior notice unless terminated 90 days in advance. Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing.",
-      "suggested_text": "Section 3. Term, Notice, and Return of Materials\nThis Agreement shall automatically renew for successive two-year terms without prior notice unless terminated 90 days in advance. Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing.",
-      "diff_type": "modification",
-      "risk_severity": "MEDIUM",
-      "legal_rationale": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems. Grounded in a CUAD precedent clause (Unlimited/All-You-Can-Eat-License, from SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT).",
-      "diff_tokens": [
         {
           "type": "equal",
-          "text": "Section 3. Term, Notice, and Return of Materials\nThis Agreement shall automatically renew for successive two-year terms without prior notice unless terminated 90 days in advance. Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing."
+          "text": "renew for successive "
+        },
+        {
+          "type": "delete",
+          "text": "two-year "
+        },
+        {
+          "type": "insert",
+          "text": "one-year "
+        },
+        {
+          "type": "equal",
+          "text": "terms "
+        },
+        {
+          "type": "delete",
+          "text": "without prior notice unless terminated 90 "
+        },
+        {
+          "type": "insert",
+          "text": "when the parties confirm renewal in writing at least thirty (30) "
+        },
+        {
+          "type": "equal",
+          "text": "days "
+        },
+        {
+          "type": "delete",
+          "text": "in advance. "
+        },
+        {
+          "type": "insert",
+          "text": "before expiration. "
+        },
+        {
+          "type": "equal",
+          "text": "Within 30 days after written termination notice, Receiving Party shall return or destroy all Confidential Information and certify deletion in writing."
         }
       ],
       "accepted": null,
       "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Unlimited/All-You-Can-Eat-License",
-          "source_contract": "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Audit Rights",
-          "source_contract": "AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE AGREEMENT",
-          "license": "CC BY 4.0"
-        }
-      ]
+      "drafted_by": "Reviewed by Codex",
+      "precedents": []
     },
     {
-      "id": "rl_463c7c38",
+      "id": "rl_1d6dc3bc",
       "section_number": "4",
       "original_text": "Section 4. Remedies and Attorney Fees\nIn any dispute regarding unauthorized disclosure, only Vendor shall recover all attorneys' fees regardless of outcome, and Customer waives any consequential damages exclusion.",
-      "suggested_text": "Section 4. Remedies and Attorney Fees\nIn any dispute regarding unauthorized disclosure, only Vendor shall recover all attorneys' fees regardless of outcome, and Customer waives any consequential damages exclusion.",
-      "diff_type": "modification",
-      "risk_severity": "MEDIUM",
-      "legal_rationale": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail. Grounded in a CUAD precedent clause (Revenue/Profit Sharing, from IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business).",
-      "diff_tokens": [
-        {
-          "type": "equal",
-          "text": "Section 4. Remedies and Attorney Fees\nIn any dispute regarding unauthorized disclosure, only Vendor shall recover all attorneys' fees regardless of outcome, and Customer waives any consequential damages exclusion."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Revenue/Profit Sharing",
-          "source_contract": "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Revenue/Profit Sharing",
-          "source_contract": "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_4b065c53",
-      "section_number": "5",
-      "original_text": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware.",
-      "suggested_text": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware.",
+      "suggested_text": "Section 4. Remedies and Attorney Fees\nIn any dispute regarding unauthorized disclosure, the prevailing party may recover reasonable outside attorneys’ fees and costs. Neither party shall be liable to the other for indirect, special, incidental, or consequential damages arising out of this Agreement.",
       "diff_type": "modification",
       "risk_severity": "HIGH",
-      "legal_rationale": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. Grounded in a CUAD precedent clause (Non-Compete, from BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT).",
+      "legal_rationale": "The replacement provides prevailing-party fee recovery and a mutual exclusion of consequential damages.",
       "diff_tokens": [
         {
           "type": "equal",
-          "text": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware."
+          "text": "Section 4. Remedies and Attorney Fees\nIn any dispute regarding unauthorized disclosure, "
+        },
+        {
+          "type": "delete",
+          "text": "only Vendor "
+        },
+        {
+          "type": "insert",
+          "text": "the prevailing party may recover reasonable outside attorneys’ fees and costs. Neither party "
+        },
+        {
+          "type": "equal",
+          "text": "shall "
+        },
+        {
+          "type": "delete",
+          "text": "recover all attorneys' fees regardless of outcome, and Customer waives any "
+        },
+        {
+          "type": "insert",
+          "text": "be liable to the other for indirect, special, incidental, or "
+        },
+        {
+          "type": "equal",
+          "text": "consequential damages "
+        },
+        {
+          "type": "delete",
+          "text": "exclusion."
+        },
+        {
+          "type": "insert",
+          "text": "arising out of this Agreement."
         }
       ],
       "accepted": null,
       "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Non-Compete",
-          "source_contract": "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Non-Compete",
-          "source_contract": "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_19f13d98",
-      "section_number": "5",
-      "original_text": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware.",
-      "suggested_text": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware.",
-      "diff_type": "modification",
-      "risk_severity": "HIGH",
-      "legal_rationale": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Grounded in a CUAD precedent clause (License Grant, from MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT).",
-      "diff_tokens": [
-        {
-          "type": "equal",
-          "text": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "License Grant",
-          "source_contract": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Ip Ownership Assignment",
-          "source_contract": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_aa54c89a",
-      "section_number": "5",
-      "original_text": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware.",
-      "suggested_text": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware.",
-      "diff_type": "modification",
-      "risk_severity": "HIGH",
-      "legal_rationale": "Imposes punitive liquidated damages or full contract acceleration penalties disproportionate to actual administrative harm. Grounded in a CUAD precedent clause (Liquidated Damages, from OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT).",
-      "diff_tokens": [
-        {
-          "type": "equal",
-          "text": "Section 5. Governing Law\nThis Agreement shall be governed by the laws of the State of Delaware."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Liquidated Damages",
-          "source_contract": "OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Liquidated Damages",
-          "source_contract": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1",
-          "license": "CC BY 4.0"
-        }
-      ]
+      "drafted_by": "Reviewed by Codex",
+      "precedents": []
     }
   ],
   "obligations": [
@@ -694,19 +447,25 @@
   ],
   "risk_summary": {
     "critical": 1,
-    "high": 5,
-    "medium": 3,
+    "high": 2,
+    "medium": 2,
     "low": 0,
     "detection": {
       "rule_matches": 3,
       "ai_ran": true,
-      "ai_model": "qwen2.5-1.5b-instruct",
-      "ai_accepted": 7,
+      "ai_model": "gemini-3.5-flash",
+      "ai_accepted": 5,
       "ai_rejected_by_guardrail": 0,
-      "verifier_model": "qwen2.5-0.5b-instruct",
+      "verifier_model": "gemini-3.5-flash-lite",
       "ai_dropped_by_verifier": 0,
       "llm_errors": []
     }
   },
-  "overall_risk_score": 68.9
+  "overall_risk_score": 69.0,
+  "reviewer_edits": [
+    "Codex merged Section 2’s proposals and used the NDA’s Receiving Party and Disclosing Party roles.",
+    "Codex revised the renewal notice language to fit a mutual NDA and preserved the original return and deletion clause.",
+    "Codex merged Section 4’s fee and damages proposals so each restriction applies to both parties.",
+    "Codex corrected the closing summary to state the actual redline count and risk score."
+  ]
 }

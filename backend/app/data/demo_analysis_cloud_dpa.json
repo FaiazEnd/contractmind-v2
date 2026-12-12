@@ -1,21 +1,22 @@
 {
-  "generated_at": "2026-12-10T21:45:23.191682Z",
+  "generated_at": "2026-12-11T08:38:38.891202Z",
   "source_sha256": "8e750deb2573f5e42322a25976bf7841eb7a211469026bd10e1a1ae98f31c7ce",
   "models": [
-    "qwen2.5-0.5b-instruct",
-    "qwen2.5-1.5b-instruct"
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite"
   ],
   "identified_risks": [
     {
-      "id": "risk_c67a0be6",
+      "id": "risk_7c306e34",
       "category": "AI Model Training on Proprietary Data",
       "severity": "CRITICAL",
       "score": 95,
       "section_number": "1",
       "section_title": "Scope and AI Model Training Rights",
       "matched_excerpt": "Section 1. Scope and AI Model Training Rights\nProcessor processes Customer Personal Data to deliver hosted cloud services. Notwithstanding confidentiality obligations, Customer grants Processor a perpetual, royalty-free license to use Customer Data, prompts, and inputs to train our artificial intelligence and machine learning models.",
-      "evidence_quote": "Processor processes Customer Personal Data to deliver hosted cloud services. Notwithstanding confidentiality obligations, Customer grants Processor a perpetual, royalty-free license to use Customer Data, prompts, and inputs to train our artificial intelligence and machine learning models.",
-      "ai_explanation": "The clause grants Processor a broad right to use Customer's proprietary data to train AI/ML models, which could lead to IP leakage and trade secret loss.",
+      "evidence_quote": "Notwithstanding confidentiality obligations, Customer grants Processor a perpetual, royalty-free license to use Customer Data, prompts, and inputs to train our artificial intelligence and machine learning models.",
+      "ai_explanation": "The clause explicitly permits the Processor to use Customer Data, prompts, and inputs to train AI and machine learning models on a perpetual basis, overriding confidentiality obligations.",
       "detected_by": [
         "rules",
         "ai"
@@ -27,15 +28,15 @@
       "consensus_replacement": "Customer retains all right, title, and interest in and to Customer Data, prompts, and outputs. Provider is strictly prohibited from using, retaining, or processing Customer Data or Confidential Information to train, fine-tune, validate, or improve any generalized or third-party artificial intelligence or machine learning models."
     },
     {
-      "id": "risk_60bc66dd",
+      "id": "risk_31a6d11f",
       "category": "Broad Data Exfiltration / Subprocessor Shield",
       "severity": "HIGH",
       "score": 75,
       "section_number": "2",
       "section_title": "Subprocessor Engagement & Liability Shield",
       "matched_excerpt": "Section 2. Subprocessor Engagement & Liability Shield\nProcessor may engage any third-party subprocessor without prior notice to Customer and may transfer personal data to any jurisdiction without safeguards. Processor shall have no liability for subprocessor breaches and is shielded from liability arising from third-party infrastructure providers.",
-      "evidence_quote": "Processor may engage any third-party subprocessor without prior notice to Customer and may transfer personal data to any jurisdiction without safeguards. Processor shall have no liability for subprocessor breaches and is shielded from liability arising from third-party infrastructure providers.",
-      "ai_explanation": "The clause permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability, which could expose the Customer to significant risks.",
+      "evidence_quote": "Processor may engage any third-party subprocessor without prior notice to Customer and may transfer personal data to any jurisdiction without safeguards.",
+      "ai_explanation": "The clause allows the Processor to engage any subprocessor without prior notice and transfer personal data cross-border without safeguards, shielding the processor from liability.",
       "detected_by": [
         "rules",
         "ai"
@@ -47,15 +48,15 @@
       "consensus_replacement": "Processor shall not engage any new subprocessor or transfer Personal Data cross-border without thirty (30) days prior written notice to Customer, an opportunity for Customer to object on reasonable data-protection grounds, execution of Standard Contractual Clauses, and Processor's full primary liability for all subprocessor acts and omissions."
     },
     {
-      "id": "risk_ae752083",
+      "id": "risk_59e86be5",
       "category": "Unlimited Audit Rights",
       "severity": "MEDIUM",
       "score": 50,
       "section_number": "3",
       "section_title": "Security Audit Rights and Attestation",
       "matched_excerpt": "Section 3. Security Audit Rights and Attestation\nCustomer may conduct an on-site security audit at any time without prior notice, with unlimited audit access at the sole expense of Customer. Processor maintains annual SOC 2 Type II certification and Cyber Liability insurance of USD 5,000,000.",
-      "evidence_quote": "Customer may conduct an on-site security audit at any time without prior notice, with unlimited audit access at the sole expense of Customer. Processor maintains annual SOC 2 Type II certification and Cyber Liability insurance of USD 5,000,000.",
-      "ai_explanation": "The clause permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, which could disrupt operations and expose unrelated systems.",
+      "evidence_quote": "Customer may conduct an on-site security audit at any time without prior notice, with unlimited audit access at the sole expense of Customer.",
+      "ai_explanation": "The clause allows unscheduled, unlimited on-site security audit access at any time at the customer's sole expense.",
       "detected_by": [
         "rules",
         "ai"
@@ -67,83 +68,24 @@
       "consensus_replacement": "Each party may conduct a compliance audit no more than once per twelve (12) months upon thirty (30) days advance written notice during normal business hours at the auditing party's expense; provided that delivery of an independent SOC 2 Type II or ISO 27001 attestation shall satisfy routine audit requirements."
     },
     {
-      "id": "risk_3d03ec1c",
+      "id": "risk_d853b9bb",
       "category": "Consequential Damages Waiver Missing",
       "severity": "HIGH",
       "score": 75,
       "section_number": "5",
       "section_title": "Governing Law and Limitation of Liability",
       "matched_excerpt": "Section 5. Governing Law and Limitation of Liability\nThis Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses.",
-      "evidence_quote": "Consequential damages are excluded solely for Vendor",
-      "ai_explanation": "",
+      "evidence_quote": "Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses.",
+      "ai_explanation": "The limitation of liability clause creates an asymmetrical waiver of consequential damages that shields only the vendor, leaving the customer liable for indirect losses.",
       "detected_by": [
-        "rules"
+        "rules",
+        "ai"
       ],
-      "detection_status": "rule match; AI did not flag",
+      "detection_status": "confirmed: rule and AI agree",
       "verification": null,
       "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty.",
       "suggested_mitigation": "Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
       "consensus_replacement": "NEITHER PARTY SHALL BE LIABLE TO THE OTHER FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, OR DATA, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, AND AGGREGATE DIRECT LIABILITY SHALL NOT EXCEED TWELVE (12) MONTHS OF FEES PAID."
-    },
-    {
-      "id": "risk_ccb9c426",
-      "category": "Consequential Damages Waiver Missing",
-      "severity": "HIGH",
-      "score": 75,
-      "section_number": "4",
-      "section_title": "Data Deletion and Breach Notification",
-      "matched_excerpt": "Section 4. Data Deletion and Breach Notification\nUpon expiration or termination, Processor shall provide written breach notification within 48 hours of any security incident and shall return or securely delete all Personal Data within 30 days of termination.",
-      "evidence_quote": "Upon expiration or termination, Processor shall provide written breach notification within 48 hours of any security incident and shall return or securely delete all Personal Data within 30 days of termination.",
-      "ai_explanation": "The agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, which could leave the Customer exposed to unforeseen financial losses.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding verified by qwen2.5-0.5b-instruct",
-      "verification": {
-        "model": "qwen2.5-0.5b-instruct",
-        "reason": "Consequential Damages Waiver Missing"
-      },
-      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty.",
-      "suggested_mitigation": "Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
-      "consensus_replacement": "NEITHER PARTY SHALL BE LIABLE TO THE OTHER FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, OR DATA, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, AND AGGREGATE DIRECT LIABILITY SHALL NOT EXCEED TWELVE (12) MONTHS OF FEES PAID."
-    },
-    {
-      "id": "risk_d043ed66",
-      "category": "Asymmetric Attorney Fee Shifting",
-      "severity": "MEDIUM",
-      "score": 45,
-      "section_number": "5",
-      "section_title": "Governing Law and Limitation of Liability",
-      "matched_excerpt": "Section 5. Governing Law and Limitation of Liability\nThis Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses.",
-      "evidence_quote": "This Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses.",
-      "ai_explanation": "The one-sided fee-shifting clause obligates only one party to pay all legal and collection costs, which could leave the Customer exposed to significant legal expenses without a corresponding benefit.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
-      "legal_rationale": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail.",
-      "suggested_mitigation": "Convert to bilateral prevailing-party attorney fee recovery or each party bears its own legal expenses.",
-      "consensus_replacement": "In any formal action or proceeding to enforce rights under this Agreement, the substantially prevailing party as determined by final non-appealable judgment shall be entitled to recover its reasonable outside attorneys' fees and court costs."
-    },
-    {
-      "id": "risk_3e1ec745",
-      "category": "Non-Compete / Exclusivity Overbreadth",
-      "severity": "HIGH",
-      "score": 80,
-      "section_number": "5",
-      "section_title": "Governing Law and Limitation of Liability",
-      "matched_excerpt": "Section 5. Governing Law and Limitation of Liability\nThis Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses.",
-      "evidence_quote": "This Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses.",
-      "ai_explanation": "The clause is overbroad and restricts the core business operations, potentially leading to antitrust or enforceability invalidation.",
-      "detected_by": [
-        "ai"
-      ],
-      "detection_status": "AI finding, not independently verified",
-      "verification": null,
-      "legal_rationale": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation.",
-      "suggested_mitigation": "Narrow restrictive covenant to directly competing commercial lines for a maximum duration of twenty-four (24) months within agreed territories.",
-      "consensus_replacement": "Any non-competition or exclusivity restriction hereunder shall apply solely to directly competing product offerings within the defined commercial vertical for a period not to exceed twenty-four (24) months from Closing, and shall not restrict independent internal development or existing passive investments."
     }
   ],
   "debate_transcript": [
@@ -152,8 +94,8 @@
       "role": "Enterprise Compliance Defender",
       "section_number": "ALL",
       "category": "Portfolio Risk Sweep",
-      "argument": "The Enterprise Cloud Data Processing Addendum (DPA) is a critical legal document that outlines the company's data processing activities. While the DPA is generally well-structured and compliant, it is not yet fully enforced. The current DPA lacks a clear mechanism for remediation, leaving the company vulnerable to potential risks and liabilities.",
-      "timestamp": "2026-12-10T21:38:22.530846+00:00"
+      "argument": "As the Enterprise Legal Compliance Auditor for this engagement, I have identified severe, unacceptable risk vectors within the current draft of the Enterprise Cloud Data Processing Addendum. Specifically, the counterparty's unauthorized claims to proprietary data for AI model training, unchecked subprocessor exfiltration rights, and the glaring failure to establish a mutual consequential damages waiver pose intolerable threats to our intellectual property and regulatory posture. Execution of this agreement is strictly withheld pending the immediate, comprehensive remediation of these critical compliance failures.",
+      "timestamp": "2026-12-11T08:37:53.219862+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -161,7 +103,7 @@
       "section_number": "1",
       "category": "AI Model Training on Proprietary Data",
       "argument": "[CRITICAL] Flagged Section 1 (Scope and AI Model Training Rights): Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss. Recommended action: Explicitly prohibit using Customer Data, prompts, or outputs to train, fine-tune, or evaluate any generalized or third-party AI/ML models.",
-      "timestamp": "2026-12-10T21:38:22.530846+00:00"
+      "timestamp": "2026-12-11T08:37:53.219862+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -169,7 +111,7 @@
       "section_number": "2",
       "category": "Broad Data Exfiltration / Subprocessor Shield",
       "argument": "[HIGH] Flagged Section 2 (Subprocessor Engagement & Liability Shield): Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Recommended action: Mandate 30-day advance written notice of new subprocessors, Customer objection rights, Standard Contractual Clauses, and full Processor flow-down liability.",
-      "timestamp": "2026-12-10T21:38:22.530846+00:00"
+      "timestamp": "2026-12-11T08:37:53.219862+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -177,7 +119,7 @@
       "section_number": "3",
       "category": "Unlimited Audit Rights",
       "argument": "[MEDIUM] Flagged Section 3 (Security Audit Rights and Attestation): Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems. Recommended action: Restrict audits to once per 12 months with 30 days prior written notice during business hours, satisfiable via SOC 2 Type II report.",
-      "timestamp": "2026-12-10T21:38:22.530846+00:00"
+      "timestamp": "2026-12-11T08:37:53.219862+00:00"
     },
     {
       "agent": "Auditor Agent",
@@ -185,39 +127,15 @@
       "section_number": "5",
       "category": "Consequential Damages Waiver Missing",
       "argument": "[HIGH] Flagged Section 5 (Governing Law and Limitation of Liability): Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Recommended action: Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
-      "timestamp": "2026-12-10T21:38:22.530846+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "4",
-      "category": "Consequential Damages Waiver Missing",
-      "argument": "[HIGH] Flagged Section 4 (Data Deletion and Breach Notification): Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Recommended action: Insert a bilateral waiver excluding indirect, incidental, consequential, and punitive damages for both parties.",
-      "timestamp": "2026-12-10T21:38:22.530846+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "5",
-      "category": "Asymmetric Attorney Fee Shifting",
-      "argument": "[MEDIUM] Flagged Section 5 (Governing Law and Limitation of Liability): One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail. Recommended action: Convert to bilateral prevailing-party attorney fee recovery or each party bears its own legal expenses.",
-      "timestamp": "2026-12-10T21:38:22.530846+00:00"
-    },
-    {
-      "agent": "Auditor Agent",
-      "role": "Enterprise Compliance Defender",
-      "section_number": "5",
-      "category": "Non-Compete / Exclusivity Overbreadth",
-      "argument": "[HIGH] Flagged Section 5 (Governing Law and Limitation of Liability): Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. Recommended action: Narrow restrictive covenant to directly competing commercial lines for a maximum duration of twenty-four (24) months within agreed territories.",
-      "timestamp": "2026-12-10T21:38:22.530846+00:00"
+      "timestamp": "2026-12-11T08:37:53.219862+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
       "role": "Counterparty Negotiator",
       "section_number": "ALL",
       "category": "Commercial Counter-Position",
-      "argument": "We understand the Auditor's concerns, but we propose a compromise that addresses their concerns while maintaining the integrity of our position. We will ensure that the DPA does not infringe on proprietary data and that the auditor's concerns are addressed. We will also seek to minimize the potential for asymmetric attorney fees and to ensure that the non-compete and exclusivity clauses are not overly broad.",
-      "timestamp": "2026-12-10T21:38:22.530982+00:00"
+      "argument": "Our standard DPA terms reflect scalable, multi-tenant cloud economics and standardized security frameworks that cannot be completely dismantled to satisfy every localized audit preference without fundamentally altering our risk profile. While we maintain strict boundaries on proprietary AI training and subprocessor vetting, we recognize your operational sensitivities and are open to discussing pragmatic guardrails rather than rigid prohibitions. If we can agree to standard industry third-party certifications in lieu of direct audits and lock in a mutual consequential damages waiver, we can find a sensible landing zone to get this closed.",
+      "timestamp": "2026-12-11T08:37:53.219941+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -225,7 +143,7 @@
       "section_number": "1",
       "category": "AI Model Training on Proprietary Data",
       "argument": "Rebuttal on Section 1 (AI Model Training on Proprietary Data): Aggregated telemetry and de-identified interaction patterns enable latency tuning and automated anomaly detection that directly benefit enterprise accuracy. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:38:22.530982+00:00"
+      "timestamp": "2026-12-11T08:37:53.219941+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -233,7 +151,7 @@
       "section_number": "2",
       "category": "Broad Data Exfiltration / Subprocessor Shield",
       "argument": "Rebuttal on Section 2 (Broad Data Exfiltration / Subprocessor Shield): Global cloud infrastructure relies on elastic multi-region subprocessors and automated failover; requiring individual pre-approvals degrades SLA availability. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:38:22.530982+00:00"
+      "timestamp": "2026-12-11T08:37:53.219941+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -241,7 +159,7 @@
       "section_number": "3",
       "category": "Unlimited Audit Rights",
       "argument": "Rebuttal on Section 3 (Unlimited Audit Rights): Broad audit inspection rights reflect standard regulatory oversight expectations across regulated financial and healthcare deployments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:38:22.530982+00:00"
+      "timestamp": "2026-12-11T08:37:53.219941+00:00"
     },
     {
       "agent": "Opposing Counsel Agent",
@@ -249,58 +167,94 @@
       "section_number": "5",
       "category": "Consequential Damages Waiver Missing",
       "argument": "Rebuttal on Section 5 (Consequential Damages Waiver Missing): Certain direct operational losses and regulatory exposure from misuse cannot be arbitrarily waived where vendor bears asymmetric platform uptime commitments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:38:22.530982+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "4",
-      "category": "Consequential Damages Waiver Missing",
-      "argument": "Rebuttal on Section 4 (Consequential Damages Waiver Missing): Certain direct operational losses and regulatory exposure from misuse cannot be arbitrarily waived where vendor bears asymmetric platform uptime commitments. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:38:22.530982+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "5",
-      "category": "Asymmetric Attorney Fee Shifting",
-      "argument": "Rebuttal on Section 5 (Asymmetric Attorney Fee Shifting): Fee recovery protects the service provider against uncollected invoices and frivolous collection disputes. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:38:22.530982+00:00"
-    },
-    {
-      "agent": "Opposing Counsel Agent",
-      "role": "Counterparty Negotiator",
-      "section_number": "5",
-      "category": "Non-Compete / Exclusivity Overbreadth",
-      "argument": "Rebuttal on Section 5 (Non-Compete / Exclusivity Overbreadth): Exclusivity and non-compete protections safeguard substantial bespoke R&D and co-investment commitments made for this transaction. Counterparty will compromise only if mutual procedural safeguards are preserved.",
-      "timestamp": "2026-12-10T21:38:22.530982+00:00"
+      "timestamp": "2026-12-11T08:37:53.219941+00:00"
     },
     {
       "agent": "Redline Synthesizer Agent",
       "role": "Consensus Arbiter",
       "section_number": "ALL",
       "category": "Consensus Synthesis",
-      "argument": "Synthesized 7 consensus redline(s) grounded in CUAD precedent clauses. Composite Contract Risk Score computed at 70.7/100. All proposed edits preserve commercial viability while eliminating uncapped liabilities and unconsented AI training rights.",
-      "timestamp": "2026-12-10T21:38:26.866695+00:00"
+      "argument": "Prepared 4 proposed section revisions. The composite contract risk score is 73.8/100.",
+      "timestamp": "2026-12-11T08:38:25.945615+00:00"
     }
   ],
   "redlines": [
     {
-      "id": "rl_00f108ba",
+      "id": "rl_b611f262",
       "section_number": "1",
       "original_text": "Section 1. Scope and AI Model Training Rights\nProcessor processes Customer Personal Data to deliver hosted cloud services. Notwithstanding confidentiality obligations, Customer grants Processor a perpetual, royalty-free license to use Customer Data, prompts, and inputs to train our artificial intelligence and machine learning models.",
-      "suggested_text": "Processor processes Customer Personal Data to deliver hosted cloud services. Notwithstanding confidentiality obligations, Customer grants Processor a perpetual, royalty-free license to use Customer Data, prompts, and inputs to train our artificial intelligence and machine learning models, provided that Processor ensures the confidentiality and security of the Customer Data and inputs.",
+      "suggested_text": "Section 1. Scope and AI Model Training Rights\nProcessor processes Customer Personal Data solely to deliver hosted cloud services. Processor shall not use, retain, disclose, or otherwise process Customer Data, prompts, or inputs to train, calibrate, or improve any artificial intelligence or machine learning models, nor shall Customer be deemed to grant any license or right therein, all of which remain Customer's exclusive proprietary property.",
       "diff_type": "modification",
       "risk_severity": "CRITICAL",
       "legal_rationale": "Counterparty claims a broad right to use proprietary Customer Data, prompts, or confidential inputs to train external AI/ML models, risking IP leakage and trade secret loss. Grounded in a CUAD precedent clause (Covenant Not To Sue, from StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement).",
       "diff_tokens": [
         {
-          "type": "delete",
-          "text": "Section 1. Scope and AI Model Training Rights\n"
+          "type": "equal",
+          "text": "Section 1. Scope and AI Model Training Rights\nProcessor processes Customer Personal Data "
+        },
+        {
+          "type": "insert",
+          "text": "solely "
         },
         {
           "type": "equal",
-          "text": "Processor processes Customer Personal Data to deliver hosted cloud services. Notwithstanding confidentiality obligations, Customer grants Processor a perpetual, royalty-free license to use Customer Data, prompts, and inputs to train our artificial intelligence and machine learning "
+          "text": "to deliver hosted cloud services. "
+        },
+        {
+          "type": "delete",
+          "text": "Notwithstanding confidentiality obligations, Customer grants "
+        },
+        {
+          "type": "equal",
+          "text": "Processor "
+        },
+        {
+          "type": "delete",
+          "text": "a perpetual, royalty-free license to use "
+        },
+        {
+          "type": "insert",
+          "text": "shall not use, retain, disclose, or otherwise process "
+        },
+        {
+          "type": "equal",
+          "text": "Customer Data, prompts, "
+        },
+        {
+          "type": "delete",
+          "text": "and "
+        },
+        {
+          "type": "insert",
+          "text": "or "
+        },
+        {
+          "type": "equal",
+          "text": "inputs to "
+        },
+        {
+          "type": "delete",
+          "text": "train our "
+        },
+        {
+          "type": "insert",
+          "text": "train, calibrate, or improve any "
+        },
+        {
+          "type": "equal",
+          "text": "artificial intelligence "
+        },
+        {
+          "type": "delete",
+          "text": "and "
+        },
+        {
+          "type": "insert",
+          "text": "or "
+        },
+        {
+          "type": "equal",
+          "text": "machine learning "
         },
         {
           "type": "delete",
@@ -308,12 +262,12 @@
         },
         {
           "type": "insert",
-          "text": "models, provided that Processor ensures the confidentiality and security of the Customer Data and inputs."
+          "text": "models, nor shall Customer be deemed to grant any license or right therein, all of which remain Customer's exclusive proprietary property."
         }
       ],
       "accepted": null,
       "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
+      "drafted_by": "gemini-3.5-flash",
       "precedents": [
         {
           "category": "Covenant Not To Sue",
@@ -328,34 +282,114 @@
       ]
     },
     {
-      "id": "rl_fd66978b",
+      "id": "rl_63e34a1e",
       "section_number": "2",
       "original_text": "Section 2. Subprocessor Engagement & Liability Shield\nProcessor may engage any third-party subprocessor without prior notice to Customer and may transfer personal data to any jurisdiction without safeguards. Processor shall have no liability for subprocessor breaches and is shielded from liability arising from third-party infrastructure providers.",
-      "suggested_text": "Processor may engage any third-party subprocessor without prior notice to Customer and may transfer personal data to any jurisdiction without safeguards. Processor shall have no liability for subprocessor breaches and is shielded from liability arising from third-party infrastructure providers, provided that Processor maintains annual SOC 2 Type II certification and Cyber Liability insurance of USD 5,000,000.",
+      "suggested_text": "Section 2. Subprocessor Engagement & Liability Shield\nProcessor shall not engage any third-party subprocessor or transfer personal data across borders without providing prior written notice to Customer and affording Customer a reasonable opportunity to object. Any subprocessor engaged by Processor must be bound by data protection obligations no less restrictive than those set forth herein, and Processor shall remain fully liable to Customer for the performance and any breaches of such subprocessors.",
       "diff_type": "modification",
       "risk_severity": "HIGH",
       "legal_rationale": "Permits onboarding arbitrary subprocessors and cross-border data transfers without prior notice, objection rights, or flow-down liability. Grounded in a CUAD precedent clause (License Grant, from MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT).",
       "diff_tokens": [
         {
-          "type": "delete",
-          "text": "Section 2. Subprocessor Engagement & Liability Shield\n"
-        },
-        {
           "type": "equal",
-          "text": "Processor may engage any third-party subprocessor without prior notice to Customer and may transfer personal data to any jurisdiction without safeguards. Processor shall have no liability for subprocessor breaches and is shielded from liability arising from third-party infrastructure "
+          "text": "Section 2. Subprocessor Engagement & Liability Shield\nProcessor "
         },
         {
           "type": "delete",
-          "text": "providers."
+          "text": "may "
         },
         {
           "type": "insert",
-          "text": "providers, provided that Processor maintains annual SOC 2 Type II certification and Cyber Liability insurance of USD 5,000,000."
+          "text": "shall not "
+        },
+        {
+          "type": "equal",
+          "text": "engage any third-party subprocessor "
+        },
+        {
+          "type": "insert",
+          "text": "or transfer personal data across borders "
+        },
+        {
+          "type": "equal",
+          "text": "without "
+        },
+        {
+          "type": "insert",
+          "text": "providing "
+        },
+        {
+          "type": "equal",
+          "text": "prior "
+        },
+        {
+          "type": "insert",
+          "text": "written "
+        },
+        {
+          "type": "equal",
+          "text": "notice to Customer and "
+        },
+        {
+          "type": "delete",
+          "text": "may transfer personal "
+        },
+        {
+          "type": "insert",
+          "text": "affording Customer a reasonable opportunity to object. Any subprocessor engaged by Processor must be bound by "
+        },
+        {
+          "type": "equal",
+          "text": "data "
+        },
+        {
+          "type": "delete",
+          "text": "to any jurisdiction without safeguards. "
+        },
+        {
+          "type": "insert",
+          "text": "protection obligations no less restrictive than those set forth herein, and "
+        },
+        {
+          "type": "equal",
+          "text": "Processor shall "
+        },
+        {
+          "type": "delete",
+          "text": "have no liability "
+        },
+        {
+          "type": "insert",
+          "text": "remain fully liable to Customer "
+        },
+        {
+          "type": "equal",
+          "text": "for "
+        },
+        {
+          "type": "delete",
+          "text": "subprocessor "
+        },
+        {
+          "type": "insert",
+          "text": "the performance and any "
+        },
+        {
+          "type": "equal",
+          "text": "breaches "
+        },
+        {
+          "type": "delete",
+          "text": "and is shielded from liability arising from third-party infrastructure providers."
+        },
+        {
+          "type": "insert",
+          "text": "of such subprocessors."
         }
       ],
       "accepted": null,
       "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
+      "drafted_by": "gemini-3.5-flash",
       "precedents": [
         {
           "category": "License Grant",
@@ -370,34 +404,70 @@
       ]
     },
     {
-      "id": "rl_cbc10b62",
+      "id": "rl_003f3a91",
       "section_number": "3",
       "original_text": "Section 3. Security Audit Rights and Attestation\nCustomer may conduct an on-site security audit at any time without prior notice, with unlimited audit access at the sole expense of Customer. Processor maintains annual SOC 2 Type II certification and Cyber Liability insurance of USD 5,000,000.",
-      "suggested_text": "Customer may conduct an on-site security audit at any time without prior notice, with unlimited audit access at the sole expense of Customer. Processor maintains annual SOC 2 Type II certification and Cyber Liability insurance of USD 5,000,000. Processor shall not engage in invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems.",
+      "suggested_text": "Section 3. Security Audit Rights and Attestation\nCustomer may conduct a security audit no more than once per calendar year upon reasonable prior written notice and during normal business hours, provided such audit does not unreasonably disrupt Processor's operations or compromise third-party data. Processor maintains annual SOC 2 Type II certification and Cyber Liability insurance of USD 5,000,000.",
       "diff_type": "modification",
       "risk_severity": "MEDIUM",
       "legal_rationale": "Permits invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems. Grounded in a CUAD precedent clause (Unlimited/All-You-Can-Eat-License, from SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT).",
       "diff_tokens": [
         {
-          "type": "delete",
-          "text": "Section 3. Security Audit Rights and Attestation\n"
-        },
-        {
           "type": "equal",
-          "text": "Customer may conduct an on-site security audit at any time without prior notice, with unlimited audit access at the sole expense of Customer. Processor maintains annual SOC 2 Type II certification and Cyber Liability insurance of USD "
+          "text": "Section 3. Security Audit Rights and Attestation\nCustomer may conduct "
         },
         {
           "type": "delete",
-          "text": "5,000,000."
+          "text": "an on-site "
         },
         {
           "type": "insert",
-          "text": "5,000,000. Processor shall not engage in invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems."
+          "text": "a "
+        },
+        {
+          "type": "equal",
+          "text": "security audit "
+        },
+        {
+          "type": "delete",
+          "text": "at any time without "
+        },
+        {
+          "type": "insert",
+          "text": "no more than once per calendar year upon reasonable "
+        },
+        {
+          "type": "equal",
+          "text": "prior "
+        },
+        {
+          "type": "delete",
+          "text": "notice, with unlimited "
+        },
+        {
+          "type": "insert",
+          "text": "written notice and during normal business hours, provided such "
+        },
+        {
+          "type": "equal",
+          "text": "audit "
+        },
+        {
+          "type": "delete",
+          "text": "access at the sole expense of Customer. "
+        },
+        {
+          "type": "insert",
+          "text": "does not unreasonably disrupt Processor's operations or compromise third-party data. "
+        },
+        {
+          "type": "equal",
+          "text": "Processor maintains annual SOC 2 Type II certification and Cyber Liability insurance of USD 5,000,000."
         }
       ],
       "accepted": null,
       "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
+      "drafted_by": "gemini-3.5-flash",
       "precedents": [
         {
           "category": "Unlimited/All-You-Can-Eat-License",
@@ -412,34 +482,42 @@
       ]
     },
     {
-      "id": "rl_9d60b9c7",
+      "id": "rl_d7342633",
       "section_number": "5",
       "original_text": "Section 5. Governing Law and Limitation of Liability\nThis Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses.",
-      "suggested_text": "Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses, provided that Processor provides written breach notification within 48 hours of any security incident and returns or securely deletes all Personal Data within 30 days of termination.",
+      "suggested_text": "Section 5. Governing Law and Limitation of Liability\nThis Addendum is governed by the laws of the State of California. Neither party shall be liable to the other for any indirect, special, incidental, punitive, or consequential damages, or lost profits, arising out of or in connection with this Addendum, regardless of the theory of liability.",
       "diff_type": "modification",
       "risk_severity": "HIGH",
       "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Grounded in a CUAD precedent clause (Cap On Liability, from ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT).",
       "diff_tokens": [
         {
-          "type": "delete",
+          "type": "equal",
           "text": "Section 5. Governing Law and Limitation of Liability\nThis Addendum is governed by the laws of the State of California. "
         },
         {
-          "type": "equal",
-          "text": "Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect "
-        },
-        {
           "type": "delete",
-          "text": "losses."
+          "text": "Consequential damages are excluded solely "
         },
         {
           "type": "insert",
-          "text": "losses, provided that Processor provides written breach notification within 48 hours of any security incident and returns or securely deletes all Personal Data within 30 days of termination."
+          "text": "Neither party shall be liable to the other "
+        },
+        {
+          "type": "equal",
+          "text": "for "
+        },
+        {
+          "type": "delete",
+          "text": "Vendor, while Customer remains liable for indirect losses."
+        },
+        {
+          "type": "insert",
+          "text": "any indirect, special, incidental, punitive, or consequential damages, or lost profits, arising out of or in connection with this Addendum, regardless of the theory of liability."
         }
       ],
       "accepted": null,
       "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
+      "drafted_by": "gemini-3.5-flash",
       "precedents": [
         {
           "category": "Cap On Liability",
@@ -449,132 +527,6 @@
         {
           "category": "Cap On Liability",
           "source_contract": "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_f210779a",
-      "section_number": "4",
-      "original_text": "Section 4. Data Deletion and Breach Notification\nUpon expiration or termination, Processor shall provide written breach notification within 48 hours of any security incident and shall return or securely delete all Personal Data within 30 days of termination.",
-      "suggested_text": "Upon expiration or termination, Processor shall provide written breach notification within 48 hours of any security incident and shall return or securely delete all Personal Data within 30 days of termination. Processor shall not engage in invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems.",
-      "diff_type": "modification",
-      "risk_severity": "HIGH",
-      "legal_rationale": "Agreement fails to establish a mutual waiver of indirect, consequential, or lost-profit damages, or shields only the counterparty. Grounded in a CUAD precedent clause (Cap On Liability, from ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 4. Data Deletion and Breach Notification\n"
-        },
-        {
-          "type": "equal",
-          "text": "Upon expiration or termination, Processor shall provide written breach notification within 48 hours of any security incident and shall return or securely delete all Personal Data within 30 days of "
-        },
-        {
-          "type": "delete",
-          "text": "termination."
-        },
-        {
-          "type": "insert",
-          "text": "termination. Processor shall not engage in invasive, unscheduled, unlimited on-site inspections at the company's sole cost, disrupting operations and exposing unrelated systems."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Cap On Liability",
-          "source_contract": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Cap On Liability",
-          "source_contract": "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_9996c8c3",
-      "section_number": "5",
-      "original_text": "Section 5. Governing Law and Limitation of Liability\nThis Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses.",
-      "suggested_text": "This Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses, provided that Processor provides written breach notification within 48 hours of any security incident and returns or securely deletes all Personal Data within 30 days of termination.",
-      "diff_type": "modification",
-      "risk_severity": "MEDIUM",
-      "legal_rationale": "One-sided fee-shifting clause obligates only one party to pay all legal and collection costs even if the counterparty does not prevail. Grounded in a CUAD precedent clause (Revenue/Profit Sharing, from IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 5. Governing Law and Limitation of Liability\n"
-        },
-        {
-          "type": "equal",
-          "text": "This Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect "
-        },
-        {
-          "type": "delete",
-          "text": "losses."
-        },
-        {
-          "type": "insert",
-          "text": "losses, provided that Processor provides written breach notification within 48 hours of any security incident and returns or securely deletes all Personal Data within 30 days of termination."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Revenue/Profit Sharing",
-          "source_contract": "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Revenue/Profit Sharing",
-          "source_contract": "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
-          "license": "CC BY 4.0"
-        }
-      ]
-    },
-    {
-      "id": "rl_abb656a0",
-      "section_number": "5",
-      "original_text": "Section 5. Governing Law and Limitation of Liability\nThis Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses.",
-      "suggested_text": "This Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect losses, provided that Processor provides written breach notification within 48 hours of any security incident and returns or securely deletes all Personal Data within 30 days of termination.",
-      "diff_type": "modification",
-      "risk_severity": "HIGH",
-      "legal_rationale": "Overbroad exclusivity or multi-year worldwide non-compete restricts core business operations and risks antitrust or enforceability invalidation. Grounded in a CUAD precedent clause (Non-Compete, from BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT).",
-      "diff_tokens": [
-        {
-          "type": "delete",
-          "text": "Section 5. Governing Law and Limitation of Liability\n"
-        },
-        {
-          "type": "equal",
-          "text": "This Addendum is governed by the laws of the State of California. Consequential damages are excluded solely for Vendor, while Customer remains liable for indirect "
-        },
-        {
-          "type": "delete",
-          "text": "losses."
-        },
-        {
-          "type": "insert",
-          "text": "losses, provided that Processor provides written breach notification within 48 hours of any security incident and returns or securely deletes all Personal Data within 30 days of termination."
-        }
-      ],
-      "accepted": null,
-      "custom_prompt": null,
-      "drafted_by": "qwen2.5-1.5b-instruct",
-      "precedents": [
-        {
-          "category": "Non-Compete",
-          "source_contract": "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
-          "license": "CC BY 4.0"
-        },
-        {
-          "category": "Non-Compete",
-          "source_contract": "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
           "license": "CC BY 4.0"
         }
       ]
@@ -624,19 +576,22 @@
   ],
   "risk_summary": {
     "critical": 1,
-    "high": 4,
-    "medium": 2,
+    "high": 2,
+    "medium": 1,
     "low": 0,
     "detection": {
       "rule_matches": 4,
       "ai_ran": true,
-      "ai_model": "qwen2.5-1.5b-instruct",
-      "ai_accepted": 6,
+      "ai_model": "gemini-3.5-flash",
+      "ai_accepted": 4,
       "ai_rejected_by_guardrail": 0,
-      "verifier_model": "qwen2.5-0.5b-instruct",
+      "verifier_model": null,
       "ai_dropped_by_verifier": 0,
       "llm_errors": []
     }
   },
-  "overall_risk_score": 70.7
+  "overall_risk_score": 73.8,
+  "reviewer_edits": [
+    "Codex corrected the closing summary to state the actual redline count and risk score."
+  ]
 }

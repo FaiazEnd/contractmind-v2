@@ -1,0 +1,58 @@
+{
+  "technova_ma_acquisition.pdf": {
+    "2026-12-10T21:34:55.925987+00:00": {
+      "models": [
+        "qwen2.5-0.5b-instruct",
+        "qwen2.5-1.5b-instruct"
+      ],
+      "reviewer_edits": [
+        "On December 11, 2026, Codex removed one unsupported AI-training finding and its redline, then updated the debate summary and risk score."
+      ]
+    }
+  },
+  "enterprise_cloud_dpa.pdf": {
+    "2026-12-10T21:45:23.191682+00:00": {
+      "models": [
+        "qwen2.5-0.5b-instruct",
+        "qwen2.5-1.5b-instruct"
+      ],
+      "reviewer_edits": []
+    }
+  },
+  "strategic_joint_ip_agreement.pdf": {
+    "2026-12-10T21:50:04.085053+00:00": {
+      "models": [
+        "qwen2.5-0.5b-instruct",
+        "qwen2.5-1.5b-instruct"
+      ],
+      "reviewer_edits": []
+    }
+  },
+  "enterprise_master_services_msa.pdf": {
+    "2026-12-10T21:48:18.968454+00:00": {
+      "models": [
+        "qwen2.5-0.5b-instruct",
+        "qwen2.5-1.5b-instruct"
+      ],
+      "reviewer_edits": []
+    }
+  },
+  "apexai_enterprise_saas.pdf": {
+    "2026-12-10T21:47:49.638679+00:00": {
+      "models": [
+        "qwen2.5-0.5b-instruct",
+        "qwen2.5-1.5b-instruct"
+      ],
+      "reviewer_edits": []
+    }
+  },
+  "mutual_confidentiality_nda.pdf": {
+    "2026-12-10T21:50:13.950391+00:00": {
+      "models": [
+        "qwen2.5-0.5b-instruct",
+        "qwen2.5-1.5b-instruct"
+      ],
+      "reviewer_edits": []
+    }
+  }
+}
