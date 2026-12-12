@@ -215,23 +215,23 @@
             <span class="truncate">AI Copilot</span>
           </button>
 
-          <button @click="view = 'audit'; loadAuditSummary(); window.scrollTo({top: 0, behavior: 'smooth'})"
+          <button @click="openReportsPage()"
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition text-left"
                   :class="view === 'audit' ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
             <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">analytics</span>
             <span class="truncate">Reports &amp; Analytics</span>
           </button>
 
-          <button @click="openSidebarPlaybooks()"
+          <button @click="openPlaybooksPage()"
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition text-left"
-                  :class="view === 'studio' && studioTab === 'playbook' ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
+                  :class="view === 'playbooks' ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
             <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">menu_book</span>
             <span class="truncate">Playbooks</span>
           </button>
 
-          <button @click="openLLMSettings()"
+          <button @click="openSettingsPage()"
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition text-left"
-                  :class="settingsOpen ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
+                  :class="view === 'settings' ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
             <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">settings</span>
             <span class="truncate">Settings</span>
           </button>
@@ -1185,84 +1185,344 @@
     </template>
   </main>
 
-  <main x-show="view === 'audit'" x-cloak class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-6">
+  <!-- ============================ REPORTS & ANALYTICS ============================ -->
+  <main x-show="view === 'audit'" x-cloak class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-8 space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <div class="text-xs font-mono uppercase tracking-wider text-brand-600 font-bold">Telemetry &amp; Cost Governance</div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-ink-900">Agent Execution &amp; Token Audits</h1>
+        <h1 class="text-2xl font-bold text-ink-900">Risk overview &amp; obligations</h1>
+        <p class="text-sm text-ink-500 mt-1" x-text="activeContract ? (activeContract.title + ' · Prioritized findings, missing protections, and extracted operational deadlines.') : 'Select or analyze a contract to inspect risk findings and operational deadlines.'"></p>
       </div>
-      <button @click="resetTelemetry()" class="px-4 py-2 rounded-full bg-white border border-sand-200 hover:border-rose-300 text-xs font-bold text-rose-600 transition self-start">
-        <i class="fa-solid fa-trash-can mr-1.5"></i>Reset Telemetry
-      </button>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- 4 KPI Cards -->
-      <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="bg-white border border-sand-200 rounded-[24px] p-5">
-          <div class="text-xs text-ink-500 font-semibold">Total Agent Runs</div>
-          <div class="text-3xl font-extrabold font-mono text-ink-900 mt-1" x-text="auditSummary.total_runs || 0"></div>
-        </div>
-        <div class="bg-white border border-sand-200 rounded-[24px] p-5">
-          <div class="text-xs text-ink-500 font-semibold">Total Tokens Consumed</div>
-          <div class="text-3xl font-extrabold font-mono text-ink-900 mt-1" x-text="(auditSummary.total_tokens || 0).toLocaleString()"></div>
-        </div>
-        <div class="bg-white border border-sand-200 rounded-[24px] p-5">
-          <div class="text-xs text-ink-500 font-semibold">Average Node Latency</div>
-          <div class="text-3xl font-extrabold font-mono text-brand-600 mt-1" x-text="(auditSummary.average_latency_ms || 0) + ' ms'"></div>
-        </div>
-        <div class="bg-white border border-sand-200 rounded-[24px] p-5">
-          <div class="text-xs text-ink-500 font-semibold">Estimated Total Cost (USD)</div>
-          <div class="text-3xl font-extrabold font-mono text-emerald-700 mt-1" x-text="'$' + Number(auditSummary.total_cost_usd || 0).toFixed(5)"></div>
-        </div>
-      </div>
-
-      <!-- Warm Linen Workspace Summary Receipt Card -->
-      <div class="lg:col-span-4 bg-sand-50 border border-sand-200 rounded-[24px] p-6 flex flex-col justify-between space-y-4">
-        <div>
-          <div class="text-xs font-mono uppercase tracking-wider text-ink-500 font-bold mb-3">Workspace Summary</div>
-          <div class="space-y-2.5 text-sm">
-            <div class="flex justify-between"><span class="text-ink-500">Analyzed Contracts</span><span class="font-bold font-mono text-ink-900" x-text="auditSummary.analyzed_contracts || 0"></span></div>
-            <div class="flex justify-between"><span class="text-ink-500">Total Tokens</span><span class="font-bold font-mono text-ink-900" x-text="(auditSummary.total_tokens || 0).toLocaleString()"></span></div>
-            <div class="flex justify-between"><span class="text-ink-500">Active Engine</span><span class="font-bold font-mono text-ink-900" x-text="auditSummary.active_engine || 'gemini-2.5-flash'"></span></div>
-            <div class="flex justify-between pt-2 border-t border-sand-200"><span class="text-ink-500">Total Cost</span><span class="font-extrabold font-mono text-brand-600" x-text="'$' + Number(auditSummary.total_cost_usd || 0).toFixed(5)"></span></div>
-          </div>
-        </div>
-        <button @click="openDealRoom()" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shadow-xs">
-          Open Cross-Doc Deal Room
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <select x-show="contracts.length" :value="activeContract?.id || ''" @change="selectContractById($event.target.value)"
+                class="rounded-xl bg-white border border-sand-200 px-3 py-2 text-xs font-semibold text-ink-900 focus:outline-none focus:border-brand-600">
+          <option value="" disabled>Select contract...</option>
+          <template x-for="c in contracts" :key="c.id"><option :value="c.id" x-text="c.title"></option></template>
+        </select>
+        <button x-show="activeContract" @click="downloadExport('calendar')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shadow-xs">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">event</span>
+          <span>Export calendar (.ics)</span>
         </button>
       </div>
     </div>
 
-    <!-- Audit Log Table -->
-    <div class="bg-white border border-sand-200 rounded-[24px] overflow-hidden">
+    <!-- Risk Score & Severity Breakdown -->
+    <section x-show="activeContract" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <article class="lg:col-span-4 rounded-2xl bg-white border border-sand-200 p-6 flex flex-col justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold text-ink-500">Composite risk score</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span class="text-4xl font-extrabold text-ink-900 tabular-nums" x-text="Math.round(activeContract?.overall_risk_score || 0)"></span>
+            <span class="text-sm text-ink-500" x-text="'/ 100 · ' + riskLevelLabel(activeContract?.overall_risk_score)"></span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-500">Decision support only—not a probability of loss or a legal opinion.</p>
+      </article>
+
+      <article class="lg:col-span-8 rounded-2xl bg-white border border-sand-200 p-6 flex flex-col justify-between gap-4">
+        <h2 class="text-sm font-bold text-ink-900">Findings by severity</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-xl bg-rose-50 text-rose-900 p-3.5 border border-rose-100">
+            <p class="text-[11px] font-semibold">Critical</p>
+            <p class="text-2xl font-bold tabular-nums mt-0.5" x-text="activeContract?.risk_summary?.critical || 0"></p>
+          </div>
+          <div class="rounded-xl bg-amber-50 text-amber-900 p-3.5 border border-amber-100">
+            <p class="text-[11px] font-semibold">High</p>
+            <p class="text-2xl font-bold tabular-nums mt-0.5" x-text="activeContract?.risk_summary?.high || 0"></p>
+          </div>
+          <div class="rounded-xl bg-sand-100 text-ink-900 p-3.5 border border-sand-200">
+            <p class="text-[11px] font-semibold">Medium</p>
+            <p class="text-2xl font-bold tabular-nums mt-0.5" x-text="activeContract?.risk_summary?.medium || 0"></p>
+          </div>
+          <div class="rounded-xl bg-emerald-50 text-emerald-900 p-3.5 border border-emerald-100">
+            <p class="text-[11px] font-semibold">Low</p>
+            <p class="text-2xl font-bold tabular-nums mt-0.5" x-text="activeContract?.risk_summary?.low || 0"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Obligations & Deadlines Matrix -->
+    <section x-show="activeContract" class="rounded-2xl bg-white border border-sand-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-sand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-ink-900">Obligations &amp; deadlines</h2>
+          <p class="text-xs text-ink-500">Import the .ics export into Outlook, Google Calendar, or Apple Calendar.</p>
+        </div>
+        <input type="search" x-model="obligationFilter" aria-label="Filter obligations" placeholder="Filter obligations..."
+               class="rounded-xl bg-sand-50 border border-sand-200 px-3 py-1.5 text-xs text-ink-900 focus:outline-none focus:border-brand-600" />
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-sand-50 border-b border-sand-200 text-xs font-semibold text-ink-500">
+              <th class="px-6 py-3">Obligation</th>
+              <th class="px-4 py-3">Obligor → Recipient</th>
+              <th class="px-4 py-3">Due date / Hint</th>
+              <th class="px-4 py-3">Clause</th>
+              <th class="px-6 py-3">Breach consequence</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-sand-200 text-xs">
+            <template x-for="(ob, idx) in filteredObligations" :key="idx">
+              <tr class="hover:bg-sand-50/70">
+                <td class="px-6 py-4">
+                  <p class="font-semibold text-ink-900" x-text="ob.obligation_type"></p>
+                  <p class="text-ink-500 mt-0.5" x-text="ob.description"></p>
+                </td>
+                <td class="px-4 py-4 text-ink-700" x-text="ob.obligor + ' → ' + ob.recipient"></td>
+                <td class="px-4 py-4 font-mono text-ink-900" x-text="ob.due_date_or_trigger"></td>
+                <td class="px-4 py-4 font-mono text-brand-600" x-text="ob.clause_reference"></td>
+                <td class="px-6 py-4 text-ink-700" x-text="ob.penalty_for_breach"></td>
+              </tr>
+            </template>
+            <tr x-show="!filteredObligations.length">
+              <td colspan="5" class="px-6 py-6 text-center text-ink-500">No obligations match your filter.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Agent Execution & Token Audit Log Table -->
+    <section class="rounded-2xl bg-white border border-sand-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-sand-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-ink-900">Agent execution &amp; token audits</h2>
+          <p class="text-xs text-ink-500" x-text="(auditSummary.total_tokens || 0).toLocaleString() + ' total tokens · avg ' + Math.round(auditSummary.average_latency_ms || 0) + ' ms · $' + Number(auditSummary.total_cost_usd || 0).toFixed(4) + ' est. cost'"></p>
+        </div>
+        <button @click="openDealRoom()" class="px-3.5 py-1.5 rounded-xl bg-sand-50 hover:bg-sand-100 border border-sand-200 text-xs font-semibold text-ink-900 transition">
+          Open Cross-Doc Deal Room
+        </button>
+      </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead class="bg-sand-50 border-b border-sand-200 text-ink-500 uppercase font-mono">
             <tr>
-              <th class="px-4 py-3">Agent</th>
+              <th class="px-6 py-3">Agent</th>
               <th class="px-4 py-3">Action</th>
               <th class="px-4 py-3">Model</th>
               <th class="px-4 py-3">Tokens</th>
               <th class="px-4 py-3">Latency</th>
-              <th class="px-4 py-3">Cost (USD)</th>
+              <th class="px-6 py-3">Cost (USD)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-sand-200">
             <template x-for="log in (auditSummary.recent_logs || [])" :key="log.id">
               <tr class="hover:bg-sand-50">
-                <td class="px-4 py-3 font-semibold text-ink-900" x-text="log.agent_name"></td>
+                <td class="px-6 py-3 font-semibold text-ink-900" x-text="log.agent_name"></td>
                 <td class="px-4 py-3 text-ink-700 font-mono" x-text="log.action"></td>
                 <td class="px-4 py-3 font-mono text-brand-700" x-text="log.model_name"></td>
                 <td class="px-4 py-3 font-mono" x-text="log.total_tokens"></td>
                 <td class="px-4 py-3 font-mono" x-text="log.latency_ms + ' ms'"></td>
-                <td class="px-4 py-3 font-mono" x-text="'$' + Number(log.estimated_cost_usd).toFixed(6)"></td>
+                <td class="px-6 py-3 font-mono" x-text="'$' + Number(log.estimated_cost_usd).toFixed(6)"></td>
               </tr>
             </template>
+            <tr x-show="!(auditSummary.recent_logs && auditSummary.recent_logs.length)">
+              <td colspan="6" class="px-6 py-6 text-center text-ink-500">No live agent telemetry recorded yet.</td>
+            </tr>
           </tbody>
         </table>
       </div>
+    </section>
+  </main>
+
+  <!-- ============================ PLAYBOOKS ============================ -->
+  <main x-show="view === 'playbooks'" x-cloak class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-8 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-ink-900">Corporate playbooks</h1>
+        <p class="text-sm text-ink-500 mt-1">Define standard commercial positions, unacceptable terms, and preferred fallbacks for automated compliance scoring.</p>
+      </div>
+      <button @click="createPlaybookOpen = !createPlaybookOpen" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shadow-xs self-start sm:self-auto">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+        <span>Create playbook</span>
+      </button>
     </div>
+
+    <!-- Create Playbook Form -->
+    <form x-show="createPlaybookOpen" x-cloak @submit.prevent="createPlaybook()" class="rounded-2xl bg-white border border-sand-200 p-6 space-y-4">
+      <h2 class="text-base font-bold text-ink-900">New corporate playbook</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="text-xs font-semibold text-ink-700 block">Playbook name
+          <input type="text" required x-model="newPlaybookForm.name" placeholder="e.g., Enterprise SaaS Buyer Playbook"
+                 class="mt-1 w-full rounded-xl bg-sand-50 border border-sand-200 px-3 py-2 text-sm text-ink-900 focus:outline-none focus:border-brand-600" />
+        </label>
+        <label class="text-xs font-semibold text-ink-700 block">Description
+          <input type="text" x-model="newPlaybookForm.description" placeholder="Core risk rules for vendor agreements"
+                 class="mt-1 w-full rounded-xl bg-sand-50 border border-sand-200 px-3 py-2 text-sm text-ink-900 focus:outline-none focus:border-brand-600" />
+        </label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <label class="text-xs font-semibold text-ink-700 block">Rule category
+          <input type="text" required x-model="newPlaybookForm.ruleCategory" placeholder="Liability Cap"
+                 class="mt-1 w-full rounded-xl bg-sand-50 border border-sand-200 px-3 py-2 text-xs text-ink-900 focus:outline-none focus:border-brand-600" />
+        </label>
+        <label class="text-xs font-semibold text-ink-700 block">Standard requirement
+          <input type="text" required x-model="newPlaybookForm.ruleRequirement" placeholder="Mutual cap at 2x annual fees"
+                 class="mt-1 w-full rounded-xl bg-sand-50 border border-sand-200 px-3 py-2 text-xs text-ink-900 focus:outline-none focus:border-brand-600" />
+        </label>
+        <label class="text-xs font-semibold text-ink-700 block">Unacceptable terms (comma-separated)
+          <input type="text" x-model="newPlaybookForm.unacceptableTerms" placeholder="unlimited liability, uncapped"
+                 class="mt-1 w-full rounded-xl bg-sand-50 border border-sand-200 px-3 py-2 text-xs text-ink-900 focus:outline-none focus:border-brand-600" />
+        </label>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" @click="createPlaybookOpen = false" class="px-4 py-2 rounded-xl bg-sand-50 border border-sand-200 text-xs font-semibold text-ink-700">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Save playbook</button>
+      </div>
+    </form>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Playbook Library -->
+      <section class="lg:col-span-4 space-y-2.5">
+        <template x-for="pb in playbooks" :key="pb.id">
+          <button type="button" @click="activePlaybookId = pb.id"
+                  class="w-full text-left rounded-2xl bg-white p-4 transition"
+                  :class="activePlaybookObj && activePlaybookObj.id === pb.id ? 'border-2 border-brand-600 shadow-xs' : 'border border-sand-200 hover:border-sand-300'">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-ink-900" x-text="pb.name"></span>
+              <span x-show="pb.is_default" class="px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[10px] font-bold">Default</span>
+            </div>
+            <p class="text-xs text-ink-500 mt-1" x-text="(pb.rules || []).length + ' rules · ' + (pb.description || 'Corporate compliance baseline')"></p>
+          </button>
+        </template>
+      </section>
+
+      <!-- Rule-by-Rule Checklist -->
+      <section class="lg:col-span-8 rounded-2xl bg-white border border-sand-200 p-6">
+        <template x-if="activePlaybookObj">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-sand-200">
+              <div>
+                <h2 class="text-base font-bold text-ink-900" x-text="activePlaybookObj.name"></h2>
+                <p class="text-xs text-ink-500 mt-0.5" x-text="activePlaybookObj.description"></p>
+              </div>
+              <button type="button" @click="selectedPlaybook = activePlaybookObj.name; notify('Selected ' + activePlaybookObj.name + ' for new uploads')"
+                      class="px-3.5 py-1.5 rounded-full bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white text-xs font-bold transition">
+                Use for new uploads
+              </button>
+            </div>
+            <div class="divide-y divide-sand-200">
+              <template x-for="(rule, idx) in (activePlaybookObj.rules || [])" :key="idx">
+                <article class="py-4 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-bold text-ink-900" x-text="(idx + 1) + '. ' + rule.category"></h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" :class="severityBadgeClass(rule.severity_if_missing)" x-text="rule.severity_if_missing || 'HIGH'"></span>
+                  </div>
+                  <p class="text-xs text-ink-500"><strong class="text-ink-900">Requirement:</strong> <span x-text="rule.standard_requirement"></span></p>
+                  <p x-show="rule.unacceptable_terms && rule.unacceptable_terms.length" class="text-xs text-ink-500"><strong class="text-ink-900">Unacceptable:</strong> <span x-text="rule.unacceptable_terms.join(', ')"></span></p>
+                  <p x-show="rule.preferred_fallback" class="text-xs text-ink-500"><strong class="text-ink-900">Preferred fallback:</strong> <span x-text="rule.preferred_fallback"></span></p>
+                </article>
+              </template>
+            </div>
+          </div>
+        </template>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============================ SETTINGS ============================ -->
+  <main x-show="view === 'settings'" x-cloak class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-8 space-y-6">
+    <header>
+      <h1 class="text-2xl font-bold text-ink-900">Settings &amp; usage telemetry</h1>
+      <p class="text-sm text-ink-500 mt-1">Manage workspace preferences, review AI model roles, and inspect usage metrics.</p>
+    </header>
+
+    <!-- Workspace & Security -->
+    <section class="rounded-2xl bg-white border border-sand-200 p-6 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-ink-900">Workspace isolation</h2>
+          <p class="text-xs text-ink-500 mt-0.5">Contracts, Deal Maps, and audit logs are strictly scoped to your authenticated workspace.</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">JWT Active</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-sand-200">
+        <span class="text-xs text-ink-700">Need a refresher on upload, redlines, and exports?</span>
+        <button type="button" @click="startTour()" class="px-3.5 py-1.5 rounded-xl bg-sand-50 hover:bg-sand-100 border border-sand-200 text-xs font-semibold text-ink-900 transition">
+          Reopen guided walkthrough
+        </button>
+      </div>
+    </section>
+
+    <!-- AI Model Roles (Admin Guarded) -->
+    <section class="rounded-2xl bg-white border border-sand-200 p-6 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-ink-900">AI model roles</h2>
+          <p class="text-xs text-ink-500 mt-0.5">Global provider changes require an administrator role. API keys are never displayed in the browser.</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold"
+              :class="canEditLLMConfig ? 'bg-brand-50 text-brand-700' : 'bg-sand-100 text-ink-700'"
+              x-text="canEditLLMConfig ? 'Admin editable' : 'Read-only'"></span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rounded-xl bg-sand-50 border border-sand-200 p-3.5">
+          <p class="text-[11px] font-semibold text-ink-500">Reasoning role</p>
+          <p class="font-mono text-xs font-bold text-ink-900 mt-1" x-text="(llmStatus.roles?.reasoning?.[0]?.model) || llmStatus.active_model || 'gemini-3.5-flash'"></p>
+          <p class="text-[11px] text-ink-500 mt-0.5">Risk review &amp; redlines</p>
+        </div>
+        <div class="rounded-xl bg-sand-50 border border-sand-200 p-3.5">
+          <p class="text-[11px] font-semibold text-ink-500">Verifier role</p>
+          <p class="font-mono text-xs font-bold text-ink-900 mt-1" x-text="(llmStatus.roles?.verifier?.[0]?.model) || 'gemini-3.5-flash-lite'"></p>
+          <p class="text-[11px] text-ink-500 mt-0.5">Independent quote check</p>
+        </div>
+        <div class="rounded-xl bg-sand-50 border border-sand-200 p-3.5">
+          <p class="text-[11px] font-semibold text-ink-500">Fast role</p>
+          <p class="font-mono text-xs font-bold text-ink-900 mt-1" x-text="(llmStatus.roles?.fast?.[0]?.model) || 'gemini-3.1-flash-lite'"></p>
+          <p class="text-[11px] text-ink-500 mt-0.5">Negotiation summaries</p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-sand-200 space-y-3">
+        <p x-show="!canEditLLMConfig" class="text-xs text-ink-500">You are signed in as a non-admin user, so AI engine settings are shown read-only.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="text-xs font-semibold text-ink-700 block">Provider
+            <select x-model="llmForm.provider" :disabled="!canEditLLMConfig" class="mt-1 w-full rounded-xl bg-sand-50 border border-sand-200 px-3 py-2 text-xs text-ink-900 disabled:opacity-60 disabled:cursor-not-allowed">
+              <option value="gemini">Google Gemini</option>
+              <option value="ollama">Local Ollama</option>
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="compat">OpenAI-Compatible</option>
+            </select>
+          </label>
+          <label class="text-xs font-semibold text-ink-700 block">Active model
+            <input type="text" x-model="llmForm.model" :disabled="!canEditLLMConfig" class="mt-1 w-full rounded-xl bg-sand-50 border border-sand-200 px-3 py-2 font-mono text-xs text-ink-900 disabled:opacity-60 disabled:cursor-not-allowed" />
+          </label>
+        </div>
+        <div x-show="canEditLLMConfig" class="flex justify-end">
+          <button type="button" @click="saveLLMConfig()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">Save AI Engine Settings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Usage & Cost Telemetry -->
+    <section class="rounded-2xl bg-white border border-sand-200 p-6 space-y-4">
+      <h2 class="text-base font-bold text-ink-900">Usage &amp; cost telemetry</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rounded-xl bg-sand-50 border border-sand-200 p-3.5">
+          <p class="text-[11px] font-semibold text-ink-500">Total tokens</p>
+          <p class="text-xl font-bold text-ink-900 tabular-nums mt-0.5" x-text="(auditSummary.total_tokens || 0).toLocaleString()"></p>
+        </div>
+        <div class="rounded-xl bg-sand-50 border border-sand-200 p-3.5">
+          <p class="text-[11px] font-semibold text-ink-500">Average latency</p>
+          <p class="text-xl font-bold text-ink-900 tabular-nums mt-0.5" x-text="((auditSummary.average_latency_ms || 0) / 1000).toFixed(2) + 's'"></p>
+        </div>
+        <div class="rounded-xl bg-sand-50 border border-sand-200 p-3.5">
+          <p class="text-[11px] font-semibold text-ink-500">Estimated cost</p>
+          <p class="text-xl font-bold text-ink-900 tabular-nums mt-0.5" x-text="'$' + Number(auditSummary.total_cost_usd || 0).toFixed(4)"></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-sand-200">
+        <span class="text-xs text-ink-500">Administrator action: clears session audit telemetry.</span>
+        <button type="button" @click="resetTelemetry()" :disabled="!canEditLLMConfig"
+                class="px-3.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold disabled:opacity-50 disabled:cursor-not-allowed">
+          Reset audit logs (Admin only)
+        </button>
+      </div>
+    </section>
   </main>
 
     </div>
@@ -1488,6 +1748,10 @@
         searchQuery: '',
         sampleCategory: 'All',
         selectedPlaybook: 'Standard Corporate Playbook',
+        activePlaybookId: null,
+        createPlaybookOpen: false,
+        newPlaybookForm: { name: '', description: '', ruleCategory: '', ruleRequirement: '', unacceptableTerms: '' },
+        obligationFilter: '',
         loadingSample: null,
         playbooks: [],
         contracts: [],
@@ -1651,12 +1915,102 @@
         },
 
         openSidebarPlaybooks() {
-          if (this.activeContract && this.view === 'studio') {
-            this.switchStudioTab('playbook');
-            return;
+          this.openPlaybooksPage();
+        },
+
+        async openReportsPage() {
+          this.view = 'audit';
+          await this.loadAuditSummary();
+          if (!this.activeContract && this.contracts.length > 0) {
+            await this.selectContractById(this.contracts[0].id);
           }
-          this.view = 'home';
-          this.$nextTick(() => document.getElementById('tour-ingestion')?.scrollIntoView({ behavior: 'smooth' }));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        openPlaybooksPage() {
+          this.view = 'playbooks';
+          if (this.playbooks.length && !this.activePlaybookId) this.activePlaybookId = this.playbooks[0].id;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        async openSettingsPage() {
+          this.view = 'settings';
+          this.canEditLLMConfig = false;
+          try {
+            const token = await this.ensureToken();
+            const [res] = await Promise.all([
+              this.apiFetch('/api/v1/auth/me'),
+              this.loadLLMConfig(),
+              this.loadAuditSummary(),
+            ]);
+            if (res.ok) {
+              const profile = await res.json();
+              this.canEditLLMConfig = this._token === token && profile.role === 'admin';
+            }
+          } catch (e) {}
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        async selectContractById(id) {
+          if (!id) return;
+          const res = await this.apiFetch(`/api/v1/contracts/${id}`);
+          if (res.ok) {
+            this.activeContract = await res.json();
+            await this.loadPlaybookCompliance();
+          }
+        },
+
+        riskLevelLabel(score) {
+          const s = Number(score || 0);
+          if (s >= 70) return 'Critical';
+          if (s >= 50) return 'Elevated';
+          if (s >= 30) return 'Medium';
+          return 'Low';
+        },
+
+        get filteredObligations() {
+          const obs = this.activeContract?.obligations || [];
+          const q = (this.obligationFilter || '').toLowerCase().trim();
+          if (!q) return obs;
+          return obs.filter(o =>
+            (o.obligation_type || '').toLowerCase().includes(q) ||
+            (o.description || '').toLowerCase().includes(q) ||
+            (o.clause_reference || '').toLowerCase().includes(q)
+          );
+        },
+
+        get activePlaybookObj() {
+          if (!this.playbooks.length) return null;
+          return this.playbooks.find(p => p.id === this.activePlaybookId) || this.playbooks[0];
+        },
+
+        async createPlaybook() {
+          const payload = {
+            name: this.newPlaybookForm.name.trim(),
+            description: this.newPlaybookForm.description.trim(),
+            is_default: false,
+            rules: [{
+              category: this.newPlaybookForm.ruleCategory.trim(),
+              standard_requirement: this.newPlaybookForm.ruleRequirement.trim(),
+              unacceptable_terms: this.newPlaybookForm.unacceptableTerms.split(',').map(s => s.trim()).filter(Boolean),
+              preferred_fallback: this.newPlaybookForm.ruleRequirement.trim(),
+              severity_if_missing: 'HIGH',
+            }],
+          };
+          const res = await this.apiFetch('/api/v1/playbook/', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+          });
+          if (res.ok) {
+            const created = await res.json();
+            await this.loadPlaybooks();
+            this.activePlaybookId = created.id;
+            this.createPlaybookOpen = false;
+            this.newPlaybookForm = { name: '', description: '', ruleCategory: '', ruleRequirement: '', unacceptableTerms: '' };
+            this.notify('Created playbook ' + created.name);
+          } else {
+            const err = await res.json().catch(() => ({}));
+            this.notify(err.detail || 'Could not create playbook', 'error');
+          }
         },
 
         openDealMap() {
