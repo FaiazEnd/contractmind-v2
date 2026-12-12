@@ -163,93 +163,82 @@
 
   <!-- Persistent Desktop Left Sidebar + Content Shell -->
   <div class="min-h-screen flex">
-    <aside
-      class="hidden lg:flex flex-col justify-between shrink-0 bg-sand-50 border-r border-sand-200 sticky top-0 h-screen transition-all duration-200 z-30"
-      :class="sidebarCollapsed ? 'w-[76px]' : 'w-64'"
-    >
+    <aside class="hidden lg:flex flex-col justify-between shrink-0 w-64 bg-sand-50 border-r border-sand-200 sticky top-0 h-screen z-30">
       <div>
-        <div class="px-4 h-16 border-b border-sand-200 flex items-center justify-between gap-2">
+        <div class="px-4 h-16 border-b border-sand-200 flex items-center gap-2.5">
           <button @click="view = 'home'; window.scrollTo({top: 0, behavior: 'smooth'})" class="flex items-center gap-2.5 text-left min-w-0">
             <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-xs">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">balance</span>
             </div>
-            <div x-show="!sidebarCollapsed" class="min-w-0">
+            <div class="min-w-0">
               <div class="font-bold text-[15px] text-ink-900 leading-tight truncate">ContractMind</div>
               <div class="font-mono text-[11px] text-ink-500 leading-tight truncate">v2.0 · Legal Studio</div>
             </div>
           </button>
-          <button
-            @click="sidebarCollapsed = !sidebarCollapsed"
-            :title="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-            :aria-label="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-            class="w-8 h-8 rounded-lg text-ink-500 hover:bg-sand-200/70 hover:text-ink-900 flex items-center justify-center shrink-0 transition"
-          >
-            <span class="material-symbols-outlined text-[19px]" aria-hidden="true" x-text="sidebarCollapsed ? 'dock_to_left' : 'dock_to_right'"></span>
-          </button>
         </div>
 
         <nav aria-label="Primary navigation" class="p-3 space-y-1">
-          <button @click="view = 'home'; window.scrollTo({top: 0, behavior: 'smooth'})" :title="sidebarCollapsed ? 'Dashboard' : ''"
+          <button @click="view = 'home'; window.scrollTo({top: 0, behavior: 'smooth'})"
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition text-left"
                   :class="view === 'home' ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
             <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">dashboard</span>
-            <span x-show="!sidebarCollapsed" class="truncate">Dashboard</span>
+            <span class="truncate">Dashboard</span>
           </button>
 
-          <button @click="openSidebarContracts()" :title="sidebarCollapsed ? 'My Contracts' : ''"
+          <button @click="openSidebarContracts()"
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition text-left"
                   :class="view === 'studio' ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
             <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">description</span>
-            <span x-show="!sidebarCollapsed" class="truncate flex-1">My Contracts</span>
-            <span x-show="!sidebarCollapsed && contracts.length > 0" class="px-1.5 py-0.5 rounded-full bg-sand-200/80 text-ink-700 font-mono text-[10px]" x-text="contracts.length"></span>
+            <span class="truncate flex-1">My Contracts</span>
+            <span x-show="contracts.length > 0" class="px-1.5 py-0.5 rounded-full bg-sand-200/80 text-ink-700 font-mono text-[10px]" x-text="contracts.length"></span>
           </button>
 
-          <button @click="openDealRoom()" :title="sidebarCollapsed ? 'Deal Room' : ''"
+          <button @click="openDealRoom()"
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition text-left"
                   :class="dealRoomOpen ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
             <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">folder_shared</span>
-            <span x-show="!sidebarCollapsed" class="truncate">Deal Room</span>
+            <span class="truncate">Deal Room</span>
           </button>
 
-          <button @click="openDealMap()" :title="sidebarCollapsed ? 'Deal Map' : ''"
+          <button @click="openDealMap()"
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition text-left"
                   :class="view === 'dealmap' ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
             <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">hub</span>
-            <span x-show="!sidebarCollapsed" class="truncate flex-1">Deal Map</span>
-            <span x-show="!sidebarCollapsed" class="text-[10px] px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 font-bold">NEW</span>
+            <span class="truncate flex-1">Deal Map</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 font-bold">NEW</span>
           </button>
 
-          <button @click="openSidebarCopilot()" :title="sidebarCollapsed ? 'AI Copilot' : ''"
+          <button @click="openSidebarCopilot()"
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition text-left"
                   :class="copilotOpen ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
             <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">auto_awesome</span>
-            <span x-show="!sidebarCollapsed" class="truncate">AI Copilot</span>
+            <span class="truncate">AI Copilot</span>
           </button>
 
-          <button @click="view = 'audit'; loadAuditSummary(); window.scrollTo({top: 0, behavior: 'smooth'})" :title="sidebarCollapsed ? 'Reports & Analytics' : ''"
+          <button @click="view = 'audit'; loadAuditSummary(); window.scrollTo({top: 0, behavior: 'smooth'})"
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition text-left"
                   :class="view === 'audit' ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
             <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">analytics</span>
-            <span x-show="!sidebarCollapsed" class="truncate">Reports &amp; Analytics</span>
+            <span class="truncate">Reports &amp; Analytics</span>
           </button>
 
-          <button @click="openSidebarPlaybooks()" :title="sidebarCollapsed ? 'Playbooks' : ''"
+          <button @click="openSidebarPlaybooks()"
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition text-left"
                   :class="view === 'studio' && studioTab === 'playbook' ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
             <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">menu_book</span>
-            <span x-show="!sidebarCollapsed" class="truncate">Playbooks</span>
+            <span class="truncate">Playbooks</span>
           </button>
 
-          <button @click="openLLMSettings()" :title="sidebarCollapsed ? 'Settings' : ''"
+          <button @click="openLLMSettings()"
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition text-left"
                   :class="settingsOpen ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sand-200/50 hover:text-ink-900'">
             <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">settings</span>
-            <span x-show="!sidebarCollapsed" class="truncate">Settings</span>
+            <span class="truncate">Settings</span>
           </button>
         </nav>
       </div>
 
-      <div x-show="!sidebarCollapsed" class="p-3 border-t border-sand-200">
+      <div class="p-3 border-t border-sand-200">
         <div class="rounded-xl bg-white border border-sand-200 p-3 text-xs">
           <div class="font-semibold text-ink-900 flex items-center justify-between">
             <span>Private Workspace</span>
@@ -1488,7 +1477,6 @@
     function contractMindApp() {
       return {
         view: 'home',
-        sidebarCollapsed: false,
         drawerOpen: false,
         settingsOpen: false,
         canEditLLMConfig: false,
