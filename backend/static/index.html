@@ -2355,19 +2355,73 @@
         startProgressAnimation() {
           this.analyzing = true;
           this.analysisProgress = 0;
-          this.analysisStageText = 'Auditor Agent scanning clauses...';
-          this._progTimer = setInterval(() => {
-            if (this.analysisProgress < 3) {
-              this.analysisProgress++;
-              this.analysisStageText = this.analysisSteps[this.analysisProgress].desc;
-            }
-          }, 550);
+          this.analysisStageText = 'Extracting text, tables & redacting PII...';
         },
 
         stopProgressAnimation() {
           if (this._progTimer) clearInterval(this._progTimer);
           this.analysisProgress = 4;
           setTimeout(() => { this.analyzing = false; }, 220);
+        },
+
+        async streamContractAnalysis(contractId) {
+          const stageIndex = { auditor: 0, opposing: 1, redline: 2, obligation: 3 };
+          const res = await this.apiFetch(`/api/v1/stream/${contractId}`, {
+            method: 'GET',
+            headers: { Accept: 'text/event-stream' },
+          });
+          if (!res.ok || !res.body) {
+            const trig = await this.apiFetch(`/api/v1/analysis/${contractId}/trigger`, { method: 'POST' });
+            if (!trig.ok) throw new Error('Analysis failed');
+            return;
+          }
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+          let eventType = 'message';
+          let completed = false;
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split(/\r?\n/);
+            buffer = lines.pop() || '';
+            for (const line of lines) {
+              if (line.startsWith('event:')) {
+                eventType = line.slice(6).trim();
+              } else if (line.startsWith('data:')) {
+                const raw = line.slice(5).trim();
+                if (!raw) continue;
+                let ev = null;
+                try { ev = JSON.parse(raw); } catch (e) { continue; }
+                if (eventType === 'progress' && ev) {
+                  const idx = stageIndex[ev.stage];
+                  if (idx !== undefined) {
+                    this.analysisProgress = ev.status === 'completed' ? idx + 1 : idx;
+                  }
+                  if (ev.message) this.analysisStageText = ev.message;
+                } else if (eventType === 'completed') {
+                  completed = true;
+                  this.analysisProgress = 4;
+                  this.analysisStageText = 'Analysis complete.';
+                } else if (eventType === 'error') {
+                  throw new Error(ev.error || 'Analysis failed');
+                }
+              } else if (line === '') {
+                eventType = 'message';
+              }
+            }
+          }
+          if (!completed) {
+            const check = await this.apiFetch(`/api/v1/contracts/${contractId}`);
+            if (check.ok) {
+              const cur = await check.json();
+              if (cur.status !== 'completed') {
+                const trig = await this.apiFetch(`/api/v1/analysis/${contractId}/trigger`, { method: 'POST' });
+                if (!trig.ok) throw new Error('Analysis failed');
+              }
+            }
+          }
         },
 
         async runSample(sampleType) {
@@ -2409,17 +2463,25 @@
             const fd = new FormData();
             fd.append('file', file);
             fd.append('playbook_name', this.selectedPlaybook);
-            fd.append('auto_analyze', 'true');
+            fd.append('auto_analyze', 'false');
             const res = await this.apiFetch('/api/v1/contracts/upload', { method: 'POST', body: fd });
-            if (!res.ok) throw new Error('Upload failed');
-            const detail = await res.json();
+            if (!res.ok) {
+              const err = await res.json().catch(() => ({}));
+              throw new Error(err.detail || 'Upload failed');
+            }
+            const uploaded = await res.json();
+            this.analysisStageText = 'Auditor Agent scanning clauses...';
+            await this.streamContractAnalysis(uploaded.id);
+            const detailRes = await this.apiFetch(`/api/v1/contracts/${uploaded.id}`);
+            if (!detailRes.ok) throw new Error('Could not load analysis results');
+            const detail = await detailRes.json();
             this.activeContract = detail;
             this.studioTab = 'redlines';
             await Promise.all([this.loadContracts(), this.loadPlaybookCompliance(), this.loadAuditSummary()]);
             this.view = 'studio';
             this.notify('Ingested & analyzed ' + detail.original_filename);
           } catch (e) {
-            this.notify('File upload failed', 'error');
+            this.notify(e.message || 'File upload failed', 'error');
           } finally {
             this.stopProgressAnimation();
           }

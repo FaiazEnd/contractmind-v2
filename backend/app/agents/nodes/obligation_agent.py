@@ -5,7 +5,6 @@ import re
 import time
 from typing import Any
 
-from app.agents.llm_client import llm_gateway
 from app.agents.state import ContractAnalysisState
 
 
@@ -159,29 +158,18 @@ async def obligation_node(state: ContractAnalysisState) -> ContractAnalysisState
             }
         )
 
-    # Record telemetry via LLM Gateway summary (fallback deterministic)
-    ob_summary = "; ".join(f"{o['obligation_type']} ({o['due_date_or_trigger']})" for o in obligations[:6])
-    llm_res = await llm_gateway.generate(
-        prompt=(
-            f"Confirm operational obligation summary for '{state.get('title', 'Contract')}': {ob_summary}"
-        ),
-        system_prompt="You are a Legal Operations Obligation Analyst.",
-        fallback_text=f"Extracted {len(obligations)} structured operational obligation(s): {ob_summary}.",
-        role="fast",
-    )
-
     elapsed_ms = round((time.time() - t0) * 1000.0, 2)
     audit_logs = list(state.get("audit_logs") or [])
     audit_logs.append(
         {
             "agent_name": "Obligation Extractor Agent",
             "action": "extract_obligations",
-            "model_name": llm_res.model,
-            "prompt_tokens": llm_res.prompt_tokens,
-            "completion_tokens": llm_res.completion_tokens,
-            "total_tokens": llm_res.total_tokens,
-            "latency_ms": max(elapsed_ms, llm_res.latency_ms),
-            "estimated_cost_usd": llm_res.estimated_cost_usd,
+            "model_name": "rule-based",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": elapsed_ms,
+            "estimated_cost_usd": 0.0,
         }
     )
 
