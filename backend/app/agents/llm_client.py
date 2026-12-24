@@ -33,7 +33,7 @@ from app.models.audit import calculate_cost_usd
 logger = logging.getLogger(__name__)
 
 ROLES = ("reasoning", "verifier", "fast")
-RETRY_DELAY_SECONDS = 4.0
+RETRY_DELAY_SECONDS = 1.5
 
 
 def _parse_candidates(spec: str) -> list[tuple[str, str]]:

@@ -79,6 +79,8 @@ async def opposing_node(state: ContractAnalysisState) -> ContractAnalysisState:
         system_prompt="You are sharp, pragmatic Counterparty Commercial Legal Counsel.",
         fallback_text=fallback_rebuttal,
         role="fast",
+        max_tokens=256,
+        timeout=10,
     )
 
     debate_transcript.append(

@@ -165,7 +165,7 @@ async def classify_risks(
                 prompt_rules,
             )
         raw, res = await llm_gateway.generate_json(prompt, SYSTEM_CLASSIFIER, role="reasoning",
-                                                   max_tokens=8192, timeout=75)
+                                                   max_tokens=4096, timeout=22)
         results.append(res)
         if raw is not None:
             ran = True
@@ -207,7 +207,8 @@ async def verify_findings(findings: list[dict[str, Any]], taxonomy: list[dict[st
         f"Items:\n{json.dumps(items, ensure_ascii=False)}\n\n"
         'Return JSON: {"results": [{"id": int, "supported": bool, "reason": str}]}'
     )
-    raw, res = await llm_gateway.generate_json(prompt, SYSTEM_VERIFIER, role="verifier", max_tokens=2048)
+    raw, res = await llm_gateway.generate_json(prompt, SYSTEM_VERIFIER, role="verifier",
+                                               max_tokens=1536, timeout=15)
     out: dict[int, dict[str, Any]] = {}
     if isinstance(raw, dict):
         for r in raw.get("results", []):

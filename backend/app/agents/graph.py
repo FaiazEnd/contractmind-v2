@@ -1,6 +1,7 @@
-"""Sequential 4-Agent StateGraph pipeline orchestrator."""
+"""4-Agent StateGraph pipeline orchestrator with concurrent opposing + redline stage."""
 from __future__ import annotations
 
+import asyncio
 from typing import Awaitable, Callable
 
 from app.agents.nodes.auditor_agent import auditor_node
@@ -11,6 +12,33 @@ from app.agents.state import ContractAnalysisState
 
 
 NodeFn = Callable[[ContractAnalysisState], Awaitable[ContractAnalysisState]]
+
+
+async def _opposing_and_redline_node(state: ContractAnalysisState) -> ContractAnalysisState:
+    """Run Opposing Counsel and Redline Synthesizer concurrently to cut wall-clock latency."""
+    base_transcript_len = len(state.get("debate_transcript") or [])
+    base_audit_len = len(state.get("audit_logs") or [])
+    opp_state, red_state = await asyncio.gather(
+        opposing_node(dict(state)),  # type: ignore[arg-type]
+        redline_node(dict(state)),  # type: ignore[arg-type]
+    )
+    merged_transcript = (
+        list(state.get("debate_transcript") or [])
+        + list((opp_state.get("debate_transcript") or [])[base_transcript_len:])
+        + list((red_state.get("debate_transcript") or [])[base_transcript_len:])
+    )
+    merged_audits = (
+        list(state.get("audit_logs") or [])
+        + list((opp_state.get("audit_logs") or [])[base_audit_len:])
+        + list((red_state.get("audit_logs") or [])[base_audit_len:])
+    )
+    return {
+        **state,
+        "redlines": red_state.get("redlines", []),
+        "overall_risk_score": red_state.get("overall_risk_score", 0.0),
+        "debate_transcript": merged_transcript,
+        "audit_logs": merged_audits,
+    }
 
 
 class StateGraph:
@@ -63,14 +91,12 @@ def build_contract_graph() -> CompiledStateGraph:
     """Construct the 4-persona ContractMind StateGraph."""
     graph = StateGraph()
     graph.add_node("auditor", auditor_node)
-    graph.add_node("opposing", opposing_node)
-    graph.add_node("redline", redline_node)
+    graph.add_node("opposing_and_redline", _opposing_and_redline_node)
     graph.add_node("obligation", obligation_node)
 
     graph.set_entry_point("auditor")
-    graph.add_edge("auditor", "opposing")
-    graph.add_edge("opposing", "redline")
-    graph.add_edge("redline", "obligation")
+    graph.add_edge("auditor", "opposing_and_redline")
+    graph.add_edge("opposing_and_redline", "obligation")
     graph.add_edge("obligation", "END")
     return graph.compile()
 
