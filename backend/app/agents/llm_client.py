@@ -357,14 +357,23 @@ class LLMGateway:
         start = time.time()
         errors: list[str] = []
         system_prompt = (
-            "You are a high-precision legal document OCR engine. Transcribe every page faithfully "
-            "in reading order. Preserve exact section headings (e.g., '1. Scope', 'Section 2: Payment'), "
-            "numbering, punctuation, and line breaks. Format tables as GitHub Flavored Markdown tables. "
-            "Do not summarize, omit clauses, or add commentary."
+            "You are a legal document transcription and cleanup engine. Convert photographed "
+            "contract pages into a single clean, plain-text version matching direct digital PDF "
+            "extraction. Strictly EXCLUDE all non-contract noise: running headers and footers, "
+            "repeated document titles or confidentiality banners, page numbers (e.g. 'Page 1 of 4'), "
+            "watermarks, stamps, QR codes, barcodes, decorative divider lines, handwritten initials "
+            "or scribbles, and camera background elements (desk, fingers, browser/phone chrome). "
+            "Strictly PRESERVE verbatim every substantive legal clause, recital, definition, "
+            "numbering, punctuation, schedule, and table — do NOT summarize, paraphrase, rewrite, "
+            "or omit any clause. Put section/article headings on their own plain lines "
+            "(e.g. '1. Scope of Services', '2.1 Payment Terms', 'Section 3: Liability') with NO "
+            "Markdown '#', '**', '*', or code fences. Rejoin hyphenated line wraps and sentences "
+            "split across page breaks. Format genuine data tables as GitHub Flavored Markdown tables. "
+            "Output ONLY the cleaned contract text with no commentary."
         )
         prompt = (
-            "Transcribe these scanned contract pages in order into clean plain text with preserved "
-            "section headers and Markdown tables. Separate pages with a blank line."
+            "Read these scanned contract pages in order and output the clean contract body text only, "
+            "with all footers, running headers, page numbers, watermarks, and background clutter removed."
         )
         seen: set[str] = set()
         candidates: list[str] = []

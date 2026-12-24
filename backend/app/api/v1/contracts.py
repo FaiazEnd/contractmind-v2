@@ -32,7 +32,7 @@ from app.schemas.contract_schemas import (
 )
 from app.services.demo_analysis import load_saved_analysis, saved_analysis_provenance
 from app.services.orchestrator import run_contract_analysis
-from app.services.pdf_processor import process_document_bytes, process_raw_text
+from app.services.pdf_processor import clean_ocr_text, process_document_bytes, process_raw_text
 from app.services.rag_engine import rag_engine
 from app.services.sample_contracts import SAMPLE_CONTRACTS
 
@@ -232,8 +232,8 @@ async def scan_contract_pages(
             detail="Could not read text from scanned pages. Ensure GEMINI_API_KEY is configured and pages are legible.",
         )
 
-    # Always redact PII and segment sections before persisting or indexing
-    parsed = process_raw_text(ocr_res.text)
+    # Clean OCR noise (footers, page numbers, markdown wrappers), then redact PII and segment sections
+    parsed = process_raw_text(clean_ocr_text(ocr_res.text))
     contract_id = str(uuid.uuid4())
     derived_title = (
         title.strip()

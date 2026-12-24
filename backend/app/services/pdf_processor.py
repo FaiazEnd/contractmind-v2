@@ -209,6 +209,85 @@ def process_document_bytes(
     }
 
 
+def clean_ocr_text(text: str) -> str:
+    """Strip OCR noise (code fences, page numbers, markdown header wrappers, repeated footers)."""
+    if not text:
+        return ""
+    cleaned = text.replace("\r\n", "\n").replace("\r", "\n").strip()
+
+    # Unwrap accidental triple-backtick code fence around the entire output
+    if cleaned.startswith("```"):
+        fence_lines = cleaned.splitlines()
+        if len(fence_lines) >= 2 and fence_lines[-1].strip().startswith("```"):
+            cleaned = "\n".join(fence_lines[1:-1]).strip()
+
+    # Join soft hyphenated word breaks across line wraps (e.g. "indemni-\nfication")
+    cleaned = re.sub(r"([A-Za-z])-\n([a-z])", r"\1\2", cleaned)
+
+    page_num_re = re.compile(
+        r"^\s*(?:page\s+\d+(?:\s*(?:of|/)\s*\d+)?|\d+\s*/\s*\d+|[-–—]\s*\d+\s*[-–—])\s*$",
+        re.IGNORECASE,
+    )
+    divider_re = re.compile(r"^\s*[-_*=]{3,}\s*$")
+    md_heading_re = re.compile(r"^\s*#{1,6}\s+(.*)$")
+    bold_whole_re = re.compile(r"^\s*(?:\*\*|__)(.+?)(?:\*\*|__)\s*$")
+    bold_lead_header_re = re.compile(
+        r"^\s*(?:\*\*|__)((?:Section|Article|SECTION|ARTICLE)\s+[IVXLCDM\d.]+|\d+(?:\.\d+)*\.?)[:.\s]*(?:\*\*|__)\s*(.*)$"
+    )
+    sig_label_re = re.compile(r"^(?:by|name|title|date|signature|signed)\s*:", re.IGNORECASE)
+
+    raw_lines = cleaned.splitlines()
+    normalized_lines: list[str] = []
+    for line in raw_lines:
+        stripped = line.strip()
+        if not stripped:
+            normalized_lines.append("")
+            continue
+        if page_num_re.match(stripped) or divider_re.match(stripped):
+            continue
+        m_hash = md_heading_re.match(stripped)
+        if m_hash:
+            stripped = m_hash.group(1).strip()
+        m_bold = bold_whole_re.match(stripped)
+        if m_bold:
+            stripped = m_bold.group(1).strip()
+        else:
+            m_lead = bold_lead_header_re.match(stripped)
+            if m_lead:
+                head = m_lead.group(1).strip()
+                rest = m_lead.group(2).strip()
+                if rest:
+                    stripped = f"{head} {rest}" if head.endswith(".") else f"{head}: {rest}"
+                else:
+                    stripped = head
+        normalized_lines.append(stripped)
+
+    # Drop identical short running header/footer lines repeated >= 3 times
+    counts: dict[str, int] = {}
+    for line in normalized_lines:
+        if (
+            not line
+            or len(line) > 90
+            or line.startswith("|")
+            or SECTION_HEADER_PATTERN.match(line)
+            or sig_label_re.match(line)
+        ):
+            continue
+        key = re.sub(r"\s+", " ", line).lower()
+        counts[key] = counts.get(key, 0) + 1
+
+    repeated = {k for k, v in counts.items() if v >= 3}
+    filtered = [
+        line
+        for line in normalized_lines
+        if not line or re.sub(r"\s+", " ", line).lower() not in repeated
+    ]
+
+    result = "\n".join(filtered)
+    result = re.sub(r"\n{3,}", "\n\n", result).strip()
+    return result
+
+
 def process_raw_text(text: str) -> dict[str, Any]:
     """Process plain contract text (used for demo benchmarks) through PII redaction & segmentation."""
     clean = redact_pii(text)
