@@ -18,6 +18,7 @@ OPENAI_COMPAT_BASE_URL and OPENAI_COMPAT_API_KEY.
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import logging
 import re
@@ -171,6 +172,49 @@ class LLMGateway:
             int(usage.get("candidatesTokenCount") or self._estimate_tokens(text)),
         )
 
+    async def _call_gemini_vision(
+        self,
+        images: list[tuple[str, bytes]],
+        prompt: str,
+        system_prompt: str,
+        model: str,
+        max_tokens: int,
+        timeout: float,
+    ) -> tuple[str, int, int]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        gen: dict[str, Any] = {"temperature": 0.0, "maxOutputTokens": max_tokens}
+        if model.startswith("gemini-3") and settings.GEMINI_THINKING_LEVEL:
+            gen["thinkingConfig"] = {"thinkingLevel": settings.GEMINI_THINKING_LEVEL}
+        parts: list[dict[str, Any]] = [{"text": prompt}]
+        for mime, data in images:
+            parts.append({
+                "inlineData": {
+                    "mimeType": mime,
+                    "data": base64.b64encode(data).decode("ascii"),
+                }
+            })
+        payload: dict[str, Any] = {
+            "contents": [{"role": "user", "parts": parts}],
+            "generationConfig": gen,
+        }
+        if system_prompt:
+            payload["systemInstruction"] = {"parts": [{"text": system_prompt}]}
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            resp = await client.post(url, json=payload, headers={"x-goog-api-key": self.gemini_api_key})
+            resp.raise_for_status()
+            data = resp.json()
+        candidates = data.get("candidates") or []
+        if not candidates:
+            raise RuntimeError(f"empty candidates ({data.get('promptFeedback', {})})")
+        resp_parts = candidates[0].get("content", {}).get("parts", [])
+        text = "".join(p.get("text", "") for p in resp_parts if not p.get("thought")).strip()
+        usage = data.get("usageMetadata") or {}
+        return (
+            text,
+            int(usage.get("promptTokenCount") or self._estimate_tokens(prompt)),
+            int(usage.get("candidatesTokenCount") or self._estimate_tokens(text)),
+        )
+
     async def _call_openai_style(self, base_url, api_key, prompt, system_prompt, model, json_mode, max_tokens, timeout):
         messages = []
         if system_prompt:
@@ -301,6 +345,89 @@ class LLMGateway:
             latency_ms=max(1.0, round((time.time() - start) * 1000.0, 2)),
             estimated_cost_usd=0.0, is_fallback=True, role=role,
             errors=errors or ["no provider with credentials configured for this role"],
+        )
+
+    async def extract_text_from_images(
+        self,
+        images: list[tuple[str, bytes]],
+        max_tokens: int = 8192,
+        timeout: float = 35.0,
+    ) -> LLMResult:
+        """Transcribe scanned contract page images using Gemini Vision (fast -> reasoning candidates)."""
+        start = time.time()
+        errors: list[str] = []
+        system_prompt = (
+            "You are a high-precision legal document OCR engine. Transcribe every page faithfully "
+            "in reading order. Preserve exact section headings (e.g., '1. Scope', 'Section 2: Payment'), "
+            "numbering, punctuation, and line breaks. Format tables as GitHub Flavored Markdown tables. "
+            "Do not summarize, omit clauses, or add commentary."
+        )
+        prompt = (
+            "Transcribe these scanned contract pages in order into clean plain text with preserved "
+            "section headers and Markdown tables. Separate pages with a blank line."
+        )
+        seen: set[str] = set()
+        candidates: list[str] = []
+        for role_name in ("fast", "reasoning"):
+            for prov, model in self.roles.get(role_name) or []:
+                if prov == "gemini" and model not in seen:
+                    seen.add(model)
+                    candidates.append(model)
+
+        if self.gemini_api_key and images:
+            for model in candidates:
+                try:
+                    try:
+                        text, p_tok, c_tok = await self._call_gemini_vision(
+                            images, prompt, system_prompt, model, max_tokens, timeout
+                        )
+                    except httpx.HTTPStatusError as exc:
+                        if exc.response.status_code not in (429, 503):
+                            raise
+                        errors.append(f"gemini:{model} HTTP {exc.response.status_code} (retried)")
+                        await asyncio.sleep(RETRY_DELAY_SECONDS)
+                        text, p_tok, c_tok = await self._call_gemini_vision(
+                            images, prompt, system_prompt, model, max_tokens, timeout
+                        )
+                    if not text:
+                        raise RuntimeError("empty OCR text")
+                    return LLMResult(
+                        text=text,
+                        provider="gemini",
+                        model=model,
+                        prompt_tokens=p_tok,
+                        completion_tokens=c_tok,
+                        total_tokens=p_tok + c_tok,
+                        latency_ms=round((time.time() - start) * 1000.0, 2),
+                        estimated_cost_usd=calculate_cost_usd(model, p_tok, c_tok),
+                        is_fallback=False,
+                        role="ocr",
+                        errors=errors,
+                    )
+                except httpx.HTTPStatusError as exc:
+                    msg = f"gemini:{model} HTTP {exc.response.status_code}"
+                except Exception as exc:
+                    msg = f"gemini:{model} {type(exc).__name__}: {str(exc)[:120]}"
+                errors.append(msg)
+                logger.warning("Vision OCR call failed: %s", msg)
+            self.last_errors = (self.last_errors + errors)[-20:]
+        elif not self.gemini_api_key:
+            errors.append("GEMINI_API_KEY is not configured for vision OCR")
+        else:
+            errors.append("no images provided for vision OCR")
+
+        return LLMResult(
+            text="",
+            provider="simulation",
+            model="contractmind-legal-sim",
+            prompt_tokens=0,
+            completion_tokens=0,
+            total_tokens=0,
+            latency_ms=max(1.0, round((time.time() - start) * 1000.0, 2)),
+            estimated_cost_usd=0.0,
+            is_fallback=True,
+            role="ocr",
+            errors=errors or ["vision OCR unavailable"],
         )
 
     async def generate_json(
