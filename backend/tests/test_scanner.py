@@ -155,6 +155,7 @@ def test_clean_ocr_text_strips_footers_page_nums_and_markdown_wrappers() -> None
         "```markdown\n"
         "Acme Legal Corp — Confidential\n"
         "## **1. Scope of Services**\n"
+        "**Party A** and **Party B** agree as follows.\n"
         "Vendor shall provide cloud hosting with full indemni-\n"
         "fication for IP infringement claims.\n"
         "Page 1 of 3\n"
@@ -175,6 +176,7 @@ def test_clean_ocr_text_strips_footers_page_nums_and_markdown_wrappers() -> None
     assert "- 2 -" not in cleaned
     assert "indemnification" in cleaned
     assert "1. Scope of Services" in cleaned
+    assert "**Party A** and **Party B** agree as follows." in cleaned
     assert "2. Pricing Schedule" in cleaned
     # Table separator line must survive
     assert "| --- | --- |" in cleaned

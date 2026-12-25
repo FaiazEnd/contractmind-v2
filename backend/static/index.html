@@ -485,7 +485,8 @@
               </button>
             </div>
           </label>
-          <input type="file" x-ref="cameraInput" accept="image/*" capture="environment" multiple class="hidden" @change="handleScanFiles($event)" />
+          <input type="file" x-ref="cameraInput" accept="image/*" capture="environment" class="hidden" @change="handleScanFiles($event)" />
+          <input type="file" x-ref="galleryInput" accept="image/*" multiple class="hidden" @change="handleScanFiles($event)" />
         </div>
 
         <!-- Playbook Cards -->
@@ -1762,7 +1763,7 @@
           />
         </div>
         <label class="sm:col-span-5 flex items-center gap-2 px-3 py-2 rounded-xl bg-sand-50 border border-sand-200 cursor-pointer text-xs font-semibold text-ink-800">
-          <input type="checkbox" x-model="scanEnhance" @change="toggleScanEnhance()" class="accent-brand-600 rounded" />
+          <input type="checkbox" x-model="scanEnhance" :disabled="scanProcessing || scanSubmitting" @change="toggleScanEnhance()" class="accent-brand-600 rounded disabled:opacity-40" />
           <span>Document Enhance (B&amp;W)</span>
         </label>
       </div>
@@ -1770,17 +1771,33 @@
       <!-- Empty State or Page Queue Grid -->
       <div class="flex-1 overflow-y-auto min-h-[180px] pr-0.5">
         <template x-if="scanPages.length === 0">
-          <button
-            type="button"
-            @click="$refs.cameraInput.click()"
-            class="w-full min-h-[190px] rounded-2xl border-2 border-dashed border-sand-300 bg-sand-50 hover:border-brand-600 hover:bg-brand-50/40 flex flex-col items-center justify-center text-center p-6 transition"
-          >
+          <div class="w-full min-h-[190px] rounded-2xl border-2 border-dashed border-sand-300 bg-sand-50 flex flex-col items-center justify-center text-center p-6">
             <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center mb-3 shadow-sm">
               <i class="fa-solid fa-camera text-xl"></i>
             </div>
-            <div class="font-bold text-sm text-ink-900">Tap to open camera or choose page photos</div>
-            <p class="text-xs text-ink-500 mt-1 max-w-xs">Capture up to 8 pages in order. You can rotate, reorder, or remove pages before scanning.</p>
-          </button>
+            <div class="font-bold text-sm text-ink-900">Capture contract pages or choose photos</div>
+            <p class="text-xs text-ink-500 mt-1 max-w-xs">Add up to 8 pages in order. You can rotate, reorder, or remove pages before scanning.</p>
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                @click="$refs.cameraInput.click()"
+                :disabled="scanProcessing || scanSubmitting"
+                class="px-4 py-2 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition disabled:opacity-40 flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-camera"></i>
+                <span>Take Photo</span>
+              </button>
+              <button
+                type="button"
+                @click="$refs.galleryInput.click()"
+                :disabled="scanProcessing || scanSubmitting"
+                class="px-4 py-2 rounded-full bg-white hover:bg-sand-100 border border-sand-200 text-ink-900 text-xs font-bold shadow-xs transition disabled:opacity-40 flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-images"></i>
+                <span>Choose Photos</span>
+              </button>
+            </div>
+          </div>
         </template>
 
         <template x-if="scanPages.length > 0">
@@ -1793,16 +1810,16 @@
                   <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-white/90 text-ink-700 text-[10px] font-mono border border-sand-200" x-text="formatBytes(pg.sizeBytes)"></span>
                 </div>
                 <div class="p-1.5 flex items-center justify-between gap-1 bg-white border-t border-sand-200">
-                  <button type="button" @click="rotateScanPage(idx)" title="Rotate 90°" class="w-7 h-7 rounded-lg bg-sand-100 hover:bg-sand-200 text-ink-800 text-[11px] flex items-center justify-center">
+                  <button type="button" @click="rotateScanPage(idx)" :disabled="scanProcessing || scanSubmitting" title="Rotate 90°" class="w-7 h-7 rounded-lg bg-sand-100 hover:bg-sand-200 text-ink-800 text-[11px] flex items-center justify-center disabled:opacity-30">
                     <i class="fa-solid fa-rotate-right"></i>
                   </button>
-                  <button type="button" @click="moveScanPage(idx, -1)" :disabled="idx === 0" title="Move left" class="w-7 h-7 rounded-lg bg-sand-100 hover:bg-sand-200 text-ink-800 text-[11px] flex items-center justify-center disabled:opacity-30">
+                  <button type="button" @click="moveScanPage(idx, -1)" :disabled="idx === 0 || scanProcessing || scanSubmitting" title="Move left" class="w-7 h-7 rounded-lg bg-sand-100 hover:bg-sand-200 text-ink-800 text-[11px] flex items-center justify-center disabled:opacity-30">
                     <i class="fa-solid fa-chevron-left"></i>
                   </button>
-                  <button type="button" @click="moveScanPage(idx, 1)" :disabled="idx === scanPages.length - 1" title="Move right" class="w-7 h-7 rounded-lg bg-sand-100 hover:bg-sand-200 text-ink-800 text-[11px] flex items-center justify-center disabled:opacity-30">
+                  <button type="button" @click="moveScanPage(idx, 1)" :disabled="idx === scanPages.length - 1 || scanProcessing || scanSubmitting" title="Move right" class="w-7 h-7 rounded-lg bg-sand-100 hover:bg-sand-200 text-ink-800 text-[11px] flex items-center justify-center disabled:opacity-30">
                     <i class="fa-solid fa-chevron-right"></i>
                   </button>
-                  <button type="button" @click="removeScanPage(idx)" title="Remove page" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] flex items-center justify-center">
+                  <button type="button" @click="removeScanPage(idx)" :disabled="scanProcessing || scanSubmitting" title="Remove page" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] flex items-center justify-center disabled:opacity-30">
                     <i class="fa-solid fa-trash-can"></i>
                   </button>
                 </div>
@@ -1821,24 +1838,35 @@
 
       <!-- Action Bar -->
       <div class="pt-3 border-t border-sand-200 flex flex-wrap items-center justify-between gap-2.5">
-        <button
-          type="button"
-          @click="$refs.cameraInput.click()"
-          :disabled="scanPages.length >= scanMaxPages || scanSubmitting"
-          class="px-4 py-2.5 rounded-2xl bg-sand-100 hover:bg-sand-200 border border-sand-200 text-xs font-bold text-ink-900 transition disabled:opacity-40 flex items-center gap-1.5"
-        >
-          <i class="fa-solid fa-plus"></i>
-          <span>Add Page (Camera)</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            @click="$refs.cameraInput.click()"
+            :disabled="scanPages.length >= scanMaxPages || scanSubmitting || scanProcessing"
+            class="px-3.5 py-2.5 rounded-2xl bg-sand-100 hover:bg-sand-200 border border-sand-200 text-xs font-bold text-ink-900 transition disabled:opacity-40 flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-camera"></i>
+            <span>Take Photo</span>
+          </button>
+          <button
+            type="button"
+            @click="$refs.galleryInput.click()"
+            :disabled="scanPages.length >= scanMaxPages || scanSubmitting || scanProcessing"
+            class="px-3.5 py-2.5 rounded-2xl bg-sand-100 hover:bg-sand-200 border border-sand-200 text-xs font-bold text-ink-900 transition disabled:opacity-40 flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-images"></i>
+            <span>Choose Photos</span>
+          </button>
+        </div>
 
         <button
           type="button"
           @click="submitScannedPages()"
-          :disabled="scanPages.length === 0 || scanTotalBytes > scanMaxBytes || scanSubmitting"
+          :disabled="scanPages.length === 0 || scanTotalBytes > scanMaxBytes || scanSubmitting || scanProcessing"
           class="px-5 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition disabled:opacity-40 flex items-center gap-2 shadow-sm"
         >
           <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span x-text="scanSubmitting ? 'Scanning...' : ('Scan & Analyze (' + scanPages.length + (scanPages.length === 1 ? ' page)' : ' pages)'))"></span>
+          <span x-text="scanProcessing ? 'Processing...' : (scanSubmitting ? 'Scanning...' : ('Scan & Analyze (' + scanPages.length + (scanPages.length === 1 ? ' page)' : ' pages)')))"></span>
         </button>
       </div>
     </div>
@@ -1875,6 +1903,7 @@
         scanPages: [],
         scanTitle: '',
         scanEnhance: true,
+        scanProcessing: false,
         scanSubmitting: false,
         scanMaxPages: 8,
         scanMaxBytes: 4 * 1024 * 1024,
@@ -2533,7 +2562,8 @@
                 if (eventType === 'progress' && ev) {
                   const idx = stageIndex[ev.stage];
                   if (idx !== undefined) {
-                    this.analysisProgress = ev.status === 'completed' ? idx + 1 : idx;
+                    const nextProgress = ev.status === 'completed' ? idx + 1 : idx;
+                    this.analysisProgress = Math.max(this.analysisProgress, nextProgress);
                   }
                   if (ev.message) this.analysisStageText = ev.message;
                 } else if (eventType === 'completed') {
@@ -2584,6 +2614,7 @@
 
         handleFileSelect(ev) {
           const file = ev.target.files?.[0];
+          ev.target.value = '';
           if (file) this.uploadContractFile(file);
         },
 
@@ -2613,6 +2644,8 @@
             const detail = await detailRes.json();
             this.activeContract = detail;
             this.studioTab = 'redlines';
+            this.redlineRiskFilter = 'ALL';
+            this.redlineDecisionFilter = 'ALL';
             await Promise.all([this.loadContracts(), this.loadPlaybookCompliance(), this.loadAuditSummary()]);
             this.view = 'studio';
             this.notify('Ingested & analyzed ' + detail.original_filename);
@@ -2640,7 +2673,7 @@
         },
 
         closeScannerModal() {
-          if (this.scanSubmitting) return;
+          if (this.scanSubmitting || this.scanProcessing) return;
           this.scannerOpen = false;
         },
 
@@ -2729,7 +2762,7 @@
         async handleScanFiles(ev) {
           const files = Array.from(ev.target.files || []);
           ev.target.value = '';
-          if (!files.length) return;
+          if (!files.length || this.scanProcessing || this.scanSubmitting) return;
           const remaining = this.scanMaxPages - this.scanPages.length;
           if (remaining <= 0) {
             this.notify(`Maximum ${this.scanMaxPages} pages per scan`, 'error');
@@ -2739,32 +2772,46 @@
           if (files.length > remaining) {
             this.notify(`Added first ${remaining} page(s); max ${this.scanMaxPages} allowed`);
           }
-          for (const file of slice) {
-            try {
-              const out = await this.compressImageFile(file, this.scanEnhance, 0);
-              this.scanPages.push({
-                id: 'pg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-                blob: out.blob,
-                previewUrl: out.previewUrl,
-                sizeBytes: out.sizeBytes,
-                rotation: 0,
-                sourceFile: file,
-              });
-            } catch (e) {
-              this.notify('Could not process photo: ' + (file.name || 'image'), 'error');
+          this.scanProcessing = true;
+          try {
+            for (const file of slice) {
+              try {
+                const out = await this.compressImageFile(file, this.scanEnhance, 0);
+                this.scanPages.push({
+                  id: 'pg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                  blob: out.blob,
+                  previewUrl: out.previewUrl,
+                  sizeBytes: out.sizeBytes,
+                  rotation: 0,
+                  sourceFile: file,
+                });
+              } catch (e) {
+                this.notify('Could not process photo: ' + (file.name || 'image'), 'error');
+              }
             }
+          } finally {
+            this.scanProcessing = false;
           }
         },
 
         async rotateScanPage(idx) {
+          if (this.scanProcessing || this.scanSubmitting) return;
           const pg = this.scanPages[idx];
           if (!pg) return;
+          const targetId = pg.id;
           const nextRot = (pg.rotation + 90) % 360;
+          this.scanProcessing = true;
           try {
             const out = await this.compressImageFile(pg.sourceFile, this.scanEnhance, nextRot);
-            if (pg.previewUrl) URL.revokeObjectURL(pg.previewUrl);
-            this.scanPages.splice(idx, 1, {
-              ...pg,
+            const curIdx = this.scanPages.findIndex(p => p.id === targetId);
+            if (curIdx === -1) {
+              URL.revokeObjectURL(out.previewUrl);
+              return;
+            }
+            const cur = this.scanPages[curIdx];
+            if (cur.previewUrl) URL.revokeObjectURL(cur.previewUrl);
+            this.scanPages.splice(curIdx, 1, {
+              ...cur,
               blob: out.blob,
               previewUrl: out.previewUrl,
               sizeBytes: out.sizeBytes,
@@ -2772,10 +2819,13 @@
             });
           } catch (e) {
             this.notify('Could not rotate page', 'error');
+          } finally {
+            this.scanProcessing = false;
           }
         },
 
         moveScanPage(idx, delta) {
+          if (this.scanProcessing || this.scanSubmitting) return;
           const target = idx + delta;
           if (target < 0 || target >= this.scanPages.length) return;
           const copy = [...this.scanPages];
@@ -2785,29 +2835,43 @@
         },
 
         removeScanPage(idx) {
+          if (this.scanProcessing || this.scanSubmitting) return;
           const pg = this.scanPages[idx];
           if (pg?.previewUrl) URL.revokeObjectURL(pg.previewUrl);
           this.scanPages.splice(idx, 1);
         },
 
         async toggleScanEnhance() {
-          for (let i = 0; i < this.scanPages.length; i++) {
-            const pg = this.scanPages[i];
-            try {
-              const out = await this.compressImageFile(pg.sourceFile, this.scanEnhance, pg.rotation);
-              if (pg.previewUrl) URL.revokeObjectURL(pg.previewUrl);
-              this.scanPages.splice(i, 1, {
-                ...pg,
-                blob: out.blob,
-                previewUrl: out.previewUrl,
-                sizeBytes: out.sizeBytes,
-              });
-            } catch (e) {}
+          if (this.scanProcessing || this.scanSubmitting) return;
+          this.scanProcessing = true;
+          const enhanceFlag = this.scanEnhance;
+          const snapshot = this.scanPages.map(p => ({ id: p.id, sourceFile: p.sourceFile, rotation: p.rotation }));
+          try {
+            for (const snap of snapshot) {
+              try {
+                const out = await this.compressImageFile(snap.sourceFile, enhanceFlag, snap.rotation);
+                const curIdx = this.scanPages.findIndex(p => p.id === snap.id);
+                if (curIdx === -1) {
+                  URL.revokeObjectURL(out.previewUrl);
+                  continue;
+                }
+                const cur = this.scanPages[curIdx];
+                if (cur.previewUrl) URL.revokeObjectURL(cur.previewUrl);
+                this.scanPages.splice(curIdx, 1, {
+                  ...cur,
+                  blob: out.blob,
+                  previewUrl: out.previewUrl,
+                  sizeBytes: out.sizeBytes,
+                });
+              } catch (e) {}
+            }
+          } finally {
+            this.scanProcessing = false;
           }
         },
 
         async submitScannedPages() {
-          if (!this.scanPages.length || this.scanTotalBytes > this.scanMaxBytes || this.scanSubmitting) return;
+          if (!this.scanPages.length || this.scanTotalBytes > this.scanMaxBytes || this.scanSubmitting || this.scanProcessing) return;
           this.scanSubmitting = true;
           this.scannerOpen = false;
           this.startProgressAnimation();
@@ -2836,6 +2900,8 @@
             const detail = await detailRes.json();
             this.activeContract = detail;
             this.studioTab = 'redlines';
+            this.redlineRiskFilter = 'ALL';
+            this.redlineDecisionFilter = 'ALL';
             await Promise.all([this.loadContracts(), this.loadPlaybookCompliance(), this.loadAuditSummary()]);
             this.view = 'studio';
             this.notify('Scanned & analyzed ' + detail.title);

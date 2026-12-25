@@ -230,7 +230,7 @@ def clean_ocr_text(text: str) -> str:
     )
     divider_re = re.compile(r"^\s*[-_*=]{3,}\s*$")
     md_heading_re = re.compile(r"^\s*#{1,6}\s+(.*)$")
-    bold_whole_re = re.compile(r"^\s*(?:\*\*|__)(.+?)(?:\*\*|__)\s*$")
+    bold_whole_re = re.compile(r"^\s*(?:\*\*([^\*]+)\*\*|__([^_]+)__)\s*$")
     bold_lead_header_re = re.compile(
         r"^\s*(?:\*\*|__)((?:Section|Article|SECTION|ARTICLE)\s+[IVXLCDM\d.]+|\d+(?:\.\d+)*\.?)[:.\s]*(?:\*\*|__)\s*(.*)$"
     )
@@ -250,7 +250,7 @@ def clean_ocr_text(text: str) -> str:
             stripped = m_hash.group(1).strip()
         m_bold = bold_whole_re.match(stripped)
         if m_bold:
-            stripped = m_bold.group(1).strip()
+            stripped = (m_bold.group(1) or m_bold.group(2) or "").strip()
         else:
             m_lead = bold_lead_header_re.match(stripped)
             if m_lead:
