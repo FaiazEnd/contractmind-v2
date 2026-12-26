@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ContractMind v2.0 — Autonomous Multi-Agent Legal Intelligence Studio</title>
+  <link rel="icon" type="image/png" href="/vendor/logo-icon.png" />
+  <link rel="apple-touch-icon" href="/vendor/logo-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -76,9 +78,7 @@
       <div>
         <div class="flex items-center justify-between pb-5 border-b border-sand-200">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-ink-900 text-white flex items-center justify-center font-bold text-sm">
-              <i class="fa-solid fa-scale-balanced"></i>
-            </div>
+            <img src="/vendor/logo-icon.png" alt="ContractMind" class="w-9 h-9 object-contain shrink-0" />
             <div>
               <div class="font-bold text-ink-900 leading-tight">ContractMind v2.0</div>
               <div class="text-[11px] text-ink-500">Neo-Legal Multi-Agent Suite</div>
@@ -167,9 +167,7 @@
       <div>
         <div class="px-4 h-16 border-b border-sand-200 flex items-center gap-2.5">
           <button @click="view = 'home'; window.scrollTo({top: 0, behavior: 'smooth'})" class="flex items-center gap-2.5 text-left min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">balance</span>
-            </div>
+            <img src="/vendor/logo-icon.png" alt="ContractMind" class="w-9 h-9 object-contain shrink-0" />
             <div class="min-w-0">
               <div class="font-bold text-[15px] text-ink-900 leading-tight truncate">ContractMind</div>
               <div class="font-mono text-[11px] text-ink-500 leading-tight truncate">v2.0 · Legal Studio</div>
@@ -261,9 +259,7 @@
           <i class="fa-solid fa-bars text-sm"></i>
         </button>
         <div @click="view = 'home'" class="cursor-pointer flex items-center gap-2.5 lg:hidden">
-          <div class="w-9 h-9 rounded-xl bg-ink-900 text-white flex items-center justify-center shadow-xs">
-            <i class="fa-solid fa-scale-balanced text-sm"></i>
-          </div>
+          <img src="/vendor/logo-icon.png" alt="ContractMind" class="w-9 h-9 object-contain shrink-0" />
           <div>
             <span class="font-extrabold tracking-tight text-base text-ink-900">ContractMind</span>
             <span class="ml-1.5 text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">v2.0</span>
@@ -307,9 +303,7 @@
   <div x-show="analyzing" x-cloak class="fixed inset-0 z-50 bg-ink-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-sand-200 rounded-[28px] max-w-lg w-full p-7 shadow-2xl">
       <div class="flex items-center gap-3 mb-4">
-        <div class="w-11 h-11 rounded-2xl bg-brand-600 text-white flex items-center justify-center animate-pulse">
-          <i class="fa-solid fa-robot text-lg"></i>
-        </div>
+        <img src="/vendor/logo-icon.png" alt="ContractMind" class="w-11 h-11 object-contain shrink-0 animate-pulse" />
         <div>
           <h3 class="font-bold text-lg text-ink-900">4-Agent StateGraph Running</h3>
           <p class="text-xs text-ink-500" x-text="analysisStageText"></p>
@@ -344,7 +338,7 @@
     <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div class="max-w-2xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold mb-3">
-          <i class="fa-solid fa-sparkles"></i>
+          <img src="/vendor/logo-mark.png" alt="ContractMind mark" class="w-4 h-4 object-contain shrink-0" />
           <span>Adversarial Multi-Agent Legal Studio • 7,393 real precedent clauses (CUAD)</span>
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-900 leading-[1.15]">
